@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f472b6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Color Game" />
+  <meta name="description" content="A colorful, tablet-friendly Color by Numbers game for kids with 12 hand-crafted paintings." />
+  <title>Color by Numbers Studio</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #fff9f2;
+      --card: #ffffff;
+      --card-border: #eadfce;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #ec4899;
+      --primary-text: #ffffff;
+      --secondary: #f3ece2;
+      --secondary-text: #334155;
+      --shadow: 0 8px 24px -10px rgba(30, 41, 59, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, #fffaf4 0%, #fef4f8 52%, #f0f9ff 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: ui-rounded, 'Hiragino Maru Gothic ProN', 'Quicksand', 'Nunito', 'Comic Neue', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .hidden { display: none !important; }
+
+    .app-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+
+    .stack-lg > * + * { margin-top: 20px; }
+    .stack-md > * + * { margin-top: 12px; }
+
+    /* Gallery Header */
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .gallery-title {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e293b;
+    }
+    .gallery-sub {
+      margin: 4px 0 0;
+      font-size: 0.96rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stars-badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-round {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 2px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 140ms ease;
+    }
+    .icon-round:active { transform: scale(0.92); }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 540px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .gallery-card {
+      text-align: left;
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      border-radius: 24px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -12px rgba(30, 41, 59, 0.22);
+    }
+    .gallery-card:active { transform: scale(0.98); }
+
+    /* Studio classes used dynamically by JS */
+    .relative { position: relative; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .h-auto { height: auto; }
+    .block { display: block; }
+    .aspect-square { aspect-ratio: 1 / 1; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-full { border-radius: 999px; }
+    .overflow-hidden { overflow: hidden; }
+    .border { border: 1.5px solid #e2e8f0; }
+    .bg-white { background: #ffffff; }
+    .absolute { position: absolute; }
+    .top-2 { top: 8px; }
+    .right-2 { right: 8px; }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: 8px; }
+    .px-1 { padding-left: 4px; padding-right: 4px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .min-w-0 { min-width: 0; }
+    .shrink-0 { flex-shrink: 0; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-base { font-size: 0.98rem; line-height: 1.25; }
+    .text-xs { font-size: 0.78rem; line-height: 1.25; }
+    .font-extrabold { font-weight: 800; }
+    .font-semibold { font-weight: 600; }
+    .font-black { font-weight: 900; }
+    .shadow-sm { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+    .bg-amber-300 { background: #fcd34d; }
+    .text-amber-950 { color: #451a03; }
+    .text-slate-800 { color: #1e293b; }
+    .border-slate-200 { border-color: #e2e8f0; }
+
+    .bg-\[var\(--secondary\)\] { background: var(--secondary); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-text); }
+    .text-\[var\(--foreground\)\] { color: var(--text); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted); }
+
+    /* Studio Top Bar */
+    .studio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .studio-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .studio-title {
+      margin: 0;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .studio-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      background: var(--secondary);
+      color: var(--secondary-text);
+      padding: 9px 13px;
+      min-height: 40px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 120ms ease, opacity 120ms ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.94); }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn-outline {
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      color: var(--text);
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f472b6, #a78bfa, #38bdf8);
+      transition: width 300ms ease;
+    }
+    #progressText {
+      font-size: 0.9rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Completion Banner */
+    #completeBanner {
+      border-radius: 22px;
+      padding: 16px;
+      border: 2px solid #f9a8d4;
+      background: linear-gradient(135deg, #fce7f3, #e0f2fe, #fef9c3);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .banner-head { font-size: 1.5rem; font-weight: 900; }
+    .banner-sub { margin: 6px 0 12px; font-size: 0.95rem; font-weight: 700; }
+    .banner-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+    /* Canvas Card */
+    .canvas-card {
+      position: relative;
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .zoom-controls {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .zoom-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #e2e8f0;
+      color: #1e293b;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    .zoom-btn.small { font-size: 0.76rem; }
+    .zoom-btn:active { transform: scale(0.92); }
+
+    .canvas-stage {
+      background-color: #ffffff;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 18px 18px;
+      border-radius: 18px;
+      border: 1.5px solid #e2e8f0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+      max-height: 62vh;
+    }
+    .canvas-zoom-wrap {
+      width: 100%;
+      max-width: 520px;
+      padding: 6px;
+      transform-origin: center center;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #paintingSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px #e2e8f0;
+    }
+
+    /* Palette Dock */
+    .palette-card {
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .palette-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    #activeColorLabel { color: var(--text); font-weight: 900; }
+    #paletteRow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .swatch-btn {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 150ms ease, opacity 180ms ease;
+    }
+    .swatch-btn:hover { transform: translateY(-2px); }
+    .swatch-btn.active {
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--primary), 0 12px 20px -6px rgba(236, 72, 153, 0.45);
+    }
+    .swatch-btn.done { opacity: 0.55; }
+    .swatch-btn > span {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Region states */
+    .region-shape {
+      cursor: pointer;
+      transition: fill 260ms cubic-bezier(0.22, 1, 0.36, 1), stroke 180ms ease, filter 180ms ease;
+    }
+    .region-shape:hover { filter: brightness(0.95); }
+    .region-shape.match-highlight {
+      fill: #f1f5f9;
+      stroke: #334155;
+      stroke-width: 2.8px;
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+    .region-shape.hint-pulse {
+      animation: hintFlash 0.7s ease-in-out 4 !important;
+      stroke: #ec4899 !important;
+      stroke-width: 4.5px !important;
+    }
+    .region-shape.just-filled {
+      animation: fillPop 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .region-shape.wrong-wiggle {
+      animation: wrongShake 320ms ease-in-out;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { fill: #f1f5f9; }
+      50% { fill: var(--hint-tint, #e2e8f0); }
+    }
+    @keyframes hintFlash {
+      0%, 100% { fill: #fff1f2; }
+      50% { fill: #fbcfe8; }
+    }
+    @keyframes fillPop {
+      0% { filter: brightness(1.22); }
+      60% { filter: brightness(1.06); }
+      100% { filter: brightness(1); }
+    }
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      80% { transform: translateX(-2px); }
+    }
+
+    .region-label {
+      font-weight: 800;
+      text-anchor: middle;
+      dominant-baseline: central;
+      user-select: none;
+      pointer-events: none;
+    }
+    .region-label.active-label {
+      font-weight: 900;
+      fill: #0f172a;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .toast-pop {
+      animation: toastIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 8px) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast" class="hidden toast-pop"></div>
+
+  <div class="app-wrap">
+    <!-- GALLERY VIEW -->
+    <section id="galleryView" class="stack-lg">
+      <header class="gallery-header">
+        <div>
+          <h1 class="gallery-title"><span>🎨</span><span>Color by Numbers</span></h1>
+          <p class="gallery-sub">Pick a painting, tap a color number, and fill in the matching spots!</p>
+        </div>
+        <div class="header-actions">
+          <div id="totalStarsBadge" class="stars-badge">
+            <span>⭐</span>
+            <span id="totalStarsText">0 / 12 finished</span>
+          </div>
+          <button id="gallerySoundBtn" type="button" title="Toggle sound" class="icon-round">🔊</button>
+        </div>
+      </header>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+
+    <!-- STUDIO VIEW -->
+    <section id="studioView" class="hidden stack-md">
+      <header class="studio-bar">
+        <div class="studio-left">
+          <button id="backBtn" type="button" class="btn">← Pictures</button>
+          <h2 id="paintingTitle" class="studio-title">Painting</h2>
+        </div>
+
+        <div class="studio-tools">
+          <button id="hintBtn" type="button" title="Find a spot for this color" class="btn">💡 Hint</button>
+          <button id="undoBtn" type="button" title="Undo last fill" class="btn">↩ Undo</button>
+          <button id="toggleNumbersBtn" type="button" title="Show or hide numbers" class="btn">#</button>
+          <button id="studioSoundBtn" type="button" title="Toggle sound" class="btn">🔊</button>
+          <button id="saveBtn" type="button" title="Save picture" class="btn">💾 Save</button>
+          <button id="resetBtn" type="button" title="Start over" class="btn">🗑️</button>
+        </div>
+      </header>
+
+      <div class="progress-card">
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+        <span id="progressText">0 / 0</span>
+      </div>
+
+      <div id="completeBanner" class="hidden">
+        <div class="banner-head">🎉 Yay! You finished it! 🌟</div>
+        <p class="banner-sub">Amazing painting! Want to save it or color another one?</p>
+        <div class="banner-btns">
+          <button id="bannerSaveBtn" type="button" class="btn btn-primary">💾 Save My Art</button>
+          <button id="bannerNextBtn" type="button" class="btn btn-outline">🎨 Next Painting</button>
+          <button id="bannerReplayBtn" type="button" class="btn btn-outline">🔄 Color Again</button>
+        </div>
+      </div>
+
+      <div class="canvas-card">
+        <div class="zoom-controls">
+          <button id="zoomInBtn" type="button" title="Zoom in" class="zoom-btn">+</button>
+          <button id="zoomOutBtn" type="button" title="Zoom out" class="zoom-btn">−</button>
+          <button id="zoomResetBtn" type="button" title="Reset zoom" class="zoom-btn small">1:1</button>
+        </div>
+
+        <div class="canvas-stage">
+          <div id="zoomWrap" class="canvas-zoom-wrap">
+            <svg id="paintingSvg" viewBox="0 0 400 400" role="img" aria-label="Color by numbers canvas"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-card">
+        <div class="palette-meta">
+          <span>Selected color: <span id="activeColorLabel">—</span></span>
+          <span id="activeColorRemaining"></span>
+        </div>
+        <div id="paletteRow"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+// =========================================================================
+    //  PAINTINGS DATA  (Each shape is hand-crafted for a 400x400 viewBox)
+    // =========================================================================
+    const PAINTINGS = [
+      // =====================================================================
+      // 1. GARDEN BUTTERFLY  (48 spots)
+      // =====================================================================
+      {
+        id: 'butterfly',
+        title: 'Garden Butterfly',
+        emoji: '🦋',
+        difficulty: 'Deluxe',
+        palette: {
+          1: { name: 'Sky Blue', hex: '#7DD3FC', text: '#0C4A6E' },
+          2: { name: 'Sunny Yellow', hex: '#FDE047', text: '#713F12' },
+          3: { name: 'Berry Pink', hex: '#FB7185', text: '#FFFFFF' },
+          4: { name: 'Soft Purple', hex: '#C084FC', text: '#FFFFFF' },
+          5: { name: 'Tangerine', hex: '#FB923C', text: '#FFFFFF' },
+          6: { name: 'Meadow Green', hex: '#4ADE80', text: '#14532D' },
+          7: { name: 'Cocoa Brown', hex: '#8D6E63', text: '#FFFFFF' },
+          8: { name: 'Cloud Tint', hex: '#DBEAFE', text: '#1E3A8A' }
+        },
+        regions: [
+          // Layered sky (3)
+          { id: 'sky', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 150 }, lx: 200, ly: 32, fs: 15 },
+          { id: 'sky_mid', color: 8, tag: 'rect', attrs: { x: 0, y: 150, width: 400, height: 86 }, lx: 28, ly: 194, fs: 13 },
+          { id: 'sky_low', color: 1, tag: 'rect', attrs: { x: 0, y: 236, width: 400, height: 68 }, lx: 26, ly: 256, fs: 13 },
+
+          // Sun & outer halo ring (2)
+          { id: 'sun_halo', color: 5, tag: 'circle', attrs: { cx: 62, cy: 56, r: 42 }, lx: 94, ly: 32, fs: 11 },
+          { id: 'sun', color: 2, tag: 'circle', attrs: { cx: 62, cy: 56, r: 28 }, lx: 62, ly: 56, fs: 14 },
+
+          // Clouds (2)
+          { id: 'cloud1', color: 8, tag: 'path', attrs: { d: 'M274,78 C258,78 250,64 262,52 C264,38 286,32 300,44 C312,28 342,30 350,48 C366,46 376,62 366,74 C362,78 354,78 346,78 Z' }, lx: 314, ly: 58, fs: 14 },
+          { id: 'cloud2', color: 8, tag: 'path', attrs: { d: 'M132,74 C120,74 116,62 126,54 C128,42 146,38 156,48 C166,38 186,42 188,56 C198,58 198,74 184,74 Z' }, lx: 158, ly: 58, fs: 12 },
+
+          // Rolling hills (2)
+          { id: 'hill_back', color: 6, tag: 'path', attrs: { d: 'M0,290 Q90,256 180,284 Q290,250 400,286 L400,334 L0,334 Z' }, lx: 156, ly: 306, fs: 14 },
+          { id: 'hill', color: 6, tag: 'path', attrs: { d: 'M0,332 Q120,308 240,334 Q330,312 400,334 L400,400 L0,400 Z' }, lx: 200, ly: 368, fs: 16 },
+
+          // Left Flower: 4 petals + center + 2 leaves (7)
+          { id: 'lf_p1', color: 3, tag: 'circle', attrs: { cx: 66, cy: 264, r: 17 }, lx: 66, ly: 258, fs: 11 },
+          { id: 'lf_p2', color: 3, tag: 'circle', attrs: { cx: 88, cy: 286, r: 17 }, lx: 92, ly: 286, fs: 11 },
+          { id: 'lf_p3', color: 3, tag: 'circle', attrs: { cx: 66, cy: 308, r: 17 }, lx: 66, ly: 313, fs: 11 },
+          { id: 'lf_p4', color: 3, tag: 'circle', attrs: { cx: 44, cy: 286, r: 17 }, lx: 39, ly: 286, fs: 11 },
+          { id: 'lf_c', color: 2, tag: 'circle', attrs: { cx: 66, cy: 286, r: 13 }, lx: 66, ly: 286, fs: 11 },
+          { id: 'lf_leaf1', color: 6, tag: 'ellipse', attrs: { cx: 44, cy: 350, rx: 18, ry: 9, transform: 'rotate(-28 44 350)' }, lx: 44, ly: 350, fs: 10 },
+          { id: 'lf_leaf2', color: 6, tag: 'ellipse', attrs: { cx: 88, cy: 354, rx: 18, ry: 9, transform: 'rotate(26 88 354)' }, lx: 88, ly: 354, fs: 10 },
+
+          // Right Flower: 4 petals + center + 2 leaves (7)
+          { id: 'rf_p1', color: 4, tag: 'circle', attrs: { cx: 334, cy: 266, r: 17 }, lx: 334, ly: 260, fs: 11 },
+          { id: 'rf_p2', color: 4, tag: 'circle', attrs: { cx: 356, cy: 288, r: 17 }, lx: 360, ly: 288, fs: 11 },
+          { id: 'rf_p3', color: 4, tag: 'circle', attrs: { cx: 334, cy: 310, r: 17 }, lx: 334, ly: 315, fs: 11 },
+          { id: 'rf_p4', color: 4, tag: 'circle', attrs: { cx: 312, cy: 288, r: 17 }, lx: 307, ly: 288, fs: 11 },
+          { id: 'rf_c', color: 5, tag: 'circle', attrs: { cx: 334, cy: 288, r: 13 }, lx: 334, ly: 288, fs: 11 },
+          { id: 'rf_leaf1', color: 6, tag: 'ellipse', attrs: { cx: 312, cy: 356, rx: 18, ry: 9, transform: 'rotate(-24 312 356)' }, lx: 312, ly: 356, fs: 10 },
+          { id: 'rf_leaf2', color: 6, tag: 'ellipse', attrs: { cx: 356, cy: 352, rx: 18, ry: 9, transform: 'rotate(26 356 352)' }, lx: 356, ly: 352, fs: 10 },
+
+          // Center Mini Tulip (3)
+          { id: 'tulip_l', color: 5, tag: 'path', attrs: { d: 'M184,334 C178,314 190,302 200,316 L196,336 Z' }, lx: 188, ly: 320, fs: 10 },
+          { id: 'tulip_r', color: 3, tag: 'path', attrs: { d: 'M216,334 C222,314 210,302 200,316 L204,336 Z' }, lx: 212, ly: 320, fs: 10 },
+          { id: 'tulip_c', color: 2, tag: 'ellipse', attrs: { cx: 200, cy: 324, rx: 11, ry: 15 }, lx: 200, ly: 324, fs: 10 },
+
+          // Butterfly wings base (4)
+          { id: 'w_ul', color: 3, tag: 'path', attrs: { d: 'M192,178 C154,88 54,88 74,166 C82,198 140,210 192,198 Z' }, lx: 106, ly: 182, fs: 13 },
+          { id: 'w_ur', color: 3, tag: 'path', attrs: { d: 'M208,178 C246,88 346,88 326,166 C318,198 260,210 208,198 Z' }, lx: 294, ly: 182, fs: 13 },
+          { id: 'w_ll', color: 4, tag: 'path', attrs: { d: 'M192,202 C142,204 88,236 108,280 C126,316 182,272 194,224 Z' }, lx: 162, ly: 274, fs: 13 },
+          { id: 'w_lr', color: 4, tag: 'path', attrs: { d: 'M208,202 C258,204 312,236 292,280 C274,316 218,272 206,224 Z' }, lx: 238, ly: 274, fs: 13 },
+
+          // Upper wing spots & inner gems (6)
+          { id: 's_ul', color: 5, tag: 'circle', attrs: { cx: 124, cy: 142, r: 22 }, lx: 124, ly: 130, fs: 11 },
+          { id: 's_ul_in', color: 2, tag: 'circle', attrs: { cx: 124, cy: 146, r: 10 }, lx: 124, ly: 146, fs: 10 },
+          { id: 's_ur', color: 5, tag: 'circle', attrs: { cx: 276, cy: 142, r: 22 }, lx: 276, ly: 130, fs: 11 },
+          { id: 's_ur_in', color: 2, tag: 'circle', attrs: { cx: 276, cy: 146, r: 10 }, lx: 276, ly: 146, fs: 10 },
+          { id: 'dot_ul', color: 4, tag: 'circle', attrs: { cx: 164, cy: 162, r: 12 }, lx: 164, ly: 162, fs: 10 },
+          { id: 'dot_ur', color: 4, tag: 'circle', attrs: { cx: 236, cy: 162, r: 12 }, lx: 236, ly: 162, fs: 10 },
+
+          // Outer upper wing scallops (4)
+          { id: 'sc_ul1', color: 2, tag: 'circle', attrs: { cx: 88, cy: 124, r: 10 }, lx: 88, ly: 124, fs: 10 },
+          { id: 'sc_ul2', color: 2, tag: 'circle', attrs: { cx: 82, cy: 158, r: 10 }, lx: 82, ly: 158, fs: 10 },
+          { id: 'sc_ur1', color: 2, tag: 'circle', attrs: { cx: 312, cy: 124, r: 10 }, lx: 312, ly: 124, fs: 10 },
+          { id: 'sc_ur2', color: 2, tag: 'circle', attrs: { cx: 318, cy: 158, r: 10 }, lx: 318, ly: 158, fs: 10 },
+
+          // Lower wing spots (4)
+          { id: 's_ll', color: 2, tag: 'circle', attrs: { cx: 134, cy: 234, r: 15 }, lx: 134, ly: 234, fs: 11 },
+          { id: 's_lr', color: 2, tag: 'circle', attrs: { cx: 266, cy: 234, r: 15 }, lx: 266, ly: 234, fs: 11 },
+          { id: 's_ll2', color: 3, tag: 'circle', attrs: { cx: 126, cy: 268, r: 10 }, lx: 126, ly: 268, fs: 10 },
+          { id: 's_lr2', color: 3, tag: 'circle', attrs: { cx: 274, cy: 268, r: 10 }, lx: 274, ly: 268, fs: 10 },
+
+          // Segmented body + head (4)
+          { id: 'body_top', color: 7, tag: 'ellipse', attrs: { cx: 200, cy: 174, rx: 13, ry: 16 }, lx: 200, ly: 174, fs: 11 },
+          { id: 'body_mid', color: 5, tag: 'ellipse', attrs: { cx: 200, cy: 204, rx: 14, ry: 18 }, lx: 200, ly: 204, fs: 11 },
+          { id: 'body_bot', color: 7, tag: 'ellipse', attrs: { cx: 200, cy: 236, rx: 11, ry: 18 }, lx: 200, ly: 236, fs: 11 },
+          { id: 'head', color: 7, tag: 'circle', attrs: { cx: 200, cy: 142, r: 17 }, lx: 200, ly: 142, fs: 12 }
+        ],
+        details: [
+          { tag: 'path', attrs: { d: 'M66,326 L66,374', stroke: '#15803D', 'stroke-width': 4.5, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M334,328 L334,374', stroke: '#15803D', 'stroke-width': 4.5, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M200,338 L200,378', stroke: '#15803D', 'stroke-width': 4, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M192,128 C180,104 166,94 156,100', stroke: '#3E2723', 'stroke-width': 3.5, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M208,128 C220,104 234,94 244,100', stroke: '#3E2723', 'stroke-width': 3.5, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'circle', attrs: { cx: 155, cy: 100, r: 4, fill: '#3E2723' } },
+          { tag: 'circle', attrs: { cx: 245, cy: 100, r: 4, fill: '#3E2723' } },
+          { tag: 'circle', attrs: { cx: 194, cy: 139, r: 2.3, fill: '#FFFFFF' } },
+          { tag: 'circle', attrs: { cx: 206, cy: 139, r: 2.3, fill: '#FFFFFF' } },
+          { tag: 'path', attrs: { d: 'M195,148 Q200,153 205,148', stroke: '#FFFFFF', 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M62,12 L62,4 M14,56 L6,56 M28,22 L21,15 M96,22 L103,15 M28,90 L21,97 M96,90 L103,97', stroke: '#F59E0B', 'stroke-width': 3.2, 'stroke-linecap': 'round' } }
+        ]
+      },
+
+      // =====================================================================
+      // 2. RAINBOW UNICORN  (40 spots)
+      // =====================================================================
+      {
+        id: 'unicorn',
+        title: 'Rainbow Unicorn',
+        emoji: '🦄',
+        difficulty: 'Deluxe',
+        palette: {
+          1: { name: 'Sky Blue', hex: '#7DD3FC', text: '#0C4A6E' },
+          2: { name: 'Coral Red', hex: '#F87171', text: '#FFFFFF' },
+          3: { name: 'Orange', hex: '#FB923C', text: '#FFFFFF' },
+          4: { name: 'Gold Yellow', hex: '#FACC15', text: '#713F12' },
+          5: { name: 'Mint Green', hex: '#4ADE80', text: '#14532D' },
+          6: { name: 'Lavender', hex: '#C084FC', text: '#FFFFFF' },
+          7: { name: 'Rosy Pink', hex: '#F472B6', text: '#FFFFFF' },
+          8: { name: 'Cloud Cream', hex: '#FEF3C7', text: '#78350F' }
+        },
+        regions: [
+          // Sky bands (2)
+          { id: 'sky', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 185 }, lx: 46, ly: 34, fs: 15 },
+          { id: 'sky_low', color: 1, tag: 'rect', attrs: { x: 0, y: 185, width: 400, height: 135 }, lx: 22, ly: 214, fs: 12 },
+
+          // Rainbow bands (5)
+          { id: 'rb_red', color: 2, tag: 'path', attrs: { d: 'M20,270 A180,180 0 0,1 380,270 L352,270 A152,152 0 0,0 48,270 Z' }, lx: 200, ly: 102, fs: 13 },
+          { id: 'rb_org', color: 3, tag: 'path', attrs: { d: 'M48,270 A152,152 0 0,1 352,270 L324,270 A124,124 0 0,0 76,270 Z' }, lx: 84, ly: 196, fs: 13 },
+          { id: 'rb_yel', color: 4, tag: 'path', attrs: { d: 'M76,270 A124,124 0 0,1 324,270 L296,270 A96,96 0 0,0 104,270 Z' }, lx: 314, ly: 202, fs: 13 },
+          { id: 'rb_grn', color: 5, tag: 'path', attrs: { d: 'M104,270 A96,96 0 0,1 296,270 L268,270 A68,68 0 0,0 132,270 Z' }, lx: 112, ly: 242, fs: 12 },
+          { id: 'rb_pur', color: 6, tag: 'path', attrs: { d: 'M132,270 A68,68 0 0,1 268,270 L240,270 A40,40 0 0,0 160,270 Z' }, lx: 280, ly: 246, fs: 12 },
+
+          // Stars & hearts in sky (4)
+          { id: 'star_l', color: 4, tag: 'path', attrs: { d: 'M56,36 L62,52 L80,54 L66,64 L70,82 L56,72 L42,82 L46,64 L32,54 L50,52 Z' }, lx: 56, ly: 60, fs: 11 },
+          { id: 'star_r', color: 4, tag: 'path', attrs: { d: 'M344,32 L350,48 L368,50 L354,60 L358,78 L344,68 L330,78 L334,60 L320,50 L338,48 Z' }, lx: 344, ly: 56, fs: 11 },
+          { id: 'heart_l', color: 7, tag: 'path', attrs: { d: 'M122,52 C122,40 106,36 102,48 C98,36 82,40 82,52 C82,66 102,78 102,78 C102,78 122,66 122,52 Z' }, lx: 102, ly: 56, fs: 10 },
+          { id: 'heart_r', color: 7, tag: 'path', attrs: { d: 'M318,56 C318,44 302,40 298,52 C294,40 278,44 278,56 C278,70 298,82 298,82 C298,82 318,70 318,56 Z' }, lx: 298, ly: 60, fs: 10 },
+
+          // Meadow hills (2)
+          { id: 'grass_back', color: 5, tag: 'path', attrs: { d: 'M0,308 Q100,282 200,304 Q300,282 400,308 L400,350 L0,350 Z' }, lx: 78, ly: 326, fs: 13 },
+          { id: 'grass', color: 5, tag: 'path', attrs: { d: 'M0,348 Q120,326 240,348 Q320,330 400,350 L400,400 L0,400 Z' }, lx: 60, ly: 376, fs: 14 },
+
+          // Little meadow flowers (4)
+          { id: 'mf1', color: 7, tag: 'circle', attrs: { cx: 46, cy: 332, r: 12 }, lx: 46, ly: 332, fs: 10 },
+          { id: 'mf2', color: 4, tag: 'circle', attrs: { cx: 108, cy: 364, r: 12 }, lx: 108, ly: 364, fs: 10 },
+          { id: 'mf3', color: 6, tag: 'circle', attrs: { cx: 294, cy: 362, r: 12 }, lx: 294, ly: 362, fs: 10 },
+          { id: 'mf4', color: 2, tag: 'circle', attrs: { cx: 352, cy: 334, r: 12 }, lx: 352, ly: 334, fs: 10 },
+
+          // Fluffy clouds (2)
+          { id: 'cl_l', color: 8, tag: 'path', attrs: { d: 'M16,294 C4,294 2,272 18,266 C20,248 48,244 60,258 C74,248 100,256 100,276 C112,280 110,294 94,294 Z' }, lx: 58, ly: 276, fs: 13 },
+          { id: 'cl_r', color: 8, tag: 'path', attrs: { d: 'M298,296 C286,296 286,274 300,268 C304,250 330,246 342,260 C356,250 382,258 382,278 C394,282 392,296 376,296 Z' }, lx: 340, ly: 278, fs: 13 },
+
+          // Unicorn Horn split into 3 stripes! (3)
+          { id: 'u_horn', color: 4, tag: 'path', attrs: { d: 'M184,186 L190,158 L210,158 L216,186 Z' }, lx: 200, ly: 172, fs: 10 },
+          { id: 'u_horn2', color: 3, tag: 'path', attrs: { d: 'M190,158 L195,134 L205,134 L210,158 Z' }, lx: 200, ly: 146, fs: 10 },
+          { id: 'u_horn3', color: 4, tag: 'path', attrs: { d: 'M195,134 L200,108 L205,134 Z' }, lx: 200, ly: 124, fs: 9 },
+
+          // Unicorn Ears outer + inner (4)
+          { id: 'u_ear_l', color: 8, tag: 'path', attrs: { d: 'M158,200 L140,146 L182,188 Z' }, lx: 152, ly: 162, fs: 10 },
+          { id: 'u_iear_l', color: 7, tag: 'path', attrs: { d: 'M162,192 L150,164 L174,188 Z' }, lx: 162, ly: 184, fs: 9 },
+          { id: 'u_ear_r', color: 8, tag: 'path', attrs: { d: 'M242,200 L260,146 L218,188 Z' }, lx: 248, ly: 162, fs: 10 },
+          { id: 'u_iear_r', color: 7, tag: 'path', attrs: { d: 'M238,192 L250,164 L226,188 Z' }, lx: 238, ly: 184, fs: 9 },
+
+          // Unicorn Mane strands (6)
+          { id: 'mane_l', color: 6, tag: 'path', attrs: { d: 'M148,216 C122,230 114,274 132,306 C150,296 156,268 158,242 Z' }, lx: 136, ly: 266, fs: 11 },
+          { id: 'mane_l2', color: 2, tag: 'path', attrs: { d: 'M132,298 C122,320 128,348 148,360 C158,338 156,314 148,298 Z' }, lx: 140, ly: 328, fs: 10 },
+          { id: 'mane_r', color: 7, tag: 'path', attrs: { d: 'M252,216 C278,230 286,274 268,306 C250,296 244,268 242,242 Z' }, lx: 264, ly: 266, fs: 11 },
+          { id: 'mane_r2', color: 3, tag: 'path', attrs: { d: 'M268,298 C278,320 272,348 252,360 C242,338 244,314 252,298 Z' }, lx: 260, ly: 328, fs: 10 },
+          { id: 'mane_top1', color: 2, tag: 'path', attrs: { d: 'M162,194 C170,176 198,178 202,198 C190,208 172,208 162,194 Z' }, lx: 181, ly: 194, fs: 10 },
+          { id: 'mane_top2', color: 3, tag: 'path', attrs: { d: 'M198,198 C204,176 232,176 238,196 C228,210 210,210 198,198 Z' }, lx: 219, ly: 196, fs: 10 },
+
+          // Unicorn Neck, Chest Patch, Head, Muzzle, Cheeks (7)
+          { id: 'u_neck', color: 8, tag: 'path', attrs: { d: 'M152,396 C152,328 162,292 200,292 C238,292 248,328 248,396 Z' }, lx: 170, ly: 368, fs: 12 },
+          { id: 'u_chest', color: 7, tag: 'path', attrs: { d: 'M178,396 C178,354 186,334 200,334 C214,334 222,354 222,396 Z' }, lx: 200, ly: 366, fs: 12 },
+          { id: 'u_collar', color: 6, tag: 'rect', attrs: { x: 162, y: 312, width: 76, height: 14, rx: 7 }, lx: 180, ly: 319, fs: 10 },
+          { id: 'u_head', color: 8, tag: 'ellipse', attrs: { cx: 200, cy: 244, rx: 56, ry: 52 }, lx: 200, ly: 226, fs: 14 },
+          { id: 'u_muzzle', color: 7, tag: 'ellipse', attrs: { cx: 200, cy: 274, rx: 32, ry: 22 }, lx: 200, ly: 276, fs: 12 },
+          { id: 'cheek_l', color: 2, tag: 'circle', attrs: { cx: 164, cy: 256, r: 9 }, lx: 164, ly: 256, fs: 9 },
+          { id: 'cheek_r', color: 2, tag: 'circle', attrs: { cx: 236, cy: 256, r: 9 }, lx: 236, ly: 256, fs: 9 }
+        ],
+        details: [
+          { tag: 'path', attrs: { d: 'M172,240 Q180,232 188,240', stroke: '#334155', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M212,240 Q220,232 228,240', stroke: '#334155', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'circle', attrs: { cx: 190, cy: 270, r: 2.5, fill: '#9D174D' } },
+          { tag: 'circle', attrs: { cx: 210, cy: 270, r: 2.5, fill: '#9D174D' } },
+          { tag: 'path', attrs: { d: 'M190,282 Q200,288 210,282', stroke: '#9D174D', 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'circle', attrs: { cx: 200, cy: 319, r: 4, fill: '#FACC15', stroke: '#78350F', 'stroke-width': 1.2 } }
+        ]
+      },
+
+      // =====================================================================
+      // 3. PLAYFUL KITTEN  (36 spots)
+      // =====================================================================
+      {
+        id: 'kitten',
+        title: 'Playful Kitten',
+        emoji: '🐱',
+        difficulty: 'Deluxe',
+        palette: {
+          1: { name: 'Window Blue', hex: '#93C5FD', text: '#1E3A8A' },
+          2: { name: 'Wall Cream', hex: '#FEF08A', text: '#713F12' },
+          3: { name: 'Ginger Fur', hex: '#FB923C', text: '#FFFFFF' },
+          4: { name: 'Soft Peach', hex: '#FED7AA', text: '#7C2D12' },
+          5: { name: 'Sweet Pink', hex: '#F472B6', text: '#FFFFFF' },
+          6: { name: 'Mint Rug', hex: '#34D399', text: '#064E3B' },
+          7: { name: 'Berry Red', hex: '#EF4444', text: '#FFFFFF' },
+          8: { name: 'Gold Bell', hex: '#FACC15', text: '#713F12' }
+        },
+        regions: [
+          // Wall stripes (3)
+          { id: 'wall', color: 2, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 150 }, lx: 200, ly: 32, fs: 15 },
+          { id: 'wall_low', color: 4, tag: 'rect', attrs: { x: 0, y: 150, width: 400, height: 118 }, lx: 34, ly: 214, fs: 13 },
+          { id: 'baseboard', color: 8, tag: 'rect', attrs: { x: 0, y: 268, width: 400, height: 22 }, lx: 34, ly: 279, fs: 11 },
+
+          // Floor & layered oval rug (3)
+          { id: 'floor', color: 4, tag: 'rect', attrs: { x: 0, y: 290, width: 400, height: 110 }, lx: 34, ly: 348, fs: 13 },
+          { id: 'rug', color: 6, tag: 'ellipse', attrs: { cx: 200, cy: 338, rx: 148, ry: 46 }, lx: 76, ly: 342, fs: 13 },
+          { id: 'rug_in', color: 1, tag: 'ellipse', attrs: { cx: 200, cy: 340, rx: 114, ry: 32 }, lx: 116, ly: 344, fs: 11 },
+
+          // Arched window + sun + cloud (3)
+          { id: 'win', color: 1, tag: 'path', attrs: { d: 'M26,178 L26,90 A46,46 0 0,1 118,90 L118,178 Z' }, lx: 72, ly: 144, fs: 14 },
+          { id: 'win_sun', color: 8, tag: 'circle', attrs: { cx: 56, cy: 84, r: 16 }, lx: 56, ly: 84, fs: 11 },
+          { id: 'win_sill', color: 3, tag: 'rect', attrs: { x: 18, y: 174, width: 108, height: 14, rx: 6 }, lx: 72, ly: 181, fs: 10 },
+
+          // Wall hearts & framed picture (4)
+          { id: 'heart', color: 7, tag: 'path', attrs: { d: 'M324,104 C324,84 294,76 286,96 C278,76 248,84 248,104 C248,130 286,150 286,150 C286,150 324,130 324,104 Z' }, lx: 286, ly: 112, fs: 13 },
+          { id: 'heart_s', color: 5, tag: 'path', attrs: { d: 'M368,144 C368,132 350,128 346,140 C342,128 324,132 324,144 C324,160 346,172 346,172 C346,172 368,160 368,144 Z' }, lx: 346, ly: 148, fs: 10 },
+          { id: 'pic_frame', color: 6, tag: 'rect', attrs: { x: 312, y: 186, width: 64, height: 52, rx: 8 }, lx: 344, ly: 196, fs: 10 },
+          { id: 'pic_in', color: 1, tag: 'rect', attrs: { x: 322, y: 204, width: 44, height: 26, rx: 4 }, lx: 344, ly: 217, fs: 10 },
+
+          // Kitten tail + tip (2)
+          { id: 'tail', color: 3, tag: 'path', attrs: { d: 'M242,300 C292,298 312,262 296,232 C288,218 268,226 274,240 C282,258 268,278 240,280 Z' }, lx: 292, ly: 274, fs: 12 },
+          { id: 'tail_tip', color: 4, tag: 'circle', attrs: { cx: 284, cy: 234, r: 12 }, lx: 284, ly: 234, fs: 10 },
+
+          // Kitten body + tabby stripes + tummy (5)
+          { id: 'k_body', color: 3, tag: 'ellipse', attrs: { cx: 196, cy: 266, rx: 60, ry: 68 }, lx: 150, ly: 270, fs: 13 },
+          { id: 'k_str_l', color: 7, tag: 'ellipse', attrs: { cx: 148, cy: 244, rx: 12, ry: 6, transform: 'rotate(-18 148 244)' }, lx: 148, ly: 244, fs: 9 },
+          { id: 'k_str_r', color: 7, tag: 'ellipse', attrs: { cx: 244, cy: 248, rx: 12, ry: 6, transform: 'rotate(18 244 248)' }, lx: 244, ly: 248, fs: 9 },
+          { id: 'k_tummy', color: 4, tag: 'ellipse', attrs: { cx: 196, cy: 278, rx: 32, ry: 44 }, lx: 196, ly: 280, fs: 13 },
+          { id: 'k_bow', color: 5, tag: 'circle', attrs: { cx: 196, cy: 256, r: 10 }, lx: 196, ly: 256, fs: 10 },
+
+          // Paws + toe pads (2)
+          { id: 'paw_l', color: 4, tag: 'ellipse', attrs: { cx: 168, cy: 328, rx: 22, ry: 14 }, lx: 168, ly: 328, fs: 11 },
+          { id: 'paw_r', color: 4, tag: 'ellipse', attrs: { cx: 224, cy: 328, rx: 22, ry: 14 }, lx: 224, ly: 328, fs: 11 },
+
+          // Ears outer + inner (4)
+          { id: 'ear_l', color: 3, tag: 'path', attrs: { d: 'M140,148 L128,84 L182,118 Z' }, lx: 142, ly: 102, fs: 11 },
+          { id: 'ear_r', color: 3, tag: 'path', attrs: { d: 'M252,148 L264,84 L210,118 Z' }, lx: 250, ly: 102, fs: 11 },
+          { id: 'iear_l', color: 5, tag: 'path', attrs: { d: 'M145,138 L138,100 L168,120 Z' }, lx: 148, ly: 122, fs: 10 },
+          { id: 'iear_r', color: 5, tag: 'path', attrs: { d: 'M247,138 L254,100 L224,120 Z' }, lx: 244, ly: 122, fs: 10 },
+
+          // Head + forehead stripe + cheek blushes (4)
+          { id: 'k_head', color: 3, tag: 'ellipse', attrs: { cx: 196, cy: 164, rx: 64, ry: 52 }, lx: 196, ly: 142, fs: 14 },
+          { id: 'h_stripe', color: 8, tag: 'rect', attrs: { x: 186, y: 114, width: 20, height: 14, rx: 6 }, lx: 196, ly: 121, fs: 10 },
+          { id: 'cheek_l', color: 5, tag: 'circle', attrs: { cx: 152, cy: 178, r: 9 }, lx: 152, ly: 178, fs: 9 },
+          { id: 'cheek_r', color: 5, tag: 'circle', attrs: { cx: 240, cy: 178, r: 9 }, lx: 240, ly: 178, fs: 9 },
+
+          // Collar & Bell (2)
+          { id: 'collar', color: 7, tag: 'rect', attrs: { x: 154, y: 208, width: 84, height: 16, rx: 8 }, lx: 170, ly: 216, fs: 10 },
+          { id: 'bell', color: 8, tag: 'circle', attrs: { cx: 196, cy: 226, r: 12 }, lx: 196, ly: 226, fs: 10 },
+
+          // Yarn ball + toy mouse (3)
+          { id: 'yarn', color: 5, tag: 'circle', attrs: { cx: 332, cy: 334, r: 28 }, lx: 332, ly: 334, fs: 13 },
+          { id: 'mouse', color: 6, tag: 'ellipse', attrs: { cx: 68, cy: 368, rx: 20, ry: 12 }, lx: 68, ly: 368, fs: 10 },
+          { id: 'mouse_ear', color: 5, tag: 'circle', attrs: { cx: 80, cy: 356, r: 7 }, lx: 80, ly: 356, fs: 9 },
+          { id: 'yarn_mini', color: 8, tag: 'circle', attrs: { cx: 290, cy: 364, r: 12 }, lx: 290, ly: 364, fs: 10 }
+        ],
+        details: [
+          { tag: 'path', attrs: { d: 'M72,44 L72,174 M26,120 L118,120', stroke: '#FFFFFF', 'stroke-width': 3.5 } },
+          { tag: 'circle', attrs: { cx: 172, cy: 160, r: 7, fill: '#1E293B' } },
+          { tag: 'circle', attrs: { cx: 220, cy: 160, r: 7, fill: '#1E293B' } },
+          { tag: 'circle', attrs: { cx: 170, cy: 158, r: 2.3, fill: '#FFFFFF' } },
+          { tag: 'circle', attrs: { cx: 218, cy: 158, r: 2.3, fill: '#FFFFFF' } },
+          { tag: 'path', attrs: { d: 'M189,174 L203,174 L196,182 Z', fill: '#F472B6', stroke: '#334155', 'stroke-width': 1.5 } },
+          { tag: 'path', attrs: { d: 'M196,182 Q188,191 180,185 M196,182 Q204,191 212,185', stroke: '#334155', 'stroke-width': 2.5, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M144,168 L120,164 M144,176 L120,180 M248,168 L272,164 M248,176 L272,180', stroke: '#334155', 'stroke-width': 2.2, 'stroke-linecap': 'round' } },
+          { tag: 'path', attrs: { d: 'M308,322 Q332,340 356,320 M310,346 Q336,328 356,350 M304,338 Q290,348 296,358', stroke: '#9D174D', 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M48,368 Q34,364 32,354', stroke: '#334155', 'stroke-width': 2, 'stroke-linecap': 'round', fill: 'none' } }
+        ]
+      },
+
+      // =====================================================================
+      // 4. CORAL REEF FISH  (32 spots)
+      // =====================================================================
+      {
+        id: 'fish',
+        title: 'Coral Reef Fish',
+        emoji: '🐠',
+        difficulty: 'Deluxe',
+        palette: {
+          1: { name: 'Ocean Blue', hex: '#38BDF8', text: '#0C4A6E' },
+          2: { name: 'Beach Sand', hex: '#FDE68A', text: '#713F12' },
+          3: { name: 'Bright Orange', hex: '#FB923C', text: '#FFFFFF' },
+          4: { name: 'Lemon Yellow', hex: '#FACC15', text: '#713F12' },
+          5: { name: 'Coral Pink', hex: '#F472B6', text: '#FFFFFF' },
+          6: { name: 'Seaweed Green', hex: '#4ADE80', text: '#14532D' },
+          7: { name: 'Sea Purple', hex: '#A78BFA', text: '#FFFFFF' },
+          8: { name: 'Bubble Blue', hex: '#E0F2FE', text: '#0369A1' }
+        },
+        regions: [
+          // Layered ocean water (3)
+          { id: 'wave_top', color: 8, tag: 'path', attrs: { d: 'M0,0 L400,0 L400,48 Q350,62 300,48 Q250,34 200,48 Q150,62 100,48 Q50,34 0,48 Z' }, lx: 200, ly: 24, fs: 13 },
+          { id: 'water', color: 1, tag: 'rect', attrs: { x: 0, y: 44, width: 400, height: 152 }, lx: 200, ly: 82, fs: 16 },
+          { id: 'water_deep', color: 1, tag: 'rect', attrs: { x: 0, y: 196, width: 400, height: 132 }, lx: 28, ly: 236, fs: 14 },
+
+          // Sand floor layered (2)
+          { id: 'sand_back', color: 2, tag: 'path', attrs: { d: 'M0,318 Q110,290 210,318 Q310,292 400,318 L400,356 L0,356 Z' }, lx: 82, ly: 334, fs: 13 },
+          { id: 'sand', color: 2, tag: 'path', attrs: { d: 'M0,352 Q120,334 240,356 Q330,336 400,356 L400,400 L0,400 Z' }, lx: 200, ly: 382, fs: 14 },
+
+          // Seaweed (4)
+          { id: 'kelp1', color: 6, tag: 'path', attrs: { d: 'M34,330 C16,290 54,250 32,200 C20,174 50,160 54,192 C60,240 40,282 54,330 Z' }, lx: 42, ly: 266, fs: 11 },
+          { id: 'kelp1b', color: 6, tag: 'path', attrs: { d: 'M62,332 C52,300 78,274 68,242 C64,224 84,220 84,242 C88,274 70,302 78,332 Z' }, lx: 72, ly: 288, fs: 10 },
+          { id: 'kelp2', color: 6, tag: 'path', attrs: { d: 'M348,334 C324,290 368,250 344,196 C334,170 366,162 368,194 C378,244 352,286 368,334 Z' }, lx: 356, ly: 266, fs: 11 },
+          { id: 'kelp2b', color: 6, tag: 'path', attrs: { d: 'M324,334 C314,306 334,284 326,256 C322,240 340,236 340,256 C344,284 330,308 338,334 Z' }, lx: 332, ly: 294, fs: 10 },
+
+          // Corals + shells + starfish (5)
+          { id: 'coral_l', color: 5, tag: 'path', attrs: { d: 'M86,334 C76,304 62,290 76,278 C86,270 96,288 100,302 C104,280 112,262 126,268 C138,274 128,300 120,312 C132,300 148,298 148,312 C148,324 130,334 116,336 Z' }, lx: 112, ly: 312, fs: 12 },
+          { id: 'coral_r', color: 7, tag: 'path', attrs: { d: 'M278,334 C264,310 272,292 288,298 C292,276 306,266 318,278 C326,286 318,304 316,312 C328,298 344,300 342,316 C340,328 320,334 306,336 Z' }, lx: 306, ly: 312, fs: 12 },
+          { id: 'starfish', color: 7, tag: 'path', attrs: { d: 'M198,324 L206,342 L226,342 L210,354 L216,374 L198,362 L180,374 L186,354 L170,342 L190,342 Z' }, lx: 198, ly: 350, fs: 11 },
+          { id: 'shell_l', color: 5, tag: 'path', attrs: { d: 'M108,378 A20,16 0 0,1 148,378 Z' }, lx: 128, ly: 370, fs: 10 },
+          { id: 'shell_r', color: 3, tag: 'path', attrs: { d: 'M258,378 A20,16 0 0,1 298,378 Z' }, lx: 278, ly: 370, fs: 10 },
+
+          // Bubbles (5)
+          { id: 'b1', color: 8, tag: 'circle', attrs: { cx: 88, cy: 132, r: 17 }, lx: 88, ly: 132, fs: 12 },
+          { id: 'b2', color: 8, tag: 'circle', attrs: { cx: 116, cy: 84, r: 13 }, lx: 116, ly: 84, fs: 11 },
+          { id: 'b3', color: 8, tag: 'circle', attrs: { cx: 306, cy: 96, r: 19 }, lx: 306, ly: 96, fs: 12 },
+          { id: 'b4', color: 8, tag: 'circle', attrs: { cx: 344, cy: 132, r: 13 }, lx: 344, ly: 132, fs: 11 },
+          { id: 'b5', color: 8, tag: 'circle', attrs: { cx: 66, cy: 176, r: 11 }, lx: 66, ly: 176, fs: 10 },
+
+          // Main Fish Fins & Tail (4)
+          { id: 'f_tail', color: 4, tag: 'path', attrs: { d: 'M264,196 L330,144 C338,176 338,216 330,248 Z' }, lx: 304, ly: 196, fs: 14 },
+          { id: 'f_tail_tip', color: 5, tag: 'path', attrs: { d: 'M316,154 L330,144 C338,176 338,216 330,248 L316,238 Z' }, lx: 326, ly: 196, fs: 10 },
+          { id: 'f_top', color: 4, tag: 'path', attrs: { d: 'M148,154 C168,108 228,106 248,156 Z' }, lx: 200, ly: 132, fs: 13 },
+          { id: 'f_bot', color: 4, tag: 'path', attrs: { d: 'M172,240 C186,276 226,278 238,236 Z' }, lx: 206, ly: 256, fs: 12 },
+
+          // Main Fish Body & Stripes & Fin (5)
+          { id: 'f_body', color: 3, tag: 'ellipse', attrs: { cx: 192, cy: 196, rx: 86, ry: 56 }, lx: 136, ly: 214, fs: 13 },
+          { id: 'f_st1', color: 5, tag: 'path', attrs: { d: 'M176,142 C190,170 190,222 176,250 L204,250 C216,222 216,170 204,142 Z' }, lx: 194, ly: 196, fs: 12 },
+          { id: 'f_st2', color: 4, tag: 'path', attrs: { d: 'M228,148 C238,172 238,220 228,244 L248,238 C258,214 258,178 248,154 Z' }, lx: 244, ly: 196, fs: 11 },
+          { id: 'f_sidefin', color: 4, tag: 'ellipse', attrs: { cx: 164, cy: 212, rx: 16, ry: 10, transform: 'rotate(-22 164 212)' }, lx: 164, ly: 212, fs: 10 },
+          { id: 'f_cheek', color: 5, tag: 'circle', attrs: { cx: 152, cy: 198, r: 8 }, lx: 152, ly: 198, fs: 9 },
+
+          // Tiny Buddy Fish (2)
+          { id: 'bf_body', color: 5, tag: 'ellipse', attrs: { cx: 156, cy: 86, rx: 22, ry: 13 }, lx: 156, ly: 86, fs: 10 },
+          { id: 'bf_tail', color: 4, tag: 'path', attrs: { d: 'M176,86 L192,74 L192,98 Z' }, lx: 186, ly: 86, fs: 9 },
+
+          // Pebble trio on sand (2)
+          { id: 'peb1', color: 7, tag: 'ellipse', attrs: { cx: 64, cy: 374, rx: 16, ry: 9 }, lx: 64, ly: 374, fs: 9 },
+          { id: 'peb2', color: 6, tag: 'ellipse', attrs: { cx: 342, cy: 372, rx: 16, ry: 9 }, lx: 342, ly: 372, fs: 9 }
+        ],
+        details: [
+          { tag: 'circle', attrs: { cx: 140, cy: 180, r: 10, fill: '#FFFFFF', stroke: '#1E293B', 'stroke-width': 2.5 } },
+          { tag: 'circle', attrs: { cx: 137, cy: 180, r: 5, fill: '#1E293B' } },
+          { tag: 'circle', attrs: { cx: 135, cy: 177, r: 2, fill: '#FFFFFF' } },
+          { tag: 'path', attrs: { d: 'M110,204 Q124,216 134,206', stroke: '#7C2D12', 'stroke-width': 2.6, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'circle', attrs: { cx: 142, cy: 84, r: 2.5, fill: '#1E293B' } }
+        ]
+      },
+
+      // =====================================================================
+      // 5. SWEET ICE CREAM  (32 spots)
+      // =====================================================================
+      {
+        id: 'icecream',
+        title: 'Sweet Ice Cream',
+        emoji: '🍦',
+        difficulty: 'Deluxe',
+        palette: {
+          1: { name: 'Pastel Sky', hex: '#BAE6FD', text: '#0C4A6E' },
+          2: { name: 'Strawberry', hex: '#F472B6', text: '#FFFFFF' },
+          3: { name: 'Vanilla Cream', hex: '#FEF08A', text: '#713F12' },
+          4: { name: 'Mint Chip', hex: '#6EE7B7', text: '#064E3B' },
+          5: { name: 'Cherry Red', hex: '#EF4444', text: '#FFFFFF' },
+          6: { name: 'Waffle Cone', hex: '#E6A15C', text: '#451A03' },
+          7: { name: 'Berry Dots', hex: '#C084FC', text: '#FFFFFF' },
+          8: { name: 'Tangerine', hex: '#FB923C', text: '#FFFFFF' }
+        },
+        regions: [
+          // Striped candy backdrop (3)
+          { id: 'bg', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 140 }, lx: 64, ly: 34, fs: 15 },
+          { id: 'bg_mid', color: 3, tag: 'rect', attrs: { x: 0, y: 140, width: 400, height: 130 }, lx: 28, ly: 204, fs: 13 },
+          { id: 'bg_bot', color: 1, tag: 'rect', attrs: { x: 0, y: 270, width: 400, height: 130 }, lx: 34, ly: 368, fs: 13 },
+
+          // Playful backdrop dots & stars (6)
+          { id: 'dot1', color: 7, tag: 'circle', attrs: { cx: 68, cy: 112, r: 22 }, lx: 68, ly: 112, fs: 13 },
+          { id: 'dot2', color: 8, tag: 'circle', attrs: { cx: 332, cy: 96, r: 24 }, lx: 332, ly: 96, fs: 13 },
+          { id: 'dot3', color: 7, tag: 'circle', attrs: { cx: 328, cy: 238, r: 20 }, lx: 328, ly: 238, fs: 12 },
+          { id: 'dot4', color: 8, tag: 'circle', attrs: { cx: 72, cy: 256, r: 22 }, lx: 72, ly: 256, fs: 13 },
+          { id: 'dot5', color: 2, tag: 'circle', attrs: { cx: 92, cy: 338, r: 18 }, lx: 92, ly: 338, fs: 11 },
+          { id: 'dot6', color: 4, tag: 'circle', attrs: { cx: 306, cy: 332, r: 18 }, lx: 306, ly: 332, fs: 11 },
+
+          // Wafer straw sticking out! (2)
+          { id: 'wafer1', color: 6, tag: 'rect', attrs: { x: 248, y: 40, width: 22, height: 58, rx: 6, transform: 'rotate(24 259 69)' }, lx: 262, ly: 58, fs: 10 },
+          { id: 'wafer2', color: 5, tag: 'rect', attrs: { x: 244, y: 66, width: 22, height: 14, rx: 3, transform: 'rotate(24 255 73)' }, lx: 255, ly: 73, fs: 9 },
+
+          // Waffle Cone split into 3 bands + napkin cuff (4)
+          { id: 'cone_top', color: 6, tag: 'path', attrs: { d: 'M132,232 L268,232 L250,274 L150,274 Z' }, lx: 200, ly: 254, fs: 13 },
+          { id: 'cone_mid', color: 8, tag: 'path', attrs: { d: 'M150,274 L250,274 L228,322 L172,322 Z' }, lx: 200, ly: 298, fs: 13 },
+          { id: 'cone_tip', color: 6, tag: 'path', attrs: { d: 'M172,322 L228,322 L200,378 Z' }, lx: 200, ly: 344, fs: 12 },
+          { id: 'cuff', color: 2, tag: 'rect', attrs: { x: 130, y: 224, width: 140, height: 18, rx: 9 }, lx: 200, ly: 233, fs: 10 },
+
+          // Bottom Scoop (Strawberry) + cream wave (2)
+          { id: 'scoop_b', color: 2, tag: 'path', attrs: { d: 'M122,226 A78,60 0 0,1 278,226 Z' }, lx: 152, ly: 206, fs: 14 },
+          { id: 'drip_b', color: 7, tag: 'path', attrs: { d: 'M126,220 C140,206 164,206 178,220 C192,206 218,206 232,220 C246,206 266,206 274,220 Z' }, lx: 200, ly: 214, fs: 9 },
+
+          // Middle Scoop (Mint) + side drips (2)
+          { id: 'scoop_m', color: 4, tag: 'path', attrs: { d: 'M130,174 A70,56 0 0,1 270,174 Z' }, lx: 244, ly: 152, fs: 14 },
+          { id: 'scoop_m_d', color: 4, tag: 'circle', attrs: { cx: 144, cy: 174, r: 12 }, lx: 144, ly: 174, fs: 9 },
+
+          // Top Scoop (Vanilla) + chocolate/berry glaze cap (2)
+          { id: 'scoop_t', color: 3, tag: 'path', attrs: { d: 'M144,122 A56,48 0 0,1 256,122 Z' }, lx: 200, ly: 108, fs: 13 },
+          { id: 'glaze', color: 7, tag: 'path', attrs: { d: 'M154,96 A48,28 0 0,1 246,96 C236,104 222,94 214,104 C202,94 190,104 178,94 C168,104 158,102 154,96 Z' }, lx: 200, ly: 86, fs: 10 },
+
+          // Cherry & leaf (2)
+          { id: 'cherry', color: 5, tag: 'circle', attrs: { cx: 196, cy: 52, r: 22 }, lx: 196, ly: 52, fs: 13 },
+          { id: 'ch_leaf', color: 4, tag: 'ellipse', attrs: { cx: 224, cy: 26, rx: 14, ry: 7, transform: 'rotate(-24 224 26)' }, lx: 224, ly: 26, fs: 9 },
+
+          // Big clickable sprinkles (8)
+          { id: 'sp1', color: 8, tag: 'ellipse', attrs: { cx: 196, cy: 192, rx: 12, ry: 7, transform: 'rotate(-18 196 192)' }, lx: 196, ly: 192, fs: 9 },
+          { id: 'sp2', color: 5, tag: 'ellipse', attrs: { cx: 242, cy: 196, rx: 12, ry: 7, transform: 'rotate(20 242 196)' }, lx: 242, ly: 196, fs: 9 },
+          { id: 'sp3', color: 7, tag: 'ellipse', attrs: { cx: 162, cy: 148, rx: 12, ry: 7, transform: 'rotate(16 162 148)' }, lx: 162, ly: 148, fs: 9 },
+          { id: 'sp4', color: 2, tag: 'ellipse', attrs: { cx: 204, cy: 146, rx: 12, ry: 7, transform: 'rotate(-16 204 146)' }, lx: 204, ly: 146, fs: 9 },
+          { id: 'sp5', color: 3, tag: 'ellipse', attrs: { cx: 186, cy: 164, rx: 11, ry: 6, transform: 'rotate(14 186 164)' }, lx: 186, ly: 164, fs: 9 },
+          { id: 'sp6', color: 8, tag: 'ellipse', attrs: { cx: 228, cy: 170, rx: 11, ry: 6, transform: 'rotate(-18 228 170)' }, lx: 228, ly: 170, fs: 9 },
+          { id: 'sp7', color: 5, tag: 'circle', attrs: { cx: 172, cy: 114, r: 7 }, lx: 172, ly: 114, fs: 9 },
+          { id: 'sp8', color: 2, tag: 'circle', attrs: { cx: 228, cy: 114, r: 7 }, lx: 228, ly: 114, fs: 9 }
+        ],
+        details: [
+          { tag: 'path', attrs: { d: 'M198,32 Q208,12 228,14', stroke: '#15803D', 'stroke-width': 4, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M186,46 A10,10 0 0,1 194,38', stroke: '#FFFFFF', 'stroke-width': 2.5, 'stroke-linecap': 'round', fill: 'none' } },
+          { tag: 'path', attrs: { d: 'M158,248 L242,286 M174,284 L228,318 M242,248 L158,286', stroke: '#92400E', 'stroke-width': 2, opacity: 0.35, 'stroke-linecap': 'round' } }
+        ]
+      },
+
+      // =====================================================================
+      // 6. FAIRY CASTLE  (36 spots)
+      // =====================================================================
+      {
+        id: 'castle',
+        title: 'Fairy Castle',
+        emoji: '🏰',
+        difficulty: 'Deluxe',
+        palette: {
+          1: { name: 'Sky Blue', hex: '#7DD3FC', text: '#0C4A6E' },
+          2: { name: 'Meadow Green', hex: '#4ADE80', text: '#14532D' },
+          3: { name: 'Castle Pink', hex: '#FBCFE8', text: '#831843' },
+          4: { name: 'Royal Purple', hex: '#C084FC', text: '#FFFFFF' },
+          5: { name: 'Gold Yellow', hex: '#FACC15', text: '#713F12' },
+          6: { name: 'Cream Stone', hex: '#FEF3C7', text: '#78350F' },
+          7: { name: 'Wood Door', hex: '#B45309', text: '#FFFFFF' },
+          8: { name: 'Rose Accent', hex: '#F472B6', text: '#FFFFFF' }
+        },
+        regions: [
+          // Sky + sun + clouds (4)
+          { id: 'sky', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 170 }, lx: 120, ly: 30, fs: 15 },
+          { id: 'sky_low', color: 1, tag: 'rect', attrs: { x: 0, y: 170, width: 400, height: 154 }, lx: 26, ly: 204, fs: 13 },
+          { id: 'sun', color: 5, tag: 'circle', attrs: { cx: 344, cy: 58, r: 28 }, lx: 344, ly: 58, fs: 14 },
+          { id: 'c_cloud', color: 6, tag: 'path', attrs: { d: 'M32,78 C18,78 16,60 30,56 C34,40 58,38 68,52 C82,42 104,50 104,66 C114,68 112,78 96,78 Z' }, lx: 66, ly: 62, fs: 12 },
+
+          // Hills (2)
+          { id: 'grass_back', color: 2, tag: 'path', attrs: { d: 'M0,318 Q100,288 200,316 Q300,288 400,318 L400,356 L0,356 Z' }, lx: 48, ly: 334, fs: 13 },
+          { id: 'grass', color: 2, tag: 'path', attrs: { d: 'M0,354 Q120,334 240,356 Q330,336 400,356 L400,400 L0,400 Z' }, lx: 62, ly: 378, fs: 14 },
+
+          // Side trees (4)
+          { id: 'trunk_l', color: 7, tag: 'rect', attrs: { x: 24, y: 292, width: 16, height: 38, rx: 4 }, lx: 32, ly: 312, fs: 9 },
+          { id: 'tree_l', color: 2, tag: 'circle', attrs: { cx: 32, cy: 274, r: 24 }, lx: 32, ly: 274, fs: 12 },
+          { id: 'trunk_r', color: 7, tag: 'rect', attrs: { x: 360, y: 292, width: 16, height: 38, rx: 4 }, lx: 368, ly: 312, fs: 9 },
+          { id: 'tree_r', color: 2, tag: 'circle', attrs: { cx: 368, cy: 274, r: 24 }, lx: 368, ly: 274, fs: 12 },
+
+          // Main keep wall & battlements (4)
+          { id: 'main_wall', color: 3, tag: 'rect', attrs: { x: 132, y: 202, width: 136, height: 130 }, lx: 200, ly: 256, fs: 15 },
+          { id: 'bat_l', color: 6, tag: 'rect', attrs: { x: 134, y: 186, width: 18, height: 18, rx: 3 }, lx: 143, ly: 195, fs: 9 },
+          { id: 'bat_r', color: 6, tag: 'rect', attrs: { x: 248, y: 186, width: 18, height: 18, rx: 3 }, lx: 257, ly: 195, fs: 9 },
+          { id: 'keep_heart', color: 8, tag: 'path', attrs: { d: 'M216,222 C216,212 204,208 200,218 C196,208 184,212 184,222 C184,234 200,244 200,244 C200,244 216,234 216,222 Z' }, lx: 200, ly: 224, fs: 10 },
+
+          // Center tall tower + roof + flag (4)
+          { id: 'c_tower', color: 6, tag: 'rect', attrs: { x: 166, y: 118, width: 68, height: 84 }, lx: 200, ly: 180, fs: 13 },
+          { id: 'c_roof', color: 4, tag: 'path', attrs: { d: 'M154,120 L200,46 L246,120 Z' }, lx: 200, ly: 96, fs: 13 },
+          { id: 'c_flag', color: 8, tag: 'path', attrs: { d: 'M200,20 L236,30 L200,42 Z' }, lx: 213, ly: 31, fs: 10 },
+          { id: 'c_band', color: 5, tag: 'rect', attrs: { x: 162, y: 116, width: 76, height: 10, rx: 4 }, lx: 200, ly: 121, fs: 8 },
+
+          // Left tower + roof + band + flag (4)
+          { id: 'l_tower', color: 6, tag: 'rect', attrs: { x: 66, y: 176, width: 66, height: 156 }, lx: 99, ly: 280, fs: 13 },
+          { id: 'l_roof', color: 4, tag: 'path', attrs: { d: 'M54,178 L99,112 L144,178 Z' }, lx: 99, ly: 156, fs: 13 },
+          { id: 'l_band', color: 5, tag: 'rect', attrs: { x: 62, y: 174, width: 74, height: 10, rx: 4 }, lx: 99, ly: 179, fs: 8 },
+          { id: 'l_flag', color: 5, tag: 'path', attrs: { d: 'M99,86 L130,96 L99,108 Z' }, lx: 110, ly: 97, fs: 10 },
+
+          // Right tower + roof + band + flag (4)
+          { id: 'r_tower', color: 6, tag: 'rect', attrs: { x: 268, y: 176, width: 66, height: 156 }, lx: 301, ly: 280, fs: 13 },
+          { id: 'r_roof', color: 4, tag: 'path', attrs: { d: 'M256,178 L301,112 L346,178 Z' }, lx: 301, ly: 156, fs: 13 },
+          { id: 'r_band', color: 5, tag: 'rect', attrs: { x: 264, y: 174, width: 74, height: 10, rx: 4 }, lx: 301, ly: 179, fs: 8 },
+          { id: 'r_flag', color: 5, tag: 'path', attrs: { d: 'M301,86 L332,96 L301,108 Z' }, lx: 312, ly: 97, fs: 10 },
+
+          // Gate Door + arch frame (2)
+          { id: 'door_arch', color: 5, tag: 'path', attrs: { d: 'M162,332 L162,288 A38,38 0 0,1 238,288 L238,332 Z' }, lx: 200, ly: 268, fs: 10 },
+          { id: 'door', color: 7, tag: 'path', attrs: { d: 'M172,332 L172,292 A28,28 0 0,1 228,292 L228,332 Z' }, lx: 200, ly: 306, fs: 13 },
+
+          // Windows (5)
+          { id: 'win_l', color: 8, tag: 'path', attrs: { d: 'M85,232 L85,212 A14,14 0 0,1 113,212 L113,232 Z' }, lx: 99, ly: 218, fs: 10 },
+          { id: 'win_l2', color: 4, tag: 'rect', attrs: { x: 87, y: 252, width: 24, height: 16, rx: 6 }, lx: 99, ly: 260, fs: 9 },
+          { id: 'win_r', color: 8, tag: 'path', attrs: { d: 'M287,232 L287,212 A14,14 0 0,1 315,212 L315,232 Z' }, lx: 301, ly: 218, fs: 10 },
+          { id: 'win_r2', color: 4, tag: 'rect', attrs: { x: 289, y: 252, width: 24, height: 16, rx: 6 }, lx: 301, ly: 260, fs: 9 },
+          { id: 'win_c', color: 8, tag: 'circle', attrs: { cx: 200, cy: 148, r: 14 }, lx: 200, ly: 148, fs: 11 },
+
+          // Pathway + stepping stones (3)
+          { id: 'path_way', color: 6, tag: 'path', attrs: { d: 'M174,332 L226,332 L248,400 L152,400 Z' }, lx: 200, ly: 344, fs: 11 },
+          { id: 'stone1', color: 3, tag: 'ellipse', attrs: { cx: 186, cy: 368, rx: 14, ry: 8 }, lx: 186, ly: 368, fs: 9 },
+          { id: 'stone2', color: 3, tag: 'ellipse', attrs: { cx: 214, cy: 384, rx: 16, ry: 8 }, lx: 214, ly: 384, fs: 9 }
+        ],
+        details: [
+          { tag: 'line', attrs: { x1: 200, y1: 18, x2: 200, y2: 46, stroke: '#334155', 'stroke-width': 3, 'stroke-linecap': 'round' } },
+          { tag: 'line', attrs: { x1: 99, y1: 84, x2: 99, y2: 112, stroke: '#334155', 'stroke-width': 3, 'stroke-linecap': 'round' } },
+          { tag: 'line', attrs: { x1: 301, y1: 84, x2: 301, y2: 112, stroke: '#334155', 'stroke-width': 3, 'stroke-linecap': 'round' } },
+          { tag: 'circle', attrs: { cx: 216, cy: 304, r: 3.5, fill: '#FACC15', stroke: '#78350F', 'stroke-width': 1.2 } }
+        ]
+      },
+
+      // =====================================================================
+      // 7. HAPPY DINO  (34 spots) — NEW!
+      // =====================================================================
+      {
+        id: 'dino',
+        title: 'Happy Dino',
+        emoji: '🦕',
+        difficulty: 'New · Deluxe',
+        palette: {
+          1: { name: 'Sky Blue', hex: '#7DD3FC', text: '#0C4A6E' },
+          2: { name: 'Sunny Yellow', hex: '#FDE047', text: '#713F12' },
+          3: { name: 'Dino Green', hex: '#4ADE80', text: '#14532D' },
+          4: { name: 'Lime Belly', hex: '#A3E635', text: '#365314' },
+          5: { name: 'Volcano Brown', hex: '#A16207', text: '#FFFFFF' },
+          6: { name: 'Lava Orange', hex: '#FB923C', text: '#FFFFFF' },
+          7: { name: 'Berry Red', hex: '#F87171', text: '#FFFFFF' },
+          8: { name: 'Soft Cloud', hex: '#E0F2FE', text: '#0369A1' }
+        },
+        regions: [
+          // Sky & Sun & Clouds (4)
+          { id: 'sky', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 290 }, lx: 196, ly: 32, fs: 16 },
+          { id: 'sun', color: 2, tag: 'circle', attrs: { cx: 56, cy: 56, r: 32 }, lx: 56, ly: 56, fs: 14 },
+          { id: 'cl1', color: 8, tag: 'path', attrs: { d: 'M132,76 C120,76 116,60 128,54 C132,38 156,36 168,48 C180,38 202,44 202,62 C214,64 210,76 194,76 Z' }, lx: 166, ly: 58, fs: 12 },
+          { id: 'cl2', color: 8, tag: 'path', attrs: { d: 'M292,66 C280,66 278,52 288,48 C292,34 314,32 324,44 C336,36 356,42 356,56 C366,58 362,66 348,66 Z' }, lx: 320, ly: 50, fs: 12 },
+
+          // Volcano + lava cap + smoke puff (3)
+          { id: 'volc', color: 5, tag: 'path', attrs: { d: 'M242,296 L296,158 L342,158 L394,296 Z' }, lx: 318, ly: 242, fs: 14 },
+          { id: 'lava', color: 6, tag: 'path', attrs: { d: 'M296,158 L342,158 L352,188 L334,178 L322,196 L306,178 L286,188 Z' }, lx: 318, ly: 170, fs: 11 },
+          { id: 'smoke', color: 8, tag: 'path', attrs: { d: 'M298,144 C288,144 286,128 298,124 C302,108 328,106 336,122 C350,122 352,144 334,144 Z' }, lx: 318, ly: 130, fs: 11 },
+
+          // Rolling meadow (2)
+          { id: 'hill', color: 4, tag: 'path', attrs: { d: 'M0,290 Q110,262 220,288 Q310,266 400,290 L400,348 L0,348 Z' }, lx: 242, ly: 318, fs: 13 },
+          { id: 'ground', color: 3, tag: 'path', attrs: { d: 'M0,342 Q120,322 240,344 Q330,324 400,344 L400,400 L0,400 Z' }, lx: 200, ly: 378, fs: 15 },
+
+          // Palm tree left (4)
+          { id: 'p_trunk', color: 5, tag: 'path', attrs: { d: 'M30,324 Q42,262 34,200 L52,200 Q60,262 48,324 Z' }, lx: 46, ly: 266, fs: 11 },
+          { id: 'p_l1', color: 3, tag: 'ellipse', attrs: { cx: 22, cy: 194, rx: 24, ry: 10, transform: 'rotate(-24 22 194)' }, lx: 22, ly: 194, fs: 9 },
+          { id: 'p_l2', color: 3, tag: 'ellipse', attrs: { cx: 68, cy: 192, rx: 24, ry: 10, transform: 'rotate(20 68 192)' }, lx: 68, ly: 192, fs: 9 },
+          { id: 'p_l3', color: 4, tag: 'ellipse', attrs: { cx: 44, cy: 174, rx: 22, ry: 10, transform: 'rotate(-8 44 174)' }, lx: 44, ly: 174, fs: 9 },
+
+          // Dino back spikes (5)
+          { id: 'sp1', color: 6, tag: 'path', attrs: { d: 'M126,188 L112,170 L138,176 Z' }, lx: 126, ly: 178, fs: 9 },
+          { id: 'sp2', color: 7, tag: 'path', attrs: { d: 'M144,174 L136,154 L158,164 Z' }, lx: 146, ly: 164, fs: 9 },
+          { id: 'sp3', color: 6, tag: 'path', attrs: { d: 'M164,196 L152,180 L176,184 Z' }, lx: 164, ly: 188, fs: 9 },
+          { id: 'sp4', color: 7, tag: 'path', attrs: { d: 'M110,224 L92,212 L114,208 Z' }, lx: 106, ly: 214, fs: 9 },
+          { id: 'sp5', color: 6, tag: 'path', attrs: { d: 'M98,256 L80,248 L100,240 Z' }, lx: 94, ly: 248, fs: 9 },
+
+          // Dino tail, legs, body, belly (6)
+          { id: 'd_tail', color: 3, tag: 'path', attrs: { d: 'M144,296 C92,294 64,264 60,232 C76,246 98,262 146,268 Z' }, lx: 94, ly: 274, fs: 11 },
+          { id: 'd_body', color: 3, tag: 'ellipse', attrs: { cx: 182, cy: 272, rx: 58, ry: 48 }, lx: 158, ly: 256, fs: 13 },
+          { id: 'd_belly', color: 4, tag: 'ellipse', attrs: { cx: 194, cy: 282, rx: 34, ry: 34 }, lx: 194, ly: 282, fs: 12 },
+          { id: 'd_leg1', color: 3, tag: 'rect', attrs: { x: 140, y: 304, width: 28, height: 42, rx: 10 }, lx: 154, ly: 326, fs: 11 },
+          { id: 'd_leg2', color: 3, tag: 'rect', attrs: { x: 194, y: 304, width: 28, height: 42, rx: 10 }, lx: 208, ly: 326, fs: 11 },
+          { id: 'd_neck', color: 3, tag: 'path', attrs: { d: 'M198,242 C202,200 202,168 202,148 L242,148 C242,188 238,226 232,256 Z' }, lx: 222, ly: 202, fs: 12 },
+
+          // Dino head + cheek (2)
+          { id: 'd_head', color: 3, tag: 'ellipse', attrs: { cx: 238, cy: 144, rx: 40, ry: 28 }, lx: 228, ly: 134, fs: 13 },
+          { id: 'd_cheek', color: 7, tag: 'circle', attrs: { cx: 252, cy: 154, r: 8 }, lx: 252, ly: 154, fs: 9 },
+
+          // Dino spots (3)
+          { id: 'ds1', color: 2, tag: 'circle', attrs: { cx: 148, cy: 276, r: 10 }, lx: 148, ly: 276, fs: 9 },
+          { id: 'ds2', color: 6, tag: 'circle', attrs: { cx: 162, cy: 244, r: 9 }, lx: 162, ly: 244, fs: 9 },
+          { id: 'ds3', color: 2, tag: 'circle', attrs: { cx: 222, cy: 174, r: 8 }, lx: 222, ly: 174, fs: 9 },
+
+          // Dino eggs & nest & ferns (5)
+          { id: 'egg1', color: 8, tag: 'ellipse', attrs: { cx: 288, cy: 332, rx: 16, ry: 20 }, lx: 288, ly: 332, fs: 10 },
+          { id: 'egg2', color: 2, tag: 'ellipse', attrs: { cx: 318, cy: 336, rx: 14, ry: 18 }, lx: 318, ly: 336, fs: 10 },
+          { id: 'nest', color: 5, tag: 'path', attrs: { d: 'M264,344 L344,344 C340,362 268,362 264,344 Z' }, lx: 304, ly: 352, fs: 10 },
+          { id: 'fern1', color: 3, tag: 'circle', attrs: { cx: 88, cy: 354, r: 16 }, lx: 88, ly: 354, fs: 10 },
+          { id: 'fern2', color: 4, tag: 'circle', attrs: { cx: 358, cy: 356, r: 15 }, lx: 358, ly: 356, fs: 10 }
+        ],
+        details: [
+          { tag: 'circle', attrs: { cx: 244, cy: 136, r: 6, fill: '#FFFFFF', stroke: '#1E293B', 'stroke-width': 2 } },
+          { tag: 'circle', attrs: { cx: 246, cy: 136, r: 3, fill: '#1E293B' } },
+          { tag: 'path', attrs: { d: 'M236,158 Q254,166 268,154', stroke: '#14532D', 'stroke-width': 2.5, 'stroke-linecap': 'round', fill: 'none' } }
+        ]
+      },
+
+      // =====================================================================
+      // 8. SPACE ROCKET  (34 spots) — NEW!
+      // =====================================================================
+      {
+        id: 'rocket',
+        title: 'Space Rocket',
+        emoji: '🚀',
+        difficulty: 'New · Deluxe',
+        palette: {
+          1: { name: 'Night Navy', hex: '#3B4CCA', text: '#FFFFFF' },
+          2: { name: 'Cosmic Indigo', hex: '#6366F1', text: '#FFFFFF' },
+          3: { name: 'Rocket Red', hex: '#EF4444', text: '#FFFFFF' },
+          4: { name: 'Cloud Silver', hex: '#E2E8F0', text: '#0F172A' },
+          5: { name: 'Star Yellow', hex: '#FACC15', text: '#713F12' },
+          6: { name: 'Flame Orange', hex: '#FB923C', text: '#FFFFFF' },
+          7: { name: 'Planet Teal', hex: '#2DD4BF', text: '#134E4A' },
+          8: { name: 'Window Blue', hex: '#7DD3FC', text: '#0C4A6E' }
+        },
+        regions: [
+          // Space sky bands (2)
+          { id: 'sp_top', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 200 }, lx: 196, ly: 28, fs: 15 },
+          { id: 'sp_bot', color: 2, tag: 'rect', attrs: { x: 0, y: 200, width: 400, height: 200 }, lx: 38, ly: 368, fs: 15 },
+
+          // Moon & craters (4)
+          { id: 'moon', color: 4, tag: 'circle', attrs: { cx: 68, cy: 76, r: 44 }, lx: 78, ly: 52, fs: 13 },
+          { id: 'cr1', color: 2, tag: 'circle', attrs: { cx: 52, cy: 76, r: 10 }, lx: 52, ly: 76, fs: 9 },
+          { id: 'cr2', color: 2, tag: 'circle', attrs: { cx: 82, cy: 94, r: 12 }, lx: 82, ly: 94, fs: 9 },
+          { id: 'cr3', color: 2, tag: 'circle', attrs: { cx: 88, cy: 62, r: 7 }, lx: 88, ly: 62, fs: 8 },
+
+          // Ringed Planet right (4)
+          { id: 'p_ring_b', color: 6, tag: 'ellipse', attrs: { cx: 326, cy: 112, rx: 58, ry: 16, transform: 'rotate(-18 326 112)' }, lx: 284, ly: 124, fs: 10 },
+          { id: 'planet', color: 7, tag: 'circle', attrs: { cx: 326, cy: 112, r: 32 }, lx: 326, ly: 104, fs: 13 },
+          { id: 'p_stripe', color: 8, tag: 'rect', attrs: { x: 296, y: 114, width: 60, height: 10, rx: 5 }, lx: 326, ly: 119, fs: 8 },
+          { id: 'p_ring_f', color: 5, tag: 'ellipse', attrs: { cx: 332, cy: 118, rx: 22, ry: 6, transform: 'rotate(-18 332 118)' }, lx: 332, ly: 118, fs: 8 },
+
+          // Small planet bottom-right (2)
+          { id: 'mp', color: 3, tag: 'circle', attrs: { cx: 336, cy: 316, r: 26 }, lx: 336, ly: 316, fs: 12 },
+          { id: 'mp_dot', color: 6, tag: 'circle', attrs: { cx: 326, cy: 306, r: 8 }, lx: 326, ly: 306, fs: 8 },
+
+          // Stars (6)
+          { id: 'st1', color: 5, tag: 'path', attrs: { d: 'M146,56 L151,70 L166,72 L154,82 L158,96 L146,88 L134,96 L138,82 L126,72 L141,70 Z' }, lx: 146, ly: 76, fs: 10 },
+          { id: 'st2', color: 5, tag: 'path', attrs: { d: 'M58,196 L64,212 L80,214 L68,224 L72,240 L58,230 L44,240 L48,224 L36,214 L52,212 Z' }, lx: 58, ly: 218, fs: 10 },
+          { id: 'st3', color: 5, tag: 'path', attrs: { d: 'M348,214 L353,228 L368,230 L356,240 L360,254 L348,246 L336,254 L340,240 L328,230 L343,228 Z' }, lx: 348, ly: 234, fs: 10 },
+          { id: 'st4', color: 5, tag: 'path', attrs: { d: 'M98,298 L102,310 L114,312 L104,320 L108,332 L98,324 L88,332 L92,320 L82,312 L94,310 Z' }, lx: 98, ly: 316, fs: 9 },
+          { id: 'st5', color: 8, tag: 'circle', attrs: { cx: 256, cy: 52, r: 10 }, lx: 256, ly: 52, fs: 9 },
+          { id: 'st6', color: 8, tag: 'circle', attrs: { cx: 288, cy: 204, r: 9 }, lx: 288, ly: 204, fs: 9 },
+
+          // Exhaust Flames (3)
+          { id: 'fl_out', color: 3, tag: 'path', attrs: { d: 'M162,276 C158,326 184,366 200,382 C216,366 242,326 238,276 Z' }, lx: 172, ly: 306, fs: 11 },
+          { id: 'fl_mid', color: 6, tag: 'path', attrs: { d: 'M174,276 C172,314 190,342 200,356 C210,342 228,314 226,276 Z' }, lx: 200, ly: 332, fs: 10 },
+          { id: 'fl_in', color: 5, tag: 'path', attrs: { d: 'M186,276 C186,298 194,314 200,322 C206,314 214,298 214,276 Z' }, lx: 200, ly: 298, fs: 10 },
+
+          // Rocket Fins (3)
+          { id: 'fin_l', color: 3, tag: 'path', attrs: { d: 'M158,214 L116,274 L162,274 Z' }, lx: 142, ly: 256, fs: 11 },
+          { id: 'fin_r', color: 3, tag: 'path', attrs: { d: 'M242,214 L284,274 L238,274 Z' }, lx: 258, ly: 256, fs: 11 },
+          { id: 'fin_c', color: 3, tag: 'rect', attrs: { x: 192, y: 234, width: 16, height: 42, rx: 6 }, lx: 200, ly: 254, fs: 9 },
+
+          // Rocket Body bands (4)
+          { id: 'rk_nose', color: 3, tag: 'path', attrs: { d: 'M162,130 C166,86 184,54 200,48 C216,54 234,86 238,130 Z' }, lx: 200, ly: 96, fs: 13 },
+          { id: 'rk_band1', color: 5, tag: 'rect', attrs: { x: 160, y: 128, width: 80, height: 18, rx: 4 }, lx: 200, ly: 137, fs: 10 },
+          { id: 'rk_mid', color: 4, tag: 'rect', attrs: { x: 158, y: 146, width: 84, height: 92, rx: 4 }, lx: 170, ly: 214, fs: 11 },
+          { id: 'rk_band2', color: 5, tag: 'rect', attrs: { x: 160, y: 238, width: 80, height: 18, rx: 4 }, lx: 200, ly: 247, fs: 10 },
+          { id: 'rk_nozzle', color: 7, tag: 'rect', attrs: { x: 166, y: 256, width: 68, height: 22, rx: 4 }, lx: 200, ly: 267, fs: 10 },
+
+          // Porthole windows (3)
+          { id: 'win_ring', color: 3, tag: 'circle', attrs: { cx: 200, cy: 184, r: 24 }, lx: 200, ly: 166, fs: 8 },
+          { id: 'win_glass', color: 8, tag: 'circle', attrs: { cx: 200, cy: 184, r: 16 }, lx: 200, ly: 184, fs: 12 },
+          { id: 'win_s', color: 8, tag: 'circle', attrs: { cx: 200, cy: 222, r: 10 }, lx: 200, ly: 222, fs: 9 },
+
+          // Shooting star dots (2)
+          { id: 'ss1', color: 6, tag: 'ellipse', attrs: { cx: 94, cy: 152, rx: 16, ry: 7, transform: 'rotate(-20 94 152)' }, lx: 94, ly: 152, fs: 9 },
+          { id: 'ss2', color: 7, tag: 'circle', attrs: { cx: 282, cy: 364, r: 14 }, lx: 282, ly: 364, fs: 10 }
+        ],
+        details: [
+          { tag: 'path', attrs: { d: 'M192,176 A10,10 0 0,1 206,174', stroke: '#FFFFFF', 'stroke-width': 2.5, 'stroke-linecap': 'round', fill: 'none' } }
+        ]
+      },
+
+      // =====================================================================
+      // 9. SEA TURTLE  (34 spots) — NEW!
+      // =====================================================================
+      {
+        id: 'turtle',
+        title: 'Sea Turtle',
+        emoji: '🐢',
+        difficulty: 'New · Deluxe',
+        palette: {
+          1: { name: 'Aqua Ocean', hex: '#38BDF8', text: '#0C4A6E' },
+          2: { name: 'Deep Teal', hex: '#14B8A6', text: '#FFFFFF' },
+          3: { name: 'Turtle Green', hex: '#4ADE80', text: '#14532D' },
+          4: { name: 'Shell Olive', hex: '#84CC16', text: '#365314' },
+          5: { name: 'Shell Amber', hex: '#FACC15', text: '#713F12' },
+          6: { name: 'Beach Sand', hex: '#FDE68A', text: '#713F12' },
+          7: { name: 'Coral Pink', hex: '#F472B6', text: '#FFFFFF' },
+          8: { name: 'Bubble Tint', hex: '#E0F2FE', text: '#0369A1' }
+        },
+        regions: [
+          // Ocean waves & floor (4)
+          { id: 'wave', color: 8, tag: 'path', attrs: { d: 'M0,0 L400,0 L400,44 Q350,60 300,44 Q250,28 200,44 Q150,60 100,44 Q50,28 0,44 Z' }, lx: 200, ly: 22, fs: 13 },
+          { id: 'water1', color: 1, tag: 'rect', attrs: { x: 0, y: 40, width: 400, height: 150 }, lx: 56, ly: 82, fs: 15 },
+          { id: 'water2', color: 2, tag: 'rect', attrs: { x: 0, y: 190, width: 400, height: 140 }, lx: 30, ly: 244, fs: 14 },
+          { id: 'sand', color: 6, tag: 'path', attrs: { d: 'M0,330 Q100,304 200,328 Q300,304 400,330 L400,400 L0,400 Z' }, lx: 200, ly: 376, fs: 15 },
+
+          // Turtle flippers & head & tail (6)
+          { id: 't_head', color: 3, tag: 'ellipse', attrs: { cx: 318, cy: 194, rx: 38, ry: 28 }, lx: 312, ly: 184, fs: 13 },
+          { id: 't_cheek', color: 7, tag: 'circle', attrs: { cx: 326, cy: 206, r: 7 }, lx: 326, ly: 206, fs: 8 },
+          { id: 't_fl1', color: 3, tag: 'path', attrs: { d: 'M242,146 C260,96 296,74 316,90 C306,122 284,148 258,162 Z' }, lx: 286, ly: 112, fs: 11 },
+          { id: 't_fl2', color: 3, tag: 'path', attrs: { d: 'M236,246 C254,296 292,312 310,296 C300,266 278,242 252,232 Z' }, lx: 280, ly: 278, fs: 11 },
+          { id: 't_bl1', color: 3, tag: 'ellipse', attrs: { cx: 122, cy: 144, rx: 28, ry: 15, transform: 'rotate(36 122 144)' }, lx: 122, ly: 144, fs: 10 },
+          { id: 't_bl2', color: 3, tag: 'ellipse', attrs: { cx: 122, cy: 248, rx: 28, ry: 15, transform: 'rotate(-36 122 248)' }, lx: 122, ly: 248, fs: 10 },
+          { id: 't_tail', color: 4, tag: 'path', attrs: { d: 'M108,196 L72,188 L72,204 Z' }, lx: 86, ly: 196, fs: 9 },
+
+          // Turtle shell base + patterned scutes (8)
+          { id: 'shell', color: 4, tag: 'ellipse', attrs: { cx: 196, cy: 196, rx: 94, ry: 72 }, lx: 122, ly: 196, fs: 12 },
+          { id: 'sc_c', color: 5, tag: 'polygon', attrs: { points: '170,174 222,174 236,196 222,218 170,218 156,196' }, lx: 196, ly: 196, fs: 13 },
+          { id: 'sc_t1', color: 2, tag: 'polygon', attrs: { points: '150,152 192,140 192,168 164,170' }, lx: 174, ly: 156, fs: 10 },
+          { id: 'sc_t2', color: 2, tag: 'polygon', attrs: { points: '200,140 242,152 228,170 200,168' }, lx: 218, ly: 156, fs: 10 },
+          { id: 'sc_b1', color: 2, tag: 'polygon', attrs: { points: '150,240 192,252 192,224 164,222' }, lx: 174, ly: 236, fs: 10 },
+          { id: 'sc_b2', color: 2, tag: 'polygon', attrs: { points: '200,252 242,240 228,222 200,224' }, lx: 218, ly: 236, fs: 10 },
+          { id: 'sc_r', color: 5, tag: 'ellipse', attrs: { cx: 256, cy: 196, rx: 14, ry: 22 }, lx: 256, ly: 196, fs: 10 },
+          { id: 'sc_l', color: 5, tag: 'ellipse', attrs: { cx: 136, cy: 196, rx: 14, ry: 22 }, lx: 136, ly: 196, fs: 10 },
+
+          // Bubbles (5)
+          { id: 'b1', color: 8, tag: 'circle', attrs: { cx: 364, cy: 148, r: 14 }, lx: 364, ly: 148, fs: 10 },
+          { id: 'b2', color: 8, tag: 'circle', attrs: { cx: 344, cy: 96, r: 18 }, lx: 344, ly: 96, fs: 11 },
+          { id: 'b3', color: 8, tag: 'circle', attrs: { cx: 176, cy: 76, r: 16 }, lx: 176, ly: 76, fs: 11 },
+          { id: 'b4', color: 8, tag: 'circle', attrs: { cx: 68, cy: 122, r: 15 }, lx: 68, ly: 122, fs: 10 },
+          { id: 'b5', color: 8, tag: 'circle', attrs: { cx: 374, cy: 236, r: 11 }, lx: 374, ly: 236, fs: 9 },
+
+          // Seaweed, coral, starfish, shells (6)
+          { id: 'sw1', color: 4, tag: 'path', attrs: { d: 'M34,344 C20,308 50,276 34,234 C28,216 52,212 52,234 C58,274 38,306 50,344 Z' }, lx: 42, ly: 292, fs: 10 },
+          { id: 'sw2', color: 3, tag: 'path', attrs: { d: 'M354,348 C342,312 370,282 356,244 C350,226 374,224 374,244 C380,282 360,312 372,348 Z' }, lx: 362, ly: 296, fs: 10 },
+          { id: 'coral', color: 7, tag: 'path', attrs: { d: 'M86,348 C76,320 66,308 78,298 C88,290 98,308 100,320 C106,296 118,284 128,296 C136,306 126,324 120,334 C132,324 146,326 144,338 C142,346 124,352 108,352 Z' }, lx: 110, ly: 332, fs: 11 },
+          { id: 'star', color: 7, tag: 'path', attrs: { d: 'M208,334 L216,352 L236,352 L220,362 L226,380 L208,368 L190,380 L196,362 L180,352 L200,352 Z' }, lx: 208, ly: 356, fs: 10 },
+          { id: 'sh1', color: 5, tag: 'path', attrs: { d: 'M278,366 A18,14 0 0,1 314,366 Z' }, lx: 296, ly: 358, fs: 9 },
+          { id: 'sh2', color: 7, tag: 'ellipse', attrs: { cx: 68, cy: 368, rx: 16, ry: 9 }, lx: 68, ly: 368, fs: 9 }
+        ],
+        details: [
+          { tag: 'circle', attrs: { cx: 332, cy: 184, r: 6, fill: '#FFFFFF', stroke: '#1E293B', 'stroke-width': 2 } },
+          { tag: 'circle', attrs: { cx: 334, cy: 184, r: 3, fill: '#1E293B' } },
+          { tag: 'path', attrs: { d: 'M324,200 Q340,208 352,198', stroke: '#14532D', 'stroke-width': 2.5, 'stroke-linecap': 'round', fill: 'none' } }
+        ]
+      },
+
+      // =====================================================================
+      // 10. COZY COTTAGE  (36 spots) — NEW!
+      // =====================================================================
+      {
+        id: 'cottage',
+        title: 'Cozy Cottage',
+        emoji: '🏡',
+        difficulty: 'New · Deluxe',
+        palette: {
+          1: { name: 'Sky Blue', hex: '#7DD3FC', text: '#0C4A6E' },
+          2: { name: 'Sunny Yellow', hex: '#FDE047', text: '#713F12' },
+          3: { name: 'Roof Red', hex: '#F87171', text: '#FFFFFF' },
+          4: { name: 'Cream Wall', hex: '#FEF3C7', text: '#78350F' },
+          5: { name: 'Wood Brown', hex: '#B45309', text: '#FFFFFF' },
+          6: { name: 'Meadow Green', hex: '#4ADE80', text: '#14532D' },
+          7: { name: 'Pink Flower', hex: '#F472B6', text: '#FFFFFF' },
+          8: { name: 'Cloud Tint', hex: '#E0F2FE', text: '#0369A1' }
+        },
+        regions: [
+          // Sky, Sun, Clouds (4)
+          { id: 'sky', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 290 }, lx: 200, ly: 32, fs: 15 },
+          { id: 'sun', color: 2, tag: 'circle', attrs: { cx: 60, cy: 58, r: 30 }, lx: 60, ly: 58, fs: 13 },
+          { id: 'cl1', color: 8, tag: 'path', attrs: { d: 'M122,74 C108,74 106,58 118,52 C122,38 144,36 154,48 C166,40 184,48 184,64 C194,66 190,74 176,74 Z' }, lx: 150, ly: 58, fs: 11 },
+          { id: 'cl2', color: 8, tag: 'path', attrs: { d: 'M304,68 C292,68 290,54 300,50 C304,36 326,34 336,46 C348,38 368,44 368,58 C378,60 374,68 360,68 Z' }, lx: 332, ly: 54, fs: 11 },
+
+          // Chimney + smoke puffs (3)
+          { id: 'chim', color: 5, tag: 'rect', attrs: { x: 244, y: 102, width: 32, height: 64, rx: 4 }, lx: 260, ly: 124, fs: 11 },
+          { id: 'sm1', color: 8, tag: 'circle', attrs: { cx: 266, cy: 84, r: 12 }, lx: 266, ly: 84, fs: 9 },
+          { id: 'sm2', color: 8, tag: 'circle', attrs: { cx: 286, cy: 68, r: 14 }, lx: 286, ly: 68, fs: 9 },
+
+          // Rolling hills & grass (2)
+          { id: 'hill', color: 6, tag: 'path', attrs: { d: 'M0,294 Q100,264 200,292 Q300,264 400,294 L400,342 L0,342 Z' }, lx: 60, ly: 320, fs: 13 },
+          { id: 'lawn', color: 6, tag: 'rect', attrs: { x: 0, y: 340, width: 400, height: 60 }, lx: 56, ly: 372, fs: 14 },
+
+          // House Roof bands (3)
+          { id: 'roof', color: 3, tag: 'path', attrs: { d: 'M86,204 L200,104 L314,204 Z' }, lx: 200, ly: 142, fs: 14 },
+          { id: 'roof_b', color: 7, tag: 'path', attrs: { d: 'M98,194 L302,194 L314,206 L86,206 Z' }, lx: 200, ly: 200, fs: 9 },
+          { id: 'attic_w', color: 1, tag: 'circle', attrs: { cx: 200, cy: 164, r: 16 }, lx: 200, ly: 164, fs: 10 },
+
+          // House wall + door + windows + flower boxes (9)
+          { id: 'wall', color: 4, tag: 'rect', attrs: { x: 108, y: 206, width: 184, height: 128, rx: 4 }, lx: 152, ly: 226, fs: 13 },
+          { id: 'door', color: 5, tag: 'path', attrs: { d: 'M176,334 L176,276 A24,24 0 0,1 224,276 L224,334 Z' }, lx: 200, ly: 298, fs: 12 },
+          { id: 'win_l', color: 1, tag: 'rect', attrs: { x: 124, y: 238, width: 38, height: 34, rx: 5 }, lx: 143, ly: 255, fs: 11 },
+          { id: 'win_r', color: 1, tag: 'rect', attrs: { x: 238, y: 238, width: 38, height: 34, rx: 5 }, lx: 257, ly: 255, fs: 11 },
+          { id: 'fbox_l', color: 5, tag: 'rect', attrs: { x: 120, y: 272, width: 46, height: 14, rx: 4 }, lx: 143, ly: 279, fs: 9 },
+          { id: 'fbox_r', color: 5, tag: 'rect', attrs: { x: 234, y: 272, width: 46, height: 14, rx: 4 }, lx: 257, ly: 279, fs: 9 },
+          { id: 'fl_l1', color: 7, tag: 'circle', attrs: { cx: 132, cy: 268, r: 7 }, lx: 132, ly: 268, fs: 8 },
+          { id: 'fl_l2', color: 2, tag: 'circle', attrs: { cx: 152, cy: 268, r: 7 }, lx: 152, ly: 268, fs: 8 },
+          { id: 'fl_r1', color: 7, tag: 'circle', attrs: { cx: 248, cy: 268, r: 7 }, lx: 248, ly: 268, fs: 8 },
+          { id: 'fl_r2', color: 2, tag: 'circle', attrs: { cx: 268, cy: 268, r: 7 }, lx: 268, ly: 268, fs: 8 },
+
+          // Apple tree left (5)
+          { id: 't_trunk', color: 5, tag: 'rect', attrs: { x: 38, y: 256, width: 20, height: 78, rx: 5 }, lx: 48, ly: 294, fs: 10 },
+          { id: 't_top', color: 6, tag: 'circle', attrs: { cx: 48, cy: 224, r: 38 }, lx: 48, ly: 214, fs: 13 },
+          { id: 'ap1', color: 3, tag: 'circle', attrs: { cx: 30, cy: 216, r: 8 }, lx: 30, ly: 216, fs: 8 },
+          { id: 'ap2', color: 3, tag: 'circle', attrs: { cx: 64, cy: 228, r: 8 }, lx: 64, ly: 228, fs: 8 },
+          { id: 'ap3', color: 3, tag: 'circle', attrs: { cx: 48, cy: 244, r: 8 }, lx: 48, ly: 244, fs: 8 },
+
+          // Garden fence right (3)
+          { id: 'fn1', color: 4, tag: 'rect', attrs: { x: 306, y: 292, width: 16, height: 42, rx: 4 }, lx: 314, ly: 312, fs: 9 },
+          { id: 'fn2', color: 4, tag: 'rect', attrs: { x: 332, y: 292, width: 16, height: 42, rx: 4 }, lx: 340, ly: 312, fs: 9 },
+          { id: 'fn3', color: 4, tag: 'rect', attrs: { x: 358, y: 292, width: 16, height: 42, rx: 4 }, lx: 366, ly: 312, fs: 9 },
+
+          // Bushes & Flowers & Path (6)
+          { id: 'bush_r', color: 6, tag: 'circle', attrs: { cx: 340, cy: 274, r: 22 }, lx: 340, ly: 274, fs: 11 },
+          { id: 'bf1', color: 7, tag: 'circle', attrs: { cx: 334, cy: 266, r: 7 }, lx: 334, ly: 266, fs: 8 },
+          { id: 'path', color: 4, tag: 'path', attrs: { d: 'M176,334 L224,334 L244,400 L156,400 Z' }, lx: 200, ly: 356, fs: 11 },
+          { id: 'p_st1', color: 3, tag: 'ellipse', attrs: { cx: 192, cy: 382, rx: 14, ry: 8 }, lx: 192, ly: 382, fs: 8 },
+          { id: 'gd_f1', color: 7, tag: 'circle', attrs: { cx: 118, cy: 368, r: 12 }, lx: 118, ly: 368, fs: 9 },
+          { id: 'gd_f2', color: 2, tag: 'circle', attrs: { cx: 288, cy: 368, r: 12 }, lx: 288, ly: 368, fs: 9 }
+        ],
+        details: [
+          { tag: 'circle', attrs: { cx: 214, cy: 300, r: 3.5, fill: '#FACC15', stroke: '#78350F', 'stroke-width': 1.2 } },
+          { tag: 'path', attrs: { d: 'M143,238 L143,272 M124,255 L162,255 M257,238 L257,272 M238,255 L276,255', stroke: '#FFFFFF', 'stroke-width': 2.5 } }
+        ]
+      },
+
+      // =====================================================================
+      // 11. PARTY CUPCAKE  (34 spots) — NEW!
+      // =====================================================================
+      {
+        id: 'cupcake',
+        title: 'Party Cupcake',
+        emoji: '🧁',
+        difficulty: 'New · Deluxe',
+        palette: {
+          1: { name: 'Sky Blue', hex: '#BAE6FD', text: '#0C4A6E' },
+          2: { name: 'Berry Pink', hex: '#F472B6', text: '#FFFFFF' },
+          3: { name: 'Lemon Yellow', hex: '#FDE047', text: '#713F12' },
+          4: { name: 'Mint Teal', hex: '#6EE7B7', text: '#064E3B' },
+          5: { name: 'Cherry Red', hex: '#EF4444', text: '#FFFFFF' },
+          6: { name: 'Lavender', hex: '#C084FC', text: '#FFFFFF' },
+          7: { name: 'Orange', hex: '#FB923C', text: '#FFFFFF' },
+          8: { name: 'Vanilla Cream', hex: '#FEF3C7', text: '#78350F' }
+        },
+        regions: [
+          // Background bands (2)
+          { id: 'bg', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 290 }, lx: 200, ly: 24, fs: 14 },
+          { id: 'table', color: 8, tag: 'rect', attrs: { x: 0, y: 290, width: 400, height: 110 }, lx: 56, ly: 344, fs: 14 },
+
+          // Party Bunting Flags (4)
+          { id: 'bn1', color: 2, tag: 'path', attrs: { d: 'M14,26 L68,26 L41,72 Z' }, lx: 41, ly: 42, fs: 10 },
+          { id: 'bn2', color: 3, tag: 'path', attrs: { d: 'M68,26 L122,26 L95,72 Z' }, lx: 95, ly: 42, fs: 10 },
+          { id: 'bn3', color: 6, tag: 'path', attrs: { d: 'M278,26 L332,26 L305,72 Z' }, lx: 305, ly: 42, fs: 10 },
+          { id: 'bn4', color: 4, tag: 'path', attrs: { d: 'M332,26 L386,26 L359,72 Z' }, lx: 359, ly: 42, fs: 10 },
+
+          // Balloons left & right (4)
+          { id: 'bal_l', color: 7, tag: 'ellipse', attrs: { cx: 58, cy: 176, rx: 28, ry: 34 }, lx: 58, ly: 176, fs: 12 },
+          { id: 'bal_l2', color: 2, tag: 'ellipse', attrs: { cx: 88, cy: 132, rx: 22, ry: 26 }, lx: 88, ly: 132, fs: 11 },
+          { id: 'bal_r', color: 6, tag: 'ellipse', attrs: { cx: 342, cy: 176, rx: 28, ry: 34 }, lx: 342, ly: 176, fs: 12 },
+          { id: 'bal_r2', color: 3, tag: 'ellipse', attrs: { cx: 312, cy: 132, rx: 22, ry: 26 }, lx: 312, ly: 132, fs: 11 },
+
+          // Plate (2)
+          { id: 'plate', color: 1, tag: 'ellipse', attrs: { cx: 200, cy: 364, rx: 132, ry: 26 }, lx: 112, ly: 364, fs: 11 },
+          { id: 'plate_in', color: 4, tag: 'ellipse', attrs: { cx: 200, cy: 360, rx: 98, ry: 16 }, lx: 200, ly: 362, fs: 10 },
+
+          // Striped Cupcake Wrapper (5)
+          { id: 'wr1', color: 4, tag: 'path', attrs: { d: 'M116,246 L146,246 L158,354 L138,354 Z' }, lx: 138, ly: 298, fs: 11 },
+          { id: 'wr2', color: 3, tag: 'path', attrs: { d: 'M146,246 L180,246 L186,354 L158,354 Z' }, lx: 168, ly: 298, fs: 11 },
+          { id: 'wr3', color: 4, tag: 'path', attrs: { d: 'M180,246 L220,246 L214,354 L186,354 Z' }, lx: 200, ly: 298, fs: 11 },
+          { id: 'wr4', color: 3, tag: 'path', attrs: { d: 'M220,246 L254,246 L242,354 L214,354 Z' }, lx: 232, ly: 298, fs: 11 },
+          { id: 'wr5', color: 4, tag: 'path', attrs: { d: 'M254,246 L284,246 L262,354 L242,354 Z' }, lx: 262, ly: 298, fs: 11 },
+
+          // Frosting Swirls (4)
+          { id: 'fr_bot', color: 2, tag: 'path', attrs: { d: 'M102,246 C96,204 128,188 200,188 C272,188 304,204 298,246 Z' }, lx: 144, ly: 222, fs: 13 },
+          { id: 'fr_mid', color: 8, tag: 'path', attrs: { d: 'M122,192 C118,158 148,144 200,144 C252,144 282,158 278,192 Z' }, lx: 244, ly: 170, fs: 13 },
+          { id: 'fr_top', color: 6, tag: 'path', attrs: { d: 'M144,148 C142,118 164,104 200,104 C236,104 258,118 256,148 Z' }, lx: 200, ly: 128, fs: 13 },
+          { id: 'fr_peak', color: 2, tag: 'ellipse', attrs: { cx: 200, cy: 102, rx: 32, ry: 16 }, lx: 200, ly: 102, fs: 10 },
+
+          // Candle & Flame (2)
+          { id: 'candle', color: 1, tag: 'rect', attrs: { x: 188, y: 58, width: 24, height: 42, rx: 5 }, lx: 200, ly: 79, fs: 10 },
+          { id: 'flame', color: 3, tag: 'path', attrs: { d: 'M200,20 C186,38 188,58 200,58 C212,58 214,38 200,20 Z' }, lx: 200, ly: 44, fs: 10 },
+
+          // Side Cherries (2)
+          { id: 'ch_l', color: 5, tag: 'circle', attrs: { cx: 146, cy: 156, r: 12 }, lx: 146, ly: 156, fs: 9 },
+          { id: 'ch_r', color: 5, tag: 'circle', attrs: { cx: 254, cy: 156, r: 12 }, lx: 254, ly: 156, fs: 9 },
+
+          // Big Sprinkles (8)
+          { id: 'sp1', color: 3, tag: 'ellipse', attrs: { cx: 184, cy: 212, rx: 12, ry: 6, transform: 'rotate(-16 184 212)' }, lx: 184, ly: 212, fs: 9 },
+          { id: 'sp2', color: 4, tag: 'ellipse', attrs: { cx: 222, cy: 216, rx: 12, ry: 6, transform: 'rotate(20 222 216)' }, lx: 222, ly: 216, fs: 9 },
+          { id: 'sp3', color: 7, tag: 'ellipse', attrs: { cx: 262, cy: 224, rx: 12, ry: 6, transform: 'rotate(-14 262 224)' }, lx: 262, ly: 224, fs: 9 },
+          { id: 'sp4', color: 5, tag: 'ellipse', attrs: { cx: 184, cy: 170, rx: 12, ry: 6, transform: 'rotate(18 184 170)' }, lx: 184, ly: 170, fs: 9 },
+          { id: 'sp5', color: 7, tag: 'circle', attrs: { cx: 214, cy: 176, r: 7 }, lx: 214, ly: 176, fs: 8 },
+          { id: 'sp6', color: 3, tag: 'circle', attrs: { cx: 168, cy: 128, r: 7 }, lx: 168, ly: 128, fs: 8 },
+          { id: 'sp7', color: 5, tag: 'circle', attrs: { cx: 232, cy: 128, r: 7 }, lx: 232, ly: 128, fs: 8 },
+          { id: 'sp8', color: 6, tag: 'ellipse', attrs: { cx: 344, cy: 332, rx: 14, ry: 9 }, lx: 344, ly: 332, fs: 9 }
+        ],
+        details: [
+          { tag: 'path', attrs: { d: 'M58,210 L58,288 M88,158 L88,288 M342,210 L342,288 M312,158 L312,288', stroke: '#64748B', 'stroke-width': 2, 'stroke-linecap': 'round' } },
+          { tag: 'path', attrs: { d: 'M0,26 L400,26', stroke: '#334155', 'stroke-width': 2.5 } }
+        ]
+      },
+
+      // =====================================================================
+      // 12. FRIENDLY MERMAID  (34 spots) — NEW!
+      // =====================================================================
+      {
+        id: 'mermaid',
+        title: 'Friendly Mermaid',
+        emoji: '🧜',
+        difficulty: 'New · Deluxe',
+        palette: {
+          1: { name: 'Aqua Ocean', hex: '#38BDF8', text: '#0C4A6E' },
+          2: { name: 'Teal Tail', hex: '#14B8A6', text: '#FFFFFF' },
+          3: { name: 'Coral Hair', hex: '#FB7185', text: '#FFFFFF' },
+          4: { name: 'Shell Purple', hex: '#C084FC', text: '#FFFFFF' },
+          5: { name: 'Gold Crown', hex: '#FACC15', text: '#713F12' },
+          6: { name: 'Warm Skin', hex: '#FED7AA', text: '#7C2D12' },
+          7: { name: 'Seaweed Green', hex: '#4ADE80', text: '#14532D' },
+          8: { name: 'Pearl Sand', hex: '#FEF3C7', text: '#78350F' }
+        },
+        regions: [
+          // Ocean backdrop & sand (3)
+          { id: 'oc1', color: 1, tag: 'rect', attrs: { x: 0, y: 0, width: 400, height: 170 }, lx: 56, ly: 42, fs: 15 },
+          { id: 'oc2', color: 1, tag: 'rect', attrs: { x: 0, y: 170, width: 400, height: 160 }, lx: 38, ly: 224, fs: 14 },
+          { id: 'sand', color: 8, tag: 'path', attrs: { d: 'M0,330 Q100,306 200,328 Q300,306 400,330 L400,400 L0,400 Z' }, lx: 66, ly: 372, fs: 14 },
+
+          // Flowing Hair behind (3)
+          { id: 'hair_l', color: 3, tag: 'path', attrs: { d: 'M162,92 C126,112 118,162 132,208 C150,204 164,174 168,144 Z' }, lx: 140, ly: 162, fs: 12 },
+          { id: 'hair_r', color: 3, tag: 'path', attrs: { d: 'M238,92 C274,112 282,162 268,208 C250,204 236,174 232,144 Z' }, lx: 260, ly: 162, fs: 12 },
+          { id: 'hair_top', color: 3, tag: 'ellipse', attrs: { cx: 200, cy: 96, rx: 48, ry: 34 }, lx: 200, ly: 82, fs: 12 },
+
+          // Golden Crown (3)
+          { id: 'cr1', color: 5, tag: 'path', attrs: { d: 'M172,78 L180,46 L194,68 L200,40 L206,68 L220,46 L228,78 Z' }, lx: 200, ly: 64, fs: 10 },
+          { id: 'cr_gem', color: 4, tag: 'circle', attrs: { cx: 200, cy: 70, r: 6 }, lx: 200, ly: 70, fs: 8 },
+          { id: 'h_star', color: 5, tag: 'path', attrs: { d: 'M242,88 L246,96 L256,97 L249,103 L251,112 L242,107 L233,112 L235,103 L228,97 L238,96 Z' }, lx: 242, ly: 100, fs: 8 },
+
+          // Head, Arms, Torso (5)
+          { id: 'm_head', color: 6, tag: 'ellipse', attrs: { cx: 200, cy: 120, rx: 38, ry: 36 }, lx: 200, ly: 112, fs: 13 },
+          { id: 'm_arm_l', color: 6, tag: 'ellipse', attrs: { cx: 146, cy: 196, rx: 28, ry: 12, transform: 'rotate(-24 146 196)' }, lx: 146, ly: 196, fs: 10 },
+          { id: 'm_arm_r', color: 6, tag: 'ellipse', attrs: { cx: 254, cy: 196, rx: 28, ry: 12, transform: 'rotate(24 254 196)' }, lx: 254, ly: 196, fs: 10 },
+          { id: 'm_torso', color: 6, tag: 'rect', attrs: { x: 170, y: 156, width: 60, height: 66, rx: 18 }, lx: 200, ly: 204, fs: 12 },
+          { id: 'cheek_l', color: 3, tag: 'circle', attrs: { cx: 178, cy: 126, r: 6 }, lx: 178, ly: 126, fs: 8 },
+
+          // Seashell Top (2)
+          { id: 'sh_l', color: 4, tag: 'circle', attrs: { cx: 182, cy: 178, r: 16 }, lx: 182, ly: 178, fs: 10 },
+          { id: 'sh_r', color: 4, tag: 'circle', attrs: { cx: 218, cy: 178, r: 16 }, lx: 218, ly: 178, fs: 10 },
+
+          // Mermaid Waist Belt & Segmented Tail (6)
+          { id: 'belt', color: 5, tag: 'rect', attrs: { x: 166, y: 216, width: 68, height: 14, rx: 7 }, lx: 200, ly: 223, fs: 9 },
+          { id: 'tail1', color: 2, tag: 'path', attrs: { d: 'M168,230 L232,230 L240,268 L160,268 Z' }, lx: 200, ly: 249, fs: 12 },
+          { id: 'tail2', color: 7, tag: 'path', attrs: { d: 'M160,268 L240,268 L252,306 L174,306 Z' }, lx: 208, ly: 287, fs: 12 },
+          { id: 'tail3', color: 2, tag: 'path', attrs: { d: 'M174,306 L252,306 L276,338 L226,342 Z' }, lx: 230, ly: 324, fs: 11 },
+          { id: 'fin_l', color: 4, tag: 'path', attrs: { d: 'M246,336 C214,344 196,368 206,386 C234,384 256,364 260,340 Z' }, lx: 232, ly: 364, fs: 11 },
+          { id: 'fin_r', color: 4, tag: 'path', attrs: { d: 'M262,338 C294,340 318,358 312,382 C284,384 266,364 260,340 Z' }, lx: 286, ly: 364, fs: 11 },
+
+          // Seaweed & Pearl Oyster & Bubbles & Starfish (12)
+          { id: 'sw1', color: 7, tag: 'path', attrs: { d: 'M34,344 C20,308 50,274 34,230 C28,212 52,208 52,230 C58,272 38,306 50,344 Z' }, lx: 42, ly: 288, fs: 10 },
+          { id: 'sw2', color: 2, tag: 'path', attrs: { d: 'M356,344 C342,308 370,274 356,230 C350,212 374,208 374,230 C380,272 360,306 372,344 Z' }, lx: 362, ly: 288, fs: 10 },
+          { id: 'oy_top', color: 4, tag: 'path', attrs: { d: 'M78,348 A30,26 0 0,1 138,348 Z' }, lx: 108, ly: 334, fs: 10 },
+          { id: 'oy_bot', color: 3, tag: 'path', attrs: { d: 'M78,348 L138,348 C134,368 82,368 78,348 Z' }, lx: 108, ly: 356, fs: 9 },
+          { id: 'pearl', color: 8, tag: 'circle', attrs: { cx: 108, cy: 344, r: 9 }, lx: 108, ly: 344, fs: 8 },
+          { id: 'b1', color: 8, tag: 'circle', attrs: { cx: 88, cy: 132, r: 16 }, lx: 88, ly: 132, fs: 11 },
+          { id: 'b2', color: 8, tag: 'circle', attrs: { cx: 112, cy: 86, r: 12 }, lx: 112, ly: 86, fs: 10 },
+          { id: 'b3', color: 8, tag: 'circle', attrs: { cx: 312, cy: 122, r: 17 }, lx: 312, ly: 122, fs: 11 },
+          { id: 'b4', color: 8, tag: 'circle', attrs: { cx: 342, cy: 74, r: 13 }, lx: 342, ly: 74, fs: 10 },
+          { id: 'b5', color: 8, tag: 'circle', attrs: { cx: 320, cy: 244, r: 14 }, lx: 320, ly: 244, fs: 10 },
+          { id: 'b6', color: 8, tag: 'circle', attrs: { cx: 92, cy: 234, r: 13 }, lx: 92, ly: 234, fs: 10 },
+          { id: 'star_f', color: 5, tag: 'path', attrs: { d: 'M158,348 L164,362 L180,362 L167,372 L172,386 L158,378 L144,386 L149,372 L136,362 L152,362 Z' }, lx: 158, ly: 368, fs: 9 }
+        ],
+        details: [
+          { tag: 'circle', attrs: { cx: 186, cy: 118, r: 4.5, fill: '#1E293B' } },
+          { tag: 'circle', attrs: { cx: 214, cy: 118, r: 4.5, fill: '#1E293B' } },
+          { tag: 'circle', attrs: { cx: 185, cy: 116, r: 1.5, fill: '#FFFFFF' } },
+          { tag: 'circle', attrs: { cx: 213, cy: 116, r: 1.5, fill: '#FFFFFF' } },
+          { tag: 'path', attrs: { d: 'M190,134 Q200,142 210,134', stroke: '#9D174D', 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' } }
+        ]
+      }
+    ];
+
+
+    // =========================================================================
+    //  STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'cbn_kids_progress_v1';
+    let savedProgress = {}; // { [paintingId]: { [regionId]: colorNum } }
+    let currentPainting = null;
+    let activeColor = 1;
+    let undoStack = [];
+    let showNumbers = true;
+    let soundOn = true;
+    let zoomLevel = 1;
+    let celebratedSet = new Set();
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) savedProgress = JSON.parse(raw) || {};
+    } catch (_) {
+      savedProgress = {};
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProgress));
+      } catch (_) {}
+    }
+
+    function getFilledMap(id) {
+      if (!savedProgress[id]) savedProgress[id] = {};
+      return savedProgress[id];
+    }
+
+    function getProgressCounts(painting) {
+      const filled = getFilledMap(painting.id);
+      const total = painting.regions.length;
+      let done = 0;
+      for (const r of painting.regions) {
+        if (filled[r.id] === r.color) done++;
+      }
+      return { done, total, complete: done === total && total > 0 };
+    }
+
+    // =========================================================================
+    //  GENTLE WEB AUDIO CHIMES
+    // =========================================================================
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.14, delay = 0) {
+      if (!soundOn) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const SCALE_NOTES = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
+    function playFillChime(colorNum) {
+      const note = SCALE_NOTES[(colorNum - 1) % SCALE_NOTES.length];
+      playTone(note, 0.22, 'triangle', 0.13);
+    }
+    function playWrongBoop() {
+      playTone(230, 0.11, 'sine', 0.08);
+    }
+    function playVictoryFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        playTone(f, 0.32, 'triangle', 0.14, idx * 0.11);
+      });
+    }
+
+    function updateSoundIcons() {
+      const icon = soundOn ? '🔊' : '🔇';
+      document.getElementById('gallerySoundBtn').textContent = icon;
+      document.getElementById('studioSoundBtn').textContent = icon;
+    }
+
+    // =========================================================================
+    //  TOAST FEEDBACK
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      // restart animation
+      el.classList.remove('toast-pop');
+      void el.offsetWidth;
+      el.classList.add('toast-pop');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+
+    // =========================================================================
+    //  SVG HELPER
+    // =========================================================================
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function svgEl(tag, attrs = {}) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, v);
+      }
+      return node;
+    }
+
+    function renderSvg(targetSvg, painting, options = {}) {
+      const { interactive = false, showNums = false } = options;
+      const filled = getFilledMap(painting.id);
+      targetSvg.innerHTML = '';
+
+      const regionGroup = svgEl('g', { class: 'regions-layer' });
+      const detailGroup = svgEl('g', { class: 'details-layer', 'pointer-events': 'none' });
+      const labelGroup = svgEl('g', { class: 'labels-layer', 'pointer-events': 'none' });
+
+      for (const r of painting.regions) {
+        const isFilled = filled[r.id] === r.color;
+        const colorDef = painting.palette[r.color];
+        const shape = svgEl(r.tag, {
+          ...r.attrs,
+          fill: isFilled ? colorDef.hex : '#FFFFFF',
+          stroke: '#334155',
+          'stroke-width': interactive ? '2.2' : '2',
+          'stroke-linejoin': 'round',
+          'stroke-linecap': 'round',
+          'data-region-id': r.id,
+          'data-color-num': r.color
+        });
+
+        if (interactive) {
+          shape.classList.add('region-shape');
+          if (!isFilled && r.color === activeColor) {
+            shape.classList.add('match-highlight');
+            shape.style.setProperty('--hint-tint', hexWithAlpha(colorDef.hex, 0.28));
+          }
+          shape.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleRegionClick(r, shape);
+          });
+        }
+        regionGroup.appendChild(shape);
+
+        if (showNums && !isFilled) {
+          const isMatch = r.color === activeColor;
+          const txt = svgEl('text', {
+            x: r.lx,
+            y: r.ly,
+            'font-size': isMatch ? (r.fs + 2) : r.fs,
+            fill: isMatch ? '#0f172a' : '#64748b',
+            class: isMatch ? 'region-label active-label' : 'region-label',
+            'data-label-for': r.id
+          });
+          txt.textContent = String(r.color);
+          labelGroup.appendChild(txt);
+        }
+      }
+
+      for (const d of (painting.details || [])) {
+        detailGroup.appendChild(svgEl(d.tag, d.attrs));
+      }
+
+      targetSvg.appendChild(regionGroup);
+      targetSvg.appendChild(detailGroup);
+      targetSvg.appendChild(labelGroup);
+    }
+
+    function hexWithAlpha(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // =========================================================================
+    //  GALLERY RENDER
+    // =========================================================================
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+
+      let finishedTotal = 0;
+      for (const p of PAINTINGS) {
+        const { done, total, complete } = getProgressCounts(p);
+        if (complete) finishedTotal++;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'gallery-card text-left w-full bg-[var(--card)] border border-[var(--border)] rounded-3xl p-3 space-y-2.5 cursor-pointer flex flex-col';
+
+        const previewWrap = document.createElement('div');
+        previewWrap.className = 'relative w-full aspect-square rounded-2xl border border-slate-200 bg-white overflow-hidden';
+
+        const miniSvg = svgEl('svg', { viewBox: '0 0 400 400', class: 'w-full h-full block' });
+        renderSvg(miniSvg, p, { interactive: false, showNums: false });
+        previewWrap.appendChild(miniSvg);
+
+        if (complete) {
+          const starBadge = document.createElement('span');
+          starBadge.className = 'absolute top-2 right-2 px-2.5 py-1 rounded-full bg-amber-300 text-amber-950 text-xs font-extrabold shadow-sm';
+          starBadge.textContent = '⭐ Done!';
+          previewWrap.appendChild(starBadge);
+        } else if (done > 0) {
+          const pctBadge = document.createElement('span');
+          pctBadge.className = 'absolute top-2 right-2 px-2.5 py-1 rounded-full bg-white/90 text-slate-800 border border-slate-200 text-xs font-extrabold shadow-sm';
+          pctBadge.textContent = `${pct}%`;
+          previewWrap.appendChild(pctBadge);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'flex items-center justify-between gap-2 px-1';
+        meta.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-base font-extrabold truncate text-[var(--foreground)]">${p.emoji} ${p.title}</div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">${p.difficulty} · ${total} spots</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-extrabold shrink-0">
+            ${complete ? 'View' : (done > 0 ? 'Continue' : 'Play')}
+          </span>
+        `;
+
+        card.appendChild(previewWrap);
+        card.appendChild(meta);
+        card.addEventListener('click', () => openPainting(p));
+        grid.appendChild(card);
+      }
+
+      document.getElementById('totalStarsText').textContent = `${finishedTotal} / ${PAINTINGS.length} finished`;
+    }
+
+    // =========================================================================
+    //  STUDIO LOGIC
+    // =========================================================================
+    function openPainting(painting) {
+      currentPainting = painting;
+      undoStack = [];
+      zoomLevel = 1;
+      applyZoom();
+      document.getElementById('paintingTitle').textContent = `${painting.emoji} ${painting.title}`;
+
+      // Pick first color that still has unfilled spots, else 1
+      const firstUnfinished = getNextUnfinishedColor(painting, null);
+      activeColor = firstUnfinished || 1;
+
+      document.getElementById('galleryView').classList.add('hidden');
+      document.getElementById('studioView').classList.remove('hidden');
+
+      refreshStudio();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToGallery() {
+      currentPainting = null;
+      document.getElementById('studioView').classList.add('hidden');
+      document.getElementById('galleryView').classList.remove('hidden');
+      renderGallery();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getColorRemaining(painting, colorNum) {
+      const filled = getFilledMap(painting.id);
+      let rem = 0;
+      for (const r of painting.regions) {
+        if (r.color === colorNum && filled[r.id] !== r.color) rem++;
+      }
+      return rem;
+    }
+
+    function getNextUnfinishedColor(painting, current) {
+      const keys = Object.keys(painting.palette).map(Number).sort((a, b) => a - b);
+      for (const k of keys) {
+        if (k !== current && getColorRemaining(painting, k) > 0) return k;
+      }
+      return null;
+    }
+
+    function refreshStudio() {
+      if (!currentPainting) return;
+      renderSvg(document.getElementById('paintingSvg'), currentPainting, {
+        interactive: true,
+        showNums: showNumbers
+      });
+      renderPalette();
+      updateProgressUI();
+      document.getElementById('undoBtn').disabled = undoStack.length === 0;
+      document.getElementById('toggleNumbersBtn').style.opacity = showNumbers ? '1' : '0.55';
+    }
+
+    function renderPalette() {
+      const row = document.getElementById('paletteRow');
+      row.innerHTML = '';
+      const keys = Object.keys(currentPainting.palette).map(Number).sort((a, b) => a - b);
+
+      for (const num of keys) {
+        const def = currentPainting.palette[num];
+        const rem = getColorRemaining(currentPainting, num);
+        const isDone = rem === 0;
+        const isActive = num === activeColor;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = `${num}: ${def.name}${isDone ? ' (Done!)' : ` (${rem} left)`}`;
+        btn.className = `swatch-btn relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center font-black text-lg sm:text-xl border-2 border-white shadow-md cursor-pointer ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}`;
+        btn.style.backgroundColor = def.hex;
+        btn.style.color = def.text;
+        btn.innerHTML = isDone ? '✓' : String(num);
+
+        if (!isDone && rem > 0) {
+          const badge = document.createElement('span');
+          badge.className = 'absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-slate-800 text-white text-[11px] font-extrabold flex items-center justify-center shadow';
+          badge.textContent = String(rem);
+          btn.appendChild(badge);
+        }
+
+        btn.addEventListener('click', () => {
+          activeColor = num;
+          refreshStudio();
+        });
+        row.appendChild(btn);
+      }
+
+      const activeDef = currentPainting.palette[activeColor];
+      const activeRem = getColorRemaining(currentPainting, activeColor);
+      document.getElementById('activeColorLabel').textContent = activeDef ? `#${activeColor} ${activeDef.name}` : '—';
+      document.getElementById('activeColorRemaining').textContent = activeRem > 0 ? `${activeRem} spot${activeRem === 1 ? '' : 's'} left` : 'All done! ✨';
+    }
+
+    function updateProgressUI() {
+      const { done, total, complete } = getProgressCounts(currentPainting);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${done} / ${total}`;
+
+      const banner = document.getElementById('completeBanner');
+      if (complete) {
+        banner.classList.remove('hidden');
+        if (!celebratedSet.has(currentPainting.id)) {
+          celebratedSet.add(currentPainting.id);
+          playVictoryFanfare();
+          launchConfetti();
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function handleRegionClick(region, shapeEl) {
+      if (!currentPainting) return;
+      const filled = getFilledMap(currentPainting.id);
+
+      // Already filled correctly
+      if (filled[region.id] === region.color) return;
+
+      if (region.color !== activeColor) {
+        playWrongBoop();
+        shapeEl.classList.remove('wrong-wiggle');
+        void shapeEl.offsetWidth;
+        shapeEl.classList.add('wrong-wiggle');
+        showToast(`Oops! That spot is number ${region.color} (${currentPainting.palette[region.color].name})`);
+        return;
+      }
+
+      // Correct match!
+      filled[region.id] = region.color;
+      undoStack.push(region.id);
+      persist();
+      playFillChime(region.color);
+
+      // Auto-advance if this color is now completely filled
+      const remNow = getColorRemaining(currentPainting, activeColor);
+      if (remNow === 0) {
+        const next = getNextUnfinishedColor(currentPainting, activeColor);
+        if (next !== null) {
+          showToast(`Awesome! All #${activeColor} spots done! Next: #${next}`);
+          activeColor = next;
+        }
+      }
+
+      refreshStudio();
+
+      // Re-trigger pop animation on newly filled shape
+      const newShape = document.querySelector(`[data-region-id="${region.id}"]`);
+      if (newShape) {
+        newShape.classList.add('just-filled');
+      }
+    }
+
+    // Hint button: flash one unfilled matching region
+    function triggerHint() {
+      if (!currentPainting) return;
+      const filled = getFilledMap(currentPainting.id);
+      let target = currentPainting.regions.find(r => r.color === activeColor && filled[r.id] !== r.color);
+      if (!target) {
+        const next = getNextUnfinishedColor(currentPainting, null);
+        if (next === null) {
+          showToast('Every spot is already colored! 🎉');
+          return;
+        }
+        activeColor = next;
+        refreshStudio();
+        target = currentPainting.regions.find(r => r.color === activeColor && filled[r.id] !== r.color);
+      }
+      if (target) {
+        const el = document.querySelector(`[data-region-id="${target.id}"]`);
+        if (el) {
+          el.classList.remove('hint-pulse');
+          void el.offsetWidth;
+          el.classList.add('hint-pulse');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+          showToast(`Look for the flashing #${activeColor} spot! 💡`);
+        }
+      }
+    }
+
+    function undoLast() {
+      if (!currentPainting || undoStack.length === 0) return;
+      const lastId = undoStack.pop();
+      const filled = getFilledMap(currentPainting.id);
+      delete filled[lastId];
+      celebratedSet.delete(currentPainting.id);
+      persist();
+      const region = currentPainting.regions.find(r => r.id === lastId);
+      if (region) activeColor = region.color;
+      refreshStudio();
+    }
+
+    function resetPainting() {
+      if (!currentPainting) return;
+      const { done } = getProgressCounts(currentPainting);
+      if (done === 0) return;
+      if (!confirm('Clear all colors on this painting and start fresh?')) return;
+      savedProgress[currentPainting.id] = {};
+      undoStack = [];
+      celebratedSet.delete(currentPainting.id);
+      activeColor = 1;
+      persist();
+      refreshStudio();
+      showToast('Fresh blank canvas ready! 🎨');
+    }
+
+    function applyZoom() {
+      document.getElementById('zoomWrap').style.transform = `scale(${zoomLevel})`;
+      document.getElementById('zoomResetBtn').textContent = zoomLevel === 1 ? '1:1' : `${Math.round(zoomLevel * 100)}%`;
+    }
+
+    // Export SVG to downloadable PNG
+    function saveAsPng() {
+      if (!currentPainting) return;
+      const exportSvg = svgEl('svg', { xmlns: SVG_NS, viewBox: '0 0 400 400', width: 800, height: 800 });
+      renderSvg(exportSvg, currentPainting, { interactive: false, showNums: false });
+      const svgString = new XMLSerializer().serializeToString(exportSvg);
+      const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 800;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 800, 800);
+        ctx.drawImage(img, 0, 0, 800, 800);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.download = `${currentPainting.id}-coloring.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        showToast('Picture saved! 💾');
+      };
+      img.src = url;
+    }
+
+    // =========================================================================
+    //  CONFETTI CELEBRATION
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cctx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRaf = null;
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const colors = ['#f472b6', '#facc15', '#38bdf8', '#4ade80', '#c084fc', '#fb923c', '#f87171'];
+      confettiPieces = [];
+      for (let i = 0; i < 110; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 3 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.18,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      if (confettiRaf) cancelAnimationFrame(confettiRaf);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let alive = false;
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y < confettiCanvas.height + 30) alive = true;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate(p.rot);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
+      }
+      if (alive) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
+      } else {
+        cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // =========================================================================
+    //  EVENT WIRING
+    // =========================================================================
+    document.getElementById('backBtn').addEventListener('click', backToGallery);
+    document.getElementById('hintBtn').addEventListener('click', triggerHint);
+    document.getElementById('undoBtn').addEventListener('click', undoLast);
+    document.getElementById('resetBtn').addEventListener('click', resetPainting);
+    document.getElementById('saveBtn').addEventListener('click', saveAsPng);
+
+    document.getElementById('toggleNumbersBtn').addEventListener('click', () => {
+      showNumbers = !showNumbers;
+      refreshStudio();
+      showToast(showNumbers ? 'Numbers shown' : 'Numbers hidden');
+    });
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      updateSoundIcons();
+      if (soundOn) playFillChime(3);
+    }
+    document.getElementById('gallerySoundBtn').addEventListener('click', toggleSound);
+    document.getElementById('studioSoundBtn').addEventListener('click', toggleSound);
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      zoomLevel = Math.min(2.2, +(zoomLevel + 0.25).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      zoomLevel = Math.max(0.8, +(zoomLevel - 0.25).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById('zoomResetBtn').addEventListener('click', () => {
+      zoomLevel = 1;
+      applyZoom();
+    });
+
+    document.getElementById('bannerSaveBtn').addEventListener('click', saveAsPng);
+    document.getElementById('bannerNextBtn').addEventListener('click', backToGallery);
+    document.getElementById('bannerReplayBtn').addEventListener('click', () => {
+      if (!currentPainting) return;
+      savedProgress[currentPainting.id] = {};
+      undoStack = [];
+      celebratedSet.delete(currentPainting.id);
+      activeColor = 1;
+      persist();
+      refreshStudio();
+    });
+
+    // Init
+    updateSoundIcons();
+    renderGallery();
+
+    // Register service worker for offline tablet play
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+  </script>
+</body>
+</html>
