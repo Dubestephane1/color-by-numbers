@@ -1,4 +1,4 @@
-const CACHE_NAME = 'color-by-numbers-v1';
+const CACHE_NAME = 'color-by-numbers-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Color Game" />
-  <meta name="description" content="A colorful, tablet-friendly Color by Numbers game for kids with 12 hand-crafted paintings." />
+  <meta name="description" content="A colorful, tablet-friendly Color by Numbers game for kids with 22 hand-crafted paintings." />
   <title>Color by Numbers Studio</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -391,8 +391,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       padding: 4px 0;
+    }
+    @media (max-width: 540px) {
+      #paletteRow { gap: 8px; }
+      .swatch-btn { width: 46px; height: 46px; border-radius: 15px; font-size: 1.05rem; }
     }
 
     .swatch-btn {
@@ -540,7 +544,7 @@
         <div class="header-actions">
           <div id="totalStarsBadge" class="stars-badge">
             <span>⭐</span>
-            <span id="totalStarsText">0 / 12 finished</span>
+            <span id="totalStarsText">0 / 22 finished</span>
           </div>
           <button id="gallerySoundBtn" type="button" title="Toggle sound" class="icon-round">🔊</button>
         </div>
@@ -1583,7 +1587,8793 @@
           { tag: 'circle', attrs: { cx: 213, cy: 116, r: 1.5, fill: '#FFFFFF' } },
           { tag: 'path', attrs: { d: 'M190,134 Q200,142 210,134', stroke: '#9D174D', 'stroke-width': 2.2, 'stroke-linecap': 'round', fill: 'none' } }
         ]
+      },
+{
+  "id": "peacock",
+  "title": "Magic Peacock",
+  "emoji": "🦚",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Sky Blue",
+      "hex": "#7DD3FC",
+      "text": "#0C4A6E"
+    },
+    "2": {
+      "name": "Pale Sky",
+      "hex": "#E0F2FE",
+      "text": "#0369A1"
+    },
+    "3": {
+      "name": "Sunny Gold",
+      "hex": "#FACC15",
+      "text": "#713F12"
+    },
+    "4": {
+      "name": "Peacock Teal",
+      "hex": "#14B8A6",
+      "text": "#FFFFFF"
+    },
+    "5": {
+      "name": "Royal Blue",
+      "hex": "#3B82F6",
+      "text": "#FFFFFF"
+    },
+    "6": {
+      "name": "Emerald Green",
+      "hex": "#22C55E",
+      "text": "#FFFFFF"
+    },
+    "7": {
+      "name": "Lime Leaf",
+      "hex": "#A3E635",
+      "text": "#365314"
+    },
+    "8": {
+      "name": "Berry Purple",
+      "hex": "#A855F7",
+      "text": "#FFFFFF"
+    },
+    "9": {
+      "name": "Rose Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "10": {
+      "name": "Warm Orange",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "11": {
+      "name": "Deep Indigo",
+      "hex": "#4338CA",
+      "text": "#FFFFFF"
+    },
+    "12": {
+      "name": "Soft Cream",
+      "hex": "#FEF3C7",
+      "text": "#78350F"
+    }
+  },
+  "regions": [
+    {
+      "id": "pk_sky1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 120
+      },
+      "lx": 200,
+      "ly": 24,
+      "fs": 12
+    },
+    {
+      "id": "pk_sky2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 120,
+        "width": 400,
+        "height": 100
+      },
+      "lx": 24,
+      "ly": 148,
+      "fs": 11
+    },
+    {
+      "id": "pk_sky3",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 220,
+        "width": 400,
+        "height": 86
+      },
+      "lx": 22,
+      "ly": 246,
+      "fs": 11
+    },
+    {
+      "id": "pk_sun",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 52,
+        "cy": 48,
+        "r": 24
+      },
+      "lx": 52,
+      "ly": 48,
+      "fs": 11
+    },
+    {
+      "id": "pk_cl1",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M296,62 C282,62 280,46 292,42 C296,26 320,24 330,38 C344,28 366,36 366,52 C376,54 372,62 356,62 Z"
+      },
+      "lx": 330,
+      "ly": 46,
+      "fs": 10
+    },
+    {
+      "id": "pk_cl2",
+      "color": 12,
+      "tag": "path",
+      "attrs": {
+        "d": "M116,66 C104,66 102,52 114,48 C118,36 138,34 146,44 C156,36 174,42 174,56 C182,58 178,66 164,66 Z"
+      },
+      "lx": 144,
+      "ly": 52,
+      "fs": 10
+    },
+    {
+      "id": "pk_hb",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,294 Q100,262 200,290 Q300,262 400,294 L400,336 L0,336 Z"
+      },
+      "lx": 44,
+      "ly": 312,
+      "fs": 11
+    },
+    {
+      "id": "pk_hm",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,330 Q120,308 240,334 Q320,312 400,332 L400,368 L0,368 Z"
+      },
+      "lx": 356,
+      "ly": 350,
+      "fs": 11
+    },
+    {
+      "id": "pk_hf",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 366,
+        "width": 400,
+        "height": 34
+      },
+      "lx": 200,
+      "ly": 384,
+      "fs": 11
+    },
+    {
+      "id": "pk_w0",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L37.6,205.5 A166,166 0 0,1 59.2,152 Z"
+      },
+      "lx": 118.4,
+      "ly": 207,
+      "fs": 9
+    },
+    {
+      "id": "pk_w1",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L59.2,152 A166,166 0 0,1 97.8,109.2 Z"
+      },
+      "lx": 134.6,
+      "ly": 181.1,
+      "fs": 9
+    },
+    {
+      "id": "pk_w2",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L97.8,109.2 A166,166 0 0,1 148.7,82.1 Z"
+      },
+      "lx": 158.7,
+      "ly": 162.3,
+      "fs": 9
+    },
+    {
+      "id": "pk_w3",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L148.7,82.1 A166,166 0 0,1 205.8,74.1 Z"
+      },
+      "lx": 187.8,
+      "ly": 152.9,
+      "fs": 9
+    },
+    {
+      "id": "pk_w4",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L205.8,74.1 A166,166 0 0,1 262.2,86.1 Z"
+      },
+      "lx": 218.3,
+      "ly": 153.9,
+      "fs": 9
+    },
+    {
+      "id": "pk_w5",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L262.2,86.1 A166,166 0 0,1 311.1,116.6 Z"
+      },
+      "lx": 246.6,
+      "ly": 165.4,
+      "fs": 9
+    },
+    {
+      "id": "pk_w6",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L311.1,116.6 A166,166 0 0,1 346.6,162.1 Z"
+      },
+      "lx": 269.3,
+      "ly": 185.8,
+      "fs": 9
+    },
+    {
+      "id": "pk_w7",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L346.6,162.1 A166,166 0 0,1 364.4,216.9 Z"
+      },
+      "lx": 283.7,
+      "ly": 212.8,
+      "fs": 9
+    },
+    {
+      "id": "pk_w8",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,240 L364.4,216.9 A166,166 0 0,1 362.4,274.5 Z"
+      },
+      "lx": 287.9,
+      "ly": 243.1,
+      "fs": 9
+    },
+    {
+      "id": "pk_eo0",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 72,
+        "cy": 188.3,
+        "r": 19
+      },
+      "lx": 86,
+      "ly": 193.9,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em0",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 72,
+        "cy": 188.3,
+        "r": 12
+      },
+      "lx": 77.6,
+      "ly": 190.6,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei0",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 72,
+        "cy": 188.3,
+        "r": 6
+      },
+      "lx": 72,
+      "ly": 188.3,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo1",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 97.4,
+        "cy": 147.7,
+        "r": 19
+      },
+      "lx": 108.6,
+      "ly": 157.7,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em1",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 97.4,
+        "cy": 147.7,
+        "r": 12
+      },
+      "lx": 101.9,
+      "ly": 151.7,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei1",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 97.4,
+        "cy": 147.7,
+        "r": 6
+      },
+      "lx": 97.4,
+      "ly": 147.7,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo2",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 135.2,
+        "cy": 118.2,
+        "r": 19
+      },
+      "lx": 142.3,
+      "ly": 131.4,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em2",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 135.2,
+        "cy": 118.2,
+        "r": 12
+      },
+      "lx": 138,
+      "ly": 123.5,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei2",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 135.2,
+        "cy": 118.2,
+        "r": 6
+      },
+      "lx": 135.2,
+      "ly": 118.2,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo3",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 180.8,
+        "cy": 103.3,
+        "r": 19
+      },
+      "lx": 182.9,
+      "ly": 118.2,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em3",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 180.8,
+        "cy": 103.3,
+        "r": 12
+      },
+      "lx": 181.6,
+      "ly": 109.3,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei3",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 180.8,
+        "cy": 103.3,
+        "r": 6
+      },
+      "lx": 180.8,
+      "ly": 103.3,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo4",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 228.7,
+        "cy": 105,
+        "r": 19
+      },
+      "lx": 225.6,
+      "ly": 119.7,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em4",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 228.7,
+        "cy": 105,
+        "r": 12
+      },
+      "lx": 227.4,
+      "ly": 110.9,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei4",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 228.7,
+        "cy": 105,
+        "r": 6
+      },
+      "lx": 228.7,
+      "ly": 105,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo5",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 273.1,
+        "cy": 123,
+        "r": 19
+      },
+      "lx": 265.2,
+      "ly": 135.7,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em5",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 273.1,
+        "cy": 123,
+        "r": 12
+      },
+      "lx": 269.9,
+      "ly": 128.1,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei5",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 273.1,
+        "cy": 123,
+        "r": 6
+      },
+      "lx": 273.1,
+      "ly": 123,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo6",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 308.7,
+        "cy": 155,
+        "r": 19
+      },
+      "lx": 296.9,
+      "ly": 164.3,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em6",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 308.7,
+        "cy": 155,
+        "r": 12
+      },
+      "lx": 304,
+      "ly": 158.7,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei6",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 308.7,
+        "cy": 155,
+        "r": 6
+      },
+      "lx": 308.7,
+      "ly": 155,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo7",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 331.2,
+        "cy": 197.4,
+        "r": 19
+      },
+      "lx": 317,
+      "ly": 202,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em7",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 331.2,
+        "cy": 197.4,
+        "r": 12
+      },
+      "lx": 325.5,
+      "ly": 199.2,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei7",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 331.2,
+        "cy": 197.4,
+        "r": 6
+      },
+      "lx": 331.2,
+      "ly": 197.4,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_eo8",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 337.9,
+        "cy": 244.8,
+        "r": 19
+      },
+      "lx": 322.9,
+      "ly": 244.3,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_em8",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 337.9,
+        "cy": 244.8,
+        "r": 12
+      },
+      "lx": 331.9,
+      "ly": 244.6,
+      "fs": 7
+    },
+    {
+      "id": "pk_ei8",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 337.9,
+        "cy": 244.8,
+        "r": 6
+      },
+      "lx": 337.9,
+      "ly": 244.8,
+      "fs": 6.5
+    },
+    {
+      "id": "pk_id0",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 134.2,
+        "cy": 202,
+        "r": 9
+      },
+      "lx": 134.2,
+      "ly": 202,
+      "fs": 8
+    },
+    {
+      "id": "pk_id1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 162,
+        "cy": 174.2,
+        "r": 9
+      },
+      "lx": 162,
+      "ly": 174.2,
+      "fs": 8
+    },
+    {
+      "id": "pk_id2",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 164,
+        "r": 9
+      },
+      "lx": 200,
+      "ly": 164,
+      "fs": 8
+    },
+    {
+      "id": "pk_id3",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 238,
+        "cy": 174.2,
+        "r": 9
+      },
+      "lx": 238,
+      "ly": 174.2,
+      "fs": 8
+    },
+    {
+      "id": "pk_id4",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 265.8,
+        "cy": 202,
+        "r": 9
+      },
+      "lx": 265.8,
+      "ly": 202,
+      "fs": 8
+    },
+    {
+      "id": "pk_leg_l",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 184,
+        "y": 316,
+        "width": 10,
+        "height": 34,
+        "rx": 4
+      },
+      "lx": 189,
+      "ly": 334,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_leg_r",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 206,
+        "y": 316,
+        "width": 10,
+        "height": 34,
+        "rx": 4
+      },
+      "lx": 211,
+      "ly": 334,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_wing_l",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 170,
+        "cy": 274,
+        "rx": 20,
+        "ry": 34,
+        "transform": "rotate(16 170 274)"
+      },
+      "lx": 168,
+      "ly": 274,
+      "fs": 9
+    },
+    {
+      "id": "pk_wing_r",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 230,
+        "cy": 274,
+        "rx": 20,
+        "ry": 34,
+        "transform": "rotate(-16 230 274)"
+      },
+      "lx": 232,
+      "ly": 274,
+      "fs": 9
+    },
+    {
+      "id": "pk_body",
+      "color": 5,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 276,
+        "rx": 34,
+        "ry": 48
+      },
+      "lx": 200,
+      "ly": 262,
+      "fs": 10
+    },
+    {
+      "id": "pk_chest",
+      "color": 11,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 288,
+        "rx": 20,
+        "ry": 28
+      },
+      "lx": 200,
+      "ly": 290,
+      "fs": 9
+    },
+    {
+      "id": "pk_neck",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 186,
+        "y": 196,
+        "width": 28,
+        "height": 52,
+        "rx": 12
+      },
+      "lx": 200,
+      "ly": 222,
+      "fs": 9
+    },
+    {
+      "id": "pk_head",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 190,
+        "r": 22
+      },
+      "lx": 200,
+      "ly": 184,
+      "fs": 10
+    },
+    {
+      "id": "pk_beak",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M192,198 L200,214 L208,198 Z"
+      },
+      "lx": 200,
+      "ly": 204,
+      "fs": 7.5
+    },
+    {
+      "id": "pk_cr1",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 184,
+        "cy": 152,
+        "r": 8
+      },
+      "lx": 184,
+      "ly": 152,
+      "fs": 7
+    },
+    {
+      "id": "pk_cr2",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 146,
+        "r": 8
+      },
+      "lx": 200,
+      "ly": 146,
+      "fs": 7
+    },
+    {
+      "id": "pk_cr3",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 216,
+        "cy": 152,
+        "r": 8
+      },
+      "lx": 216,
+      "ly": 152,
+      "fs": 7
+    },
+    {
+      "id": "pk_f1",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 46,
+        "cy": 344,
+        "r": 12
+      },
+      "lx": 46,
+      "ly": 344,
+      "fs": 8.5
+    },
+    {
+      "id": "pk_f2",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 96,
+        "cy": 356,
+        "r": 12
+      },
+      "lx": 96,
+      "ly": 356,
+      "fs": 8.5
+    },
+    {
+      "id": "pk_f3",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 138,
+        "cy": 346,
+        "r": 12
+      },
+      "lx": 138,
+      "ly": 346,
+      "fs": 8.5
+    },
+    {
+      "id": "pk_f4",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 266,
+        "cy": 348,
+        "r": 12
+      },
+      "lx": 266,
+      "ly": 348,
+      "fs": 8.5
+    },
+    {
+      "id": "pk_f5",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 314,
+        "cy": 358,
+        "r": 12
+      },
+      "lx": 314,
+      "ly": 358,
+      "fs": 8.5
+    },
+    {
+      "id": "pk_f6",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 358,
+        "cy": 340,
+        "r": 12
+      },
+      "lx": 358,
+      "ly": 340,
+      "fs": 8.5
+    }
+  ],
+  "details": [
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M192,172 L185,158 M200,168 L200,152 M208,172 L215,158",
+        "stroke": "#334155",
+        "stroke-width": 2.5,
+        "stroke-linecap": "round"
       }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 191,
+        "cy": 186,
+        "r": 4,
+        "fill": "#FFFFFF",
+        "stroke": "#1E293B",
+        "stroke-width": 1.2
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 209,
+        "cy": 186,
+        "r": 4,
+        "fill": "#FFFFFF",
+        "stroke": "#1E293B",
+        "stroke-width": 1.2
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 191,
+        "cy": 186,
+        "r": 2,
+        "fill": "#1E293B"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 209,
+        "cy": 186,
+        "r": 2,
+        "fill": "#1E293B"
+      }
+    }
+  ]
+},
+{
+  "id": "balloon",
+  "title": "Hot Air Balloon",
+  "emoji": "🎈",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Sky Blue",
+      "hex": "#7DD3FC",
+      "text": "#0C4A6E"
+    },
+    "2": {
+      "name": "Cloud White",
+      "hex": "#E0F2FE",
+      "text": "#0369A1"
+    },
+    "3": {
+      "name": "Coral Red",
+      "hex": "#F87171",
+      "text": "#FFFFFF"
+    },
+    "4": {
+      "name": "Tangerine",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "5": {
+      "name": "Sunny Yellow",
+      "hex": "#FACC15",
+      "text": "#713F12"
+    },
+    "6": {
+      "name": "Mint Green",
+      "hex": "#4ADE80",
+      "text": "#14532D"
+    },
+    "7": {
+      "name": "Berry Purple",
+      "hex": "#C084FC",
+      "text": "#FFFFFF"
+    },
+    "8": {
+      "name": "Rose Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "9": {
+      "name": "Mountain Blue",
+      "hex": "#60A5FA",
+      "text": "#FFFFFF"
+    },
+    "10": {
+      "name": "Forest Green",
+      "hex": "#16A34A",
+      "text": "#FFFFFF"
+    },
+    "11": {
+      "name": "Wicker Brown",
+      "hex": "#B45309",
+      "text": "#FFFFFF"
+    },
+    "12": {
+      "name": "Soft Cream",
+      "hex": "#FEF3C7",
+      "text": "#78350F"
+    }
+  },
+  "regions": [
+    {
+      "id": "bl_sky1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 110
+      },
+      "lx": 46,
+      "ly": 24,
+      "fs": 11
+    },
+    {
+      "id": "bl_sky2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 110,
+        "width": 400,
+        "height": 100
+      },
+      "lx": 22,
+      "ly": 148,
+      "fs": 10
+    },
+    {
+      "id": "bl_sky3",
+      "color": 12,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 210,
+        "width": 400,
+        "height": 96
+      },
+      "lx": 26,
+      "ly": 238,
+      "fs": 10
+    },
+    {
+      "id": "bl_sun",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 342,
+        "cy": 52,
+        "r": 28
+      },
+      "lx": 342,
+      "ly": 52,
+      "fs": 12
+    },
+    {
+      "id": "bl_cl1",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M18,74 C6,74 4,58 16,52 C20,36 44,34 54,48 C68,38 88,46 88,62 C96,64 94,74 78,74 Z"
+      },
+      "lx": 50,
+      "ly": 58,
+      "fs": 10
+    },
+    {
+      "id": "bl_cl2",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M298,142 C286,142 284,126 296,120 C300,106 322,104 332,116 C344,108 364,116 364,130 C374,132 370,142 356,142 Z"
+      },
+      "lx": 328,
+      "ly": 126,
+      "fs": 10
+    },
+    {
+      "id": "bl_cl3",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M26,184 C14,184 12,168 24,162 C28,150 48,148 58,160 C68,152 86,158 86,172 C94,174 90,184 78,184 Z"
+      },
+      "lx": 54,
+      "ly": 170,
+      "fs": 10
+    },
+    {
+      "id": "bl_m1",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,310 L76,204 L152,310 Z"
+      },
+      "lx": 76,
+      "ly": 274,
+      "fs": 11
+    },
+    {
+      "id": "bl_ms1",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M54,234 L76,204 L98,234 L84,226 L76,238 L68,226 Z"
+      },
+      "lx": 76,
+      "ly": 222,
+      "fs": 8
+    },
+    {
+      "id": "bl_m2",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M248,310 L328,196 L400,304 L400,310 Z"
+      },
+      "lx": 328,
+      "ly": 270,
+      "fs": 11
+    },
+    {
+      "id": "bl_ms2",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M304,230 L328,196 L352,230 L338,222 L328,234 L318,222 Z"
+      },
+      "lx": 328,
+      "ly": 216,
+      "fs": 8
+    },
+    {
+      "id": "bl_m3",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M124,310 L200,236 L276,310 Z"
+      },
+      "lx": 200,
+      "ly": 288,
+      "fs": 10
+    },
+    {
+      "id": "bl_ms3",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M180,256 L200,236 L220,256 Z"
+      },
+      "lx": 200,
+      "ly": 249,
+      "fs": 8
+    },
+    {
+      "id": "bl_hb",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,310 Q100,278 200,306 Q300,280 400,310 L400,350 L0,350 Z"
+      },
+      "lx": 46,
+      "ly": 326,
+      "fs": 11
+    },
+    {
+      "id": "bl_hm",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,344 Q120,324 240,348 Q320,326 400,348 L400,378 L0,378 Z"
+      },
+      "lx": 356,
+      "ly": 364,
+      "fs": 10
+    },
+    {
+      "id": "bl_hf",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 374,
+        "width": 400,
+        "height": 26
+      },
+      "lx": 200,
+      "ly": 387,
+      "fs": 10
+    },
+    {
+      "id": "bl_h1",
+      "color": 12,
+      "tag": "rect",
+      "attrs": {
+        "x": 42,
+        "y": 332,
+        "width": 32,
+        "height": 26,
+        "rx": 3
+      },
+      "lx": 58,
+      "ly": 345,
+      "fs": 8.5
+    },
+    {
+      "id": "bl_h1r",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M36,334 L58,314 L80,334 Z"
+      },
+      "lx": 58,
+      "ly": 326,
+      "fs": 8
+    },
+    {
+      "id": "bl_h2",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 84,
+        "y": 340,
+        "width": 26,
+        "height": 22,
+        "rx": 3
+      },
+      "lx": 97,
+      "ly": 351,
+      "fs": 8
+    },
+    {
+      "id": "bl_h2r",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M80,342 L97,326 L114,342 Z"
+      },
+      "lx": 97,
+      "ly": 335,
+      "fs": 7.5
+    },
+    {
+      "id": "bl_h3",
+      "color": 12,
+      "tag": "rect",
+      "attrs": {
+        "x": 300,
+        "y": 332,
+        "width": 32,
+        "height": 26,
+        "rx": 3
+      },
+      "lx": 316,
+      "ly": 345,
+      "fs": 8.5
+    },
+    {
+      "id": "bl_h3r",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M294,334 L316,314 L338,334 Z"
+      },
+      "lx": 316,
+      "ly": 326,
+      "fs": 8
+    },
+    {
+      "id": "bl_t1",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 22,
+        "cy": 338,
+        "r": 14
+      },
+      "lx": 22,
+      "ly": 338,
+      "fs": 8.5
+    },
+    {
+      "id": "bl_t2",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 132,
+        "cy": 348,
+        "r": 12
+      },
+      "lx": 132,
+      "ly": 348,
+      "fs": 8
+    },
+    {
+      "id": "bl_t3",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 274,
+        "cy": 346,
+        "r": 13
+      },
+      "lx": 274,
+      "ly": 346,
+      "fs": 8
+    },
+    {
+      "id": "bl_t4",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 364,
+        "cy": 338,
+        "r": 15
+      },
+      "lx": 364,
+      "ly": 338,
+      "fs": 8.5
+    },
+    {
+      "id": "bl_m_env",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 88,
+        "cy": 122,
+        "r": 18
+      },
+      "lx": 88,
+      "ly": 120,
+      "fs": 9
+    },
+    {
+      "id": "bl_m_st",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 71,
+        "y": 118,
+        "width": 34,
+        "height": 8,
+        "rx": 3
+      },
+      "lx": 88,
+      "ly": 122,
+      "fs": 7
+    },
+    {
+      "id": "bl_m_bs",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 82,
+        "y": 144,
+        "width": 12,
+        "height": 10,
+        "rx": 2
+      },
+      "lx": 88,
+      "ly": 149,
+      "fs": 7
+    },
+    {
+      "id": "bl_p0_0",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M140,62 C156,34 180,26 200,26 L200,62 Z"
+      },
+      "lx": 174,
+      "ly": 48,
+      "fs": 8.5
+    },
+    {
+      "id": "bl_p0_1",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,26 C220,26 244,34 260,62 L200,62 Z"
+      },
+      "lx": 226,
+      "ly": 48,
+      "fs": 8.5
+    },
+    {
+      "id": "bl_r1_0",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 116,
+        "y": 62,
+        "width": 34,
+        "height": 34,
+        "rx": 4
+      },
+      "lx": 133,
+      "ly": 79,
+      "fs": 9
+    },
+    {
+      "id": "bl_r1_1",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 150,
+        "y": 62,
+        "width": 34,
+        "height": 34,
+        "rx": 2
+      },
+      "lx": 167,
+      "ly": 79,
+      "fs": 9
+    },
+    {
+      "id": "bl_r1_2",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 184,
+        "y": 62,
+        "width": 32,
+        "height": 34,
+        "rx": 2
+      },
+      "lx": 200,
+      "ly": 79,
+      "fs": 9
+    },
+    {
+      "id": "bl_r1_3",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 216,
+        "y": 62,
+        "width": 34,
+        "height": 34,
+        "rx": 2
+      },
+      "lx": 233,
+      "ly": 79,
+      "fs": 9
+    },
+    {
+      "id": "bl_r1_4",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 250,
+        "y": 62,
+        "width": 34,
+        "height": 34,
+        "rx": 4
+      },
+      "lx": 267,
+      "ly": 79,
+      "fs": 9
+    },
+    {
+      "id": "bl_r2_0",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 108,
+        "y": 96,
+        "width": 36,
+        "height": 38,
+        "rx": 4
+      },
+      "lx": 126,
+      "ly": 115,
+      "fs": 9.5
+    },
+    {
+      "id": "bl_r2_1",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 144,
+        "y": 96,
+        "width": 38,
+        "height": 38,
+        "rx": 2
+      },
+      "lx": 163,
+      "ly": 115,
+      "fs": 9.5
+    },
+    {
+      "id": "bl_r2_2",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 182,
+        "y": 96,
+        "width": 36,
+        "height": 38,
+        "rx": 2
+      },
+      "lx": 200,
+      "ly": 115,
+      "fs": 9.5
+    },
+    {
+      "id": "bl_r2_3",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 218,
+        "y": 96,
+        "width": 38,
+        "height": 38,
+        "rx": 2
+      },
+      "lx": 237,
+      "ly": 115,
+      "fs": 9.5
+    },
+    {
+      "id": "bl_r2_4",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 256,
+        "y": 96,
+        "width": 36,
+        "height": 38,
+        "rx": 4
+      },
+      "lx": 274,
+      "ly": 115,
+      "fs": 9.5
+    },
+    {
+      "id": "bl_r3_0",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M116,134 L152,134 L162,170 L132,170 Z"
+      },
+      "lx": 140,
+      "ly": 152,
+      "fs": 9
+    },
+    {
+      "id": "bl_r3_1",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M152,134 L184,134 L188,170 L162,170 Z"
+      },
+      "lx": 170,
+      "ly": 152,
+      "fs": 9
+    },
+    {
+      "id": "bl_r3_2",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 184,
+        "y": 134,
+        "width": 32,
+        "height": 36,
+        "rx": 2
+      },
+      "lx": 200,
+      "ly": 152,
+      "fs": 9
+    },
+    {
+      "id": "bl_r3_3",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M216,134 L248,134 L238,170 L212,170 Z"
+      },
+      "lx": 230,
+      "ly": 152,
+      "fs": 9
+    },
+    {
+      "id": "bl_r3_4",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M248,134 L284,134 L268,170 L238,170 Z"
+      },
+      "lx": 260,
+      "ly": 152,
+      "fs": 9
+    },
+    {
+      "id": "bl_r4_0",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M140,170 L168,170 L176,198 L156,198 Z"
+      },
+      "lx": 158,
+      "ly": 184,
+      "fs": 8
+    },
+    {
+      "id": "bl_r4_1",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M168,170 L190,170 L192,198 L176,198 Z"
+      },
+      "lx": 182,
+      "ly": 184,
+      "fs": 8
+    },
+    {
+      "id": "bl_r4_2",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 190,
+        "y": 170,
+        "width": 20,
+        "height": 28,
+        "rx": 2
+      },
+      "lx": 200,
+      "ly": 184,
+      "fs": 8
+    },
+    {
+      "id": "bl_r4_3",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M210,170 L232,170 L224,198 L208,198 Z"
+      },
+      "lx": 218,
+      "ly": 184,
+      "fs": 8
+    },
+    {
+      "id": "bl_r4_4",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M232,170 L260,170 L244,198 L224,198 Z"
+      },
+      "lx": 240,
+      "ly": 184,
+      "fs": 8
+    },
+    {
+      "id": "bl_burn",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 214,
+        "rx": 12,
+        "ry": 9
+      },
+      "lx": 200,
+      "ly": 214,
+      "fs": 8
+    },
+    {
+      "id": "bl_rim",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 168,
+        "y": 230,
+        "width": 64,
+        "height": 10,
+        "rx": 4
+      },
+      "lx": 200,
+      "ly": 235,
+      "fs": 7.5
+    },
+    {
+      "id": "bl_bsk1",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 172,
+        "y": 240,
+        "width": 56,
+        "height": 16,
+        "rx": 3
+      },
+      "lx": 200,
+      "ly": 248,
+      "fs": 8
+    },
+    {
+      "id": "bl_bsk2",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 172,
+        "y": 256,
+        "width": 56,
+        "height": 16,
+        "rx": 4
+      },
+      "lx": 200,
+      "ly": 264,
+      "fs": 8
+    },
+    {
+      "id": "bl_bag_l",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 164,
+        "cy": 256,
+        "r": 8
+      },
+      "lx": 164,
+      "ly": 256,
+      "fs": 7
+    },
+    {
+      "id": "bl_bag_r",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 236,
+        "cy": 256,
+        "r": 8
+      },
+      "lx": 236,
+      "ly": 256,
+      "fs": 7
+    },
+    {
+      "id": "bl_head",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 226,
+        "r": 10
+      },
+      "lx": 200,
+      "ly": 226,
+      "fs": 8
+    },
+    {
+      "id": "bl_f1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 64,
+        "cy": 382,
+        "r": 9
+      },
+      "lx": 64,
+      "ly": 382,
+      "fs": 7.5
+    },
+    {
+      "id": "bl_f2",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 146,
+        "cy": 384,
+        "r": 9
+      },
+      "lx": 146,
+      "ly": 384,
+      "fs": 7.5
+    },
+    {
+      "id": "bl_f3",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 256,
+        "cy": 384,
+        "r": 9
+      },
+      "lx": 256,
+      "ly": 384,
+      "fs": 7.5
+    },
+    {
+      "id": "bl_f4",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 338,
+        "cy": 382,
+        "r": 9
+      },
+      "lx": 338,
+      "ly": 382,
+      "fs": 7.5
+    }
+  ],
+  "details": [
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M174,198 L178,230 M226,198 L222,230 M190,198 L192,230 M210,198 L208,230",
+        "stroke": "#78350F",
+        "stroke-width": 2.2
+      }
+    },
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M196,225 A1,1 0 1,1 196.1,225 M204,225 A1,1 0 1,1 204.1,225",
+        "stroke": "#1E293B",
+        "stroke-width": 2.5,
+        "stroke-linecap": "round"
+      }
+    },
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M116,96 Q133,108 150,96 Q167,108 184,96 Q200,108 216,96 Q233,108 250,96 Q267,108 284,96",
+        "stroke": "#334155",
+        "stroke-width": 1.5,
+        "fill": "none",
+        "opacity": 0.4
+      }
+    }
+  ]
+},
+{
+  "id": "owl",
+  "title": "Enchanted Owl",
+  "emoji": "🦉",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Twilight Navy",
+      "hex": "#312E81",
+      "text": "#FFFFFF"
+    },
+    "2": {
+      "name": "Night Indigo",
+      "hex": "#4F46E5",
+      "text": "#FFFFFF"
+    },
+    "3": {
+      "name": "Moon Yellow",
+      "hex": "#FDE047",
+      "text": "#713F12"
+    },
+    "4": {
+      "name": "Owl Brown",
+      "hex": "#92400E",
+      "text": "#FFFFFF"
+    },
+    "5": {
+      "name": "Cinnamon",
+      "hex": "#D97706",
+      "text": "#FFFFFF"
+    },
+    "6": {
+      "name": "Cream Belly",
+      "hex": "#FEF3C7",
+      "text": "#78350F"
+    },
+    "7": {
+      "name": "Autumn Red",
+      "hex": "#EF4444",
+      "text": "#FFFFFF"
+    },
+    "8": {
+      "name": "Leaf Orange",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "9": {
+      "name": "Forest Green",
+      "hex": "#22C55E",
+      "text": "#FFFFFF"
+    },
+    "10": {
+      "name": "Lavender Glow",
+      "hex": "#C084FC",
+      "text": "#FFFFFF"
+    },
+    "11": {
+      "name": "Lantern Teal",
+      "hex": "#2DD4BF",
+      "text": "#134E4A"
+    }
+  },
+  "regions": [
+    {
+      "id": "ow_s1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 140
+      },
+      "lx": 200,
+      "ly": 24,
+      "fs": 12
+    },
+    {
+      "id": "ow_s2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 140,
+        "width": 400,
+        "height": 130
+      },
+      "lx": 24,
+      "ly": 170,
+      "fs": 11
+    },
+    {
+      "id": "ow_s3",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 270,
+        "width": 400,
+        "height": 130
+      },
+      "lx": 32,
+      "ly": 372,
+      "fs": 11
+    },
+    {
+      "id": "ow_mg",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 68,
+        "cy": 68,
+        "r": 42
+      },
+      "lx": 96,
+      "ly": 42,
+      "fs": 9
+    },
+    {
+      "id": "ow_mn",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 68,
+        "cy": 68,
+        "r": 28
+      },
+      "lx": 68,
+      "ly": 68,
+      "fs": 12
+    },
+    {
+      "id": "ow_st1",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M146,35 L149.5,43.1 L158.4,44 L151.7,49.9 L153.6,58.5 L146,54 L138.4,58.5 L140.3,49.9 L133.6,44 L142.5,43.1 Z"
+      },
+      "lx": 146,
+      "ly": 48,
+      "fs": 8
+    },
+    {
+      "id": "ow_st2",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M248,30 L251.2,37.6 L259.4,38.3 L253.2,43.7 L255.1,51.7 L248,47.5 L240.9,51.7 L242.8,43.7 L236.6,38.3 L244.8,37.6 Z"
+      },
+      "lx": 248,
+      "ly": 42,
+      "fs": 8
+    },
+    {
+      "id": "ow_st3",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M338,47 L342.1,56.3 L352.3,57.4 L344.7,64.2 L346.8,74.1 L338,69 L329.2,74.1 L331.3,64.2 L323.7,57.4 L333.9,56.3 Z"
+      },
+      "lx": 338,
+      "ly": 62,
+      "fs": 8.5
+    },
+    {
+      "id": "ow_st4",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 368,
+        "cy": 122,
+        "r": 10
+      },
+      "lx": 368,
+      "ly": 122,
+      "fs": 8
+    },
+    {
+      "id": "ow_st5",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 30,
+        "cy": 136,
+        "r": 10
+      },
+      "lx": 30,
+      "ly": 136,
+      "fs": 8
+    },
+    {
+      "id": "ow_st6",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 98,
+        "cy": 162,
+        "r": 8
+      },
+      "lx": 98,
+      "ly": 162,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_st7",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 356,
+        "cy": 204,
+        "r": 9
+      },
+      "lx": 356,
+      "ly": 204,
+      "fs": 8
+    },
+    {
+      "id": "ow_st8",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 64,
+        "cy": 224,
+        "r": 8
+      },
+      "lx": 64,
+      "ly": 224,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_h1",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,340 Q120,308 240,342 Q320,318 400,342 L400,400 L0,400 Z"
+      },
+      "lx": 200,
+      "ly": 376,
+      "fs": 13
+    },
+    {
+      "id": "ow_h2",
+      "color": 11,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,368 Q100,350 200,372 Q300,352 400,372 L400,400 L0,400 Z"
+      },
+      "lx": 344,
+      "ly": 386,
+      "fs": 10
+    },
+    {
+      "id": "ow_br1",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,298 Q120,276 220,290 Q320,276 400,296 L400,322 Q320,302 220,316 Q120,302 0,324 Z"
+      },
+      "lx": 66,
+      "ly": 310,
+      "fs": 10
+    },
+    {
+      "id": "ow_br2",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M292,286 L342,244 L354,256 L312,294 Z"
+      },
+      "lx": 326,
+      "ly": 268,
+      "fs": 8
+    },
+    {
+      "id": "ow_br3",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M84,290 L38,246 L26,258 L64,298 Z"
+      },
+      "lx": 56,
+      "ly": 274,
+      "fs": 8
+    },
+    {
+      "id": "ow_ln_cap",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 322,
+        "y": 266,
+        "width": 32,
+        "height": 10,
+        "rx": 3
+      },
+      "lx": 338,
+      "ly": 271,
+      "fs": 7
+    },
+    {
+      "id": "ow_ln_gl",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 326,
+        "y": 276,
+        "width": 24,
+        "height": 34,
+        "rx": 6
+      },
+      "lx": 338,
+      "ly": 293,
+      "fs": 9
+    },
+    {
+      "id": "ow_ln_bot",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 322,
+        "y": 310,
+        "width": 32,
+        "height": 10,
+        "rx": 3
+      },
+      "lx": 338,
+      "ly": 315,
+      "fs": 7
+    },
+    {
+      "id": "ow_ln_in",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 338,
+        "cy": 294,
+        "r": 8
+      },
+      "lx": 338,
+      "ly": 294,
+      "fs": 7
+    },
+    {
+      "id": "ow_lf1",
+      "color": 7,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 28,
+        "cy": 246,
+        "rx": 16,
+        "ry": 9,
+        "transform": "rotate(-28 28 246)"
+      },
+      "lx": 28,
+      "ly": 246,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf2",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 58,
+        "cy": 246,
+        "rx": 15,
+        "ry": 9,
+        "transform": "rotate(24 58 246)"
+      },
+      "lx": 58,
+      "ly": 246,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf3",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 104,
+        "cy": 278,
+        "rx": 15,
+        "ry": 8,
+        "transform": "rotate(-16 104 278)"
+      },
+      "lx": 104,
+      "ly": 278,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf4",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 36,
+        "cy": 334,
+        "rx": 16,
+        "ry": 9,
+        "transform": "rotate(20 36 334)"
+      },
+      "lx": 36,
+      "ly": 334,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf5",
+      "color": 7,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 88,
+        "cy": 328,
+        "rx": 15,
+        "ry": 8,
+        "transform": "rotate(-18 88 328)"
+      },
+      "lx": 88,
+      "ly": 328,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf6",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 356,
+        "cy": 238,
+        "rx": 16,
+        "ry": 9,
+        "transform": "rotate(26 356 238)"
+      },
+      "lx": 356,
+      "ly": 238,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf7",
+      "color": 7,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 326,
+        "cy": 234,
+        "rx": 15,
+        "ry": 8,
+        "transform": "rotate(-24 326 234)"
+      },
+      "lx": 326,
+      "ly": 234,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf8",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 376,
+        "cy": 318,
+        "rx": 16,
+        "ry": 9,
+        "transform": "rotate(-18 376 318)"
+      },
+      "lx": 376,
+      "ly": 318,
+      "fs": 8
+    },
+    {
+      "id": "ow_lf9",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 294,
+        "cy": 322,
+        "rx": 14,
+        "ry": 8,
+        "transform": "rotate(20 294 322)"
+      },
+      "lx": 294,
+      "ly": 322,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_lf10",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 142,
+        "cy": 326,
+        "r": 10
+      },
+      "lx": 142,
+      "ly": 326,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_ear_l",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M144,124 L128,74 L176,104 Z"
+      },
+      "lx": 146,
+      "ly": 102,
+      "fs": 9
+    },
+    {
+      "id": "ow_ear_r",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M256,124 L272,74 L224,104 Z"
+      },
+      "lx": 254,
+      "ly": 102,
+      "fs": 9
+    },
+    {
+      "id": "ow_w_l",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M132,190 C96,204 92,262 126,284 C144,264 146,222 140,194 Z"
+      },
+      "lx": 118,
+      "ly": 238,
+      "fs": 10
+    },
+    {
+      "id": "ow_w_r",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M268,190 C304,204 308,262 274,284 C256,264 254,222 260,194 Z"
+      },
+      "lx": 282,
+      "ly": 238,
+      "fs": 10
+    },
+    {
+      "id": "ow_body",
+      "color": 5,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 208,
+        "rx": 74,
+        "ry": 88
+      },
+      "lx": 200,
+      "ly": 118,
+      "fs": 11
+    },
+    {
+      "id": "ow_belly",
+      "color": 6,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 238,
+        "rx": 50,
+        "ry": 54
+      },
+      "lx": 200,
+      "ly": 202,
+      "fs": 10
+    },
+    {
+      "id": "ow_foot_l",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 174,
+        "cy": 294,
+        "rx": 18,
+        "ry": 10
+      },
+      "lx": 174,
+      "ly": 294,
+      "fs": 8
+    },
+    {
+      "id": "ow_foot_r",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 226,
+        "cy": 294,
+        "rx": 18,
+        "ry": 10
+      },
+      "lx": 226,
+      "ly": 294,
+      "fs": 8
+    },
+    {
+      "id": "ow_wp_l1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 120,
+        "cy": 214,
+        "r": 9
+      },
+      "lx": 120,
+      "ly": 214,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_wp_r1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 280,
+        "cy": 214,
+        "r": 9
+      },
+      "lx": 280,
+      "ly": 214,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_wp_l2",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 120,
+        "cy": 256,
+        "r": 8
+      },
+      "lx": 120,
+      "ly": 256,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_wp_r2",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 280,
+        "cy": 256,
+        "r": 8
+      },
+      "lx": 280,
+      "ly": 256,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_f1",
+      "color": 5,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 176,
+        "cy": 224,
+        "rx": 12,
+        "ry": 9
+      },
+      "lx": 176,
+      "ly": 224,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_f2",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 224,
+        "rx": 12,
+        "ry": 9
+      },
+      "lx": 200,
+      "ly": 224,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_f3",
+      "color": 5,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 224,
+        "cy": 224,
+        "rx": 12,
+        "ry": 9
+      },
+      "lx": 224,
+      "ly": 224,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_f4",
+      "color": 10,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 168,
+        "cy": 244,
+        "rx": 11,
+        "ry": 8
+      },
+      "lx": 168,
+      "ly": 244,
+      "fs": 7
+    },
+    {
+      "id": "ow_f5",
+      "color": 5,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 190,
+        "cy": 246,
+        "rx": 11,
+        "ry": 8
+      },
+      "lx": 190,
+      "ly": 246,
+      "fs": 7
+    },
+    {
+      "id": "ow_f6",
+      "color": 5,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 210,
+        "cy": 246,
+        "rx": 11,
+        "ry": 8
+      },
+      "lx": 210,
+      "ly": 246,
+      "fs": 7
+    },
+    {
+      "id": "ow_f7",
+      "color": 10,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 232,
+        "cy": 244,
+        "rx": 11,
+        "ry": 8
+      },
+      "lx": 232,
+      "ly": 244,
+      "fs": 7
+    },
+    {
+      "id": "ow_f8",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 178,
+        "cy": 266,
+        "rx": 11,
+        "ry": 8
+      },
+      "lx": 178,
+      "ly": 266,
+      "fs": 7
+    },
+    {
+      "id": "ow_f9",
+      "color": 11,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 268,
+        "rx": 12,
+        "ry": 8
+      },
+      "lx": 200,
+      "ly": 268,
+      "fs": 7
+    },
+    {
+      "id": "ow_f10",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 222,
+        "cy": 266,
+        "rx": 11,
+        "ry": 8
+      },
+      "lx": 222,
+      "ly": 266,
+      "fs": 7
+    },
+    {
+      "id": "ow_fd_l",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 172,
+        "cy": 158,
+        "r": 28
+      },
+      "lx": 172,
+      "ly": 138,
+      "fs": 8
+    },
+    {
+      "id": "ow_fd_r",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 228,
+        "cy": 158,
+        "r": 28
+      },
+      "lx": 228,
+      "ly": 138,
+      "fs": 8
+    },
+    {
+      "id": "ow_ey_l",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 172,
+        "cy": 158,
+        "r": 16
+      },
+      "lx": 172,
+      "ly": 158,
+      "fs": 8
+    },
+    {
+      "id": "ow_ey_r",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 228,
+        "cy": 158,
+        "r": 16
+      },
+      "lx": 228,
+      "ly": 158,
+      "fs": 8
+    },
+    {
+      "id": "ow_bk",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M188,168 L212,168 L200,192 Z"
+      },
+      "lx": 200,
+      "ly": 177,
+      "fs": 8
+    },
+    {
+      "id": "ow_sc_l",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 150,
+        "y": 186,
+        "width": 100,
+        "height": 14,
+        "rx": 7
+      },
+      "lx": 168,
+      "ly": 193,
+      "fs": 7.5
+    },
+    {
+      "id": "ow_bow",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 194,
+        "r": 9
+      },
+      "lx": 200,
+      "ly": 194,
+      "fs": 7
+    }
+  ],
+  "details": [
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 172,
+        "cy": 158,
+        "r": 8,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 228,
+        "cy": 158,
+        "r": 8,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 169,
+        "cy": 154,
+        "r": 3,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 225,
+        "cy": 154,
+        "r": 3,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "tag": "line",
+      "attrs": {
+        "x1": 338,
+        "y1": 248,
+        "x2": 338,
+        "y2": 266,
+        "stroke": "#1E293B",
+        "stroke-width": 2.5
+      }
+    }
+  ]
+},
+{
+  "id": "whale",
+  "title": "Sunset Whale",
+  "emoji": "🐋",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Sunset Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "2": {
+      "name": "Sunset Coral",
+      "hex": "#FB7185",
+      "text": "#FFFFFF"
+    },
+    "3": {
+      "name": "Peach Orange",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "4": {
+      "name": "Sunny Gold",
+      "hex": "#FDE047",
+      "text": "#713F12"
+    },
+    "5": {
+      "name": "Sky Blue",
+      "hex": "#38BDF8",
+      "text": "#0C4A6E"
+    },
+    "6": {
+      "name": "Deep Ocean",
+      "hex": "#0284C7",
+      "text": "#FFFFFF"
+    },
+    "7": {
+      "name": "Whale Blue",
+      "hex": "#2563EB",
+      "text": "#FFFFFF"
+    },
+    "8": {
+      "name": "Foam Aqua",
+      "hex": "#BAE6FD",
+      "text": "#0C4A6E"
+    },
+    "9": {
+      "name": "Island Green",
+      "hex": "#4ADE80",
+      "text": "#14532D"
+    },
+    "10": {
+      "name": "Sail Cream",
+      "hex": "#FEF3C7",
+      "text": "#78350F"
+    },
+    "11": {
+      "name": "Plum Dusk",
+      "hex": "#9333EA",
+      "text": "#FFFFFF"
+    }
+  },
+  "regions": [
+    {
+      "id": "wh_s1",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 48
+      },
+      "lx": 200,
+      "ly": 24,
+      "fs": 11
+    },
+    {
+      "id": "wh_s2",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 48,
+        "width": 400,
+        "height": 44
+      },
+      "lx": 36,
+      "ly": 70,
+      "fs": 11
+    },
+    {
+      "id": "wh_s3",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 92,
+        "width": 400,
+        "height": 44
+      },
+      "lx": 36,
+      "ly": 114,
+      "fs": 11
+    },
+    {
+      "id": "wh_s4",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 136,
+        "width": 400,
+        "height": 44
+      },
+      "lx": 36,
+      "ly": 158,
+      "fs": 11
+    },
+    {
+      "id": "wh_s5",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 180,
+        "width": 400,
+        "height": 40
+      },
+      "lx": 36,
+      "ly": 200,
+      "fs": 11
+    },
+    {
+      "id": "wh_sun",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M148,220 A52,52 0 0,1 252,220 Z"
+      },
+      "lx": 200,
+      "ly": 196,
+      "fs": 12
+    },
+    {
+      "id": "wh_cl1",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M48,76 C36,76 34,60 46,56 C50,42 74,40 84,52 C96,44 114,52 114,66 C122,68 118,76 106,76 Z"
+      },
+      "lx": 78,
+      "ly": 62,
+      "fs": 10
+    },
+    {
+      "id": "wh_cl2",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M286,98 C274,98 272,82 284,78 C288,64 310,62 320,74 C332,66 352,74 352,88 C360,90 356,98 342,98 Z"
+      },
+      "lx": 316,
+      "ly": 84,
+      "fs": 10
+    },
+    {
+      "id": "wh_cl3",
+      "color": 1,
+      "tag": "path",
+      "attrs": {
+        "d": "M158,128 C148,128 146,114 156,110 C160,98 180,96 188,108 C198,100 214,106 214,120 C222,122 218,128 206,128 Z"
+      },
+      "lx": 184,
+      "ly": 116,
+      "fs": 9
+    },
+    {
+      "id": "wh_isl",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M294,224 Q346,192 400,220 L400,236 L294,236 Z"
+      },
+      "lx": 356,
+      "ly": 218,
+      "fs": 9
+    },
+    {
+      "id": "wh_lh1",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 350,
+        "y": 158,
+        "width": 20,
+        "height": 48,
+        "rx": 3
+      },
+      "lx": 360,
+      "ly": 174,
+      "fs": 8
+    },
+    {
+      "id": "wh_lh2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 348,
+        "y": 180,
+        "width": 24,
+        "height": 12,
+        "rx": 2
+      },
+      "lx": 360,
+      "ly": 186,
+      "fs": 7
+    },
+    {
+      "id": "wh_lht",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 352,
+        "y": 146,
+        "width": 16,
+        "height": 12,
+        "rx": 2
+      },
+      "lx": 360,
+      "ly": 152,
+      "fs": 7
+    },
+    {
+      "id": "wh_lhr",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M348,146 L360,132 L372,146 Z"
+      },
+      "lx": 360,
+      "ly": 141,
+      "fs": 7
+    },
+    {
+      "id": "wh_bh",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M36,204 L106,204 L94,224 L48,224 Z"
+      },
+      "lx": 71,
+      "ly": 214,
+      "fs": 9
+    },
+    {
+      "id": "wh_bs1",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M72,150 L72,202 L100,202 Z"
+      },
+      "lx": 82,
+      "ly": 186,
+      "fs": 8
+    },
+    {
+      "id": "wh_bs2",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M68,162 L68,202 L44,202 Z"
+      },
+      "lx": 60,
+      "ly": 188,
+      "fs": 8
+    },
+    {
+      "id": "wh_bf",
+      "color": 1,
+      "tag": "path",
+      "attrs": {
+        "d": "M72,142 L88,148 L72,154 Z"
+      },
+      "lx": 78,
+      "ly": 148,
+      "fs": 6.5
+    },
+    {
+      "id": "wh_o1",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 220,
+        "width": 400,
+        "height": 46
+      },
+      "lx": 34,
+      "ly": 244,
+      "fs": 11
+    },
+    {
+      "id": "wh_o2",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,264 Q50,250 100,264 Q150,278 200,264 Q250,250 300,264 Q350,278 400,264 L400,318 L0,318 Z"
+      },
+      "lx": 34,
+      "ly": 292,
+      "fs": 11
+    },
+    {
+      "id": "wh_o3",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,316 Q50,302 100,316 Q150,330 200,316 Q250,302 300,316 Q350,330 400,316 L400,362 L0,362 Z"
+      },
+      "lx": 36,
+      "ly": 340,
+      "fs": 11
+    },
+    {
+      "id": "wh_o4",
+      "color": 11,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,360 Q50,348 100,360 Q150,372 200,360 Q250,348 300,360 Q350,372 400,360 L400,400 L0,400 Z"
+      },
+      "lx": 200,
+      "ly": 382,
+      "fs": 11
+    },
+    {
+      "id": "wh_sp1",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M148,220 C142,190 124,174 114,178 C126,184 134,198 138,220 Z"
+      },
+      "lx": 132,
+      "ly": 194,
+      "fs": 8
+    },
+    {
+      "id": "wh_sp2",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M158,220 C164,188 182,172 192,176 C180,182 172,198 168,220 Z"
+      },
+      "lx": 174,
+      "ly": 194,
+      "fs": 8
+    },
+    {
+      "id": "wh_dr1",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 112,
+        "cy": 162,
+        "r": 9
+      },
+      "lx": 112,
+      "ly": 162,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_dr2",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 138,
+        "cy": 146,
+        "r": 10
+      },
+      "lx": 138,
+      "ly": 146,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_dr3",
+      "color": 1,
+      "tag": "circle",
+      "attrs": {
+        "cx": 168,
+        "cy": 144,
+        "r": 10
+      },
+      "lx": 168,
+      "ly": 144,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_dr4",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 196,
+        "cy": 160,
+        "r": 9
+      },
+      "lx": 196,
+      "ly": 160,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_dr5",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 152,
+        "cy": 168,
+        "r": 8
+      },
+      "lx": 152,
+      "ly": 168,
+      "fs": 7
+    },
+    {
+      "id": "wh_tail1",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M304,264 L344,218 C362,230 356,258 332,268 Z"
+      },
+      "lx": 334,
+      "ly": 248,
+      "fs": 9
+    },
+    {
+      "id": "wh_tail2",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M306,272 L364,254 C370,276 352,296 322,286 Z"
+      },
+      "lx": 344,
+      "ly": 274,
+      "fs": 9
+    },
+    {
+      "id": "wh_tstem",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M264,284 C284,284 300,276 312,264 L318,284 C300,302 280,312 256,314 Z"
+      },
+      "lx": 292,
+      "ly": 288,
+      "fs": 9
+    },
+    {
+      "id": "wh_body",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M78,286 C78,228 134,216 196,216 C250,216 286,248 286,288 C286,326 244,344 184,344 C118,344 78,324 78,286 Z"
+      },
+      "lx": 184,
+      "ly": 248,
+      "fs": 13
+    },
+    {
+      "id": "wh_b1",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M86,300 Q130,290 176,306 L168,324 Q124,316 92,316 Z"
+      },
+      "lx": 128,
+      "ly": 308,
+      "fs": 8
+    },
+    {
+      "id": "wh_b2",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M92,316 Q132,316 172,324 L168,338 Q128,336 104,328 Z"
+      },
+      "lx": 132,
+      "ly": 326,
+      "fs": 8
+    },
+    {
+      "id": "wh_b3",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M172,308 Q224,296 278,308 L266,326 Q220,326 168,326 Z"
+      },
+      "lx": 224,
+      "ly": 314,
+      "fs": 8
+    },
+    {
+      "id": "wh_b4",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M168,326 Q220,326 266,326 L248,340 Q208,344 168,338 Z"
+      },
+      "lx": 214,
+      "ly": 334,
+      "fs": 8
+    },
+    {
+      "id": "wh_fin",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M186,284 C196,312 224,326 240,312 C230,292 214,282 186,284 Z"
+      },
+      "lx": 214,
+      "ly": 298,
+      "fs": 9
+    },
+    {
+      "id": "wh_chk",
+      "color": 1,
+      "tag": "circle",
+      "attrs": {
+        "cx": 142,
+        "cy": 282,
+        "r": 10
+      },
+      "lx": 142,
+      "ly": 282,
+      "fs": 8
+    },
+    {
+      "id": "wh_spot1",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 224,
+        "cy": 248,
+        "r": 11
+      },
+      "lx": 224,
+      "ly": 248,
+      "fs": 8
+    },
+    {
+      "id": "wh_spot2",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 254,
+        "cy": 266,
+        "r": 10
+      },
+      "lx": 254,
+      "ly": 266,
+      "fs": 8
+    },
+    {
+      "id": "wh_hrt",
+      "color": 1,
+      "tag": "path",
+      "attrs": {
+        "d": "M246,188.8 C232.8,180.4 232.8,169.6 240,169.6 C244.2,169.6 246,173.8 246,173.8 C246,173.8 247.8,169.6 252,169.6 C259.2,169.6 259.2,180.4 246,188.8 Z"
+      },
+      "lx": 246,
+      "ly": 178,
+      "fs": 8
+    },
+    {
+      "id": "wh_fm1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 48,
+        "cy": 326,
+        "r": 10
+      },
+      "lx": 48,
+      "ly": 326,
+      "fs": 8
+    },
+    {
+      "id": "wh_fm2",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 88,
+        "cy": 356,
+        "r": 9
+      },
+      "lx": 88,
+      "ly": 356,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_fm3",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 138,
+        "cy": 368,
+        "r": 10
+      },
+      "lx": 138,
+      "ly": 368,
+      "fs": 8
+    },
+    {
+      "id": "wh_fm4",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 196,
+        "cy": 356,
+        "r": 9
+      },
+      "lx": 196,
+      "ly": 356,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_fm5",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 256,
+        "cy": 364,
+        "r": 10
+      },
+      "lx": 256,
+      "ly": 364,
+      "fs": 8
+    },
+    {
+      "id": "wh_fm6",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 318,
+        "cy": 352,
+        "r": 10
+      },
+      "lx": 318,
+      "ly": 352,
+      "fs": 8
+    },
+    {
+      "id": "wh_fm7",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 362,
+        "cy": 328,
+        "r": 11
+      },
+      "lx": 362,
+      "ly": 328,
+      "fs": 8
+    },
+    {
+      "id": "wh_fm8",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 342,
+        "cy": 374,
+        "r": 9
+      },
+      "lx": 342,
+      "ly": 374,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_fm9",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 66,
+        "cy": 378,
+        "r": 9
+      },
+      "lx": 66,
+      "ly": 378,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_fm10",
+      "color": 1,
+      "tag": "circle",
+      "attrs": {
+        "cx": 288,
+        "cy": 332,
+        "r": 9
+      },
+      "lx": 288,
+      "ly": 332,
+      "fs": 7.5
+    },
+    {
+      "id": "wh_rf1",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 234,
+        "rx": 22,
+        "ry": 5
+      },
+      "lx": 200,
+      "ly": 234,
+      "fs": 7
+    },
+    {
+      "id": "wh_rf2",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 264,
+        "cy": 234,
+        "rx": 14,
+        "ry": 5
+      },
+      "lx": 264,
+      "ly": 234,
+      "fs": 7
+    }
+  ],
+  "details": [
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 122,
+        "cy": 268,
+        "r": 5.5,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 120,
+        "cy": 266,
+        "r": 2,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M88,292 Q112,306 132,294",
+        "stroke": "#0F172A",
+        "stroke-width": 2.5,
+        "stroke-linecap": "round",
+        "fill": "none"
+      }
+    },
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M240,68 Q248,58 256,68 Q264,58 272,68",
+        "stroke": "#334155",
+        "stroke-width": 2,
+        "fill": "none",
+        "stroke-linecap": "round"
+      }
+    }
+  ]
+},
+{
+  "id": "dragon",
+  "title": "Friendly Dragon",
+  "emoji": "🐉",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Sky Blue",
+      "hex": "#7DD3FC",
+      "text": "#0C4A6E"
+    },
+    "2": {
+      "name": "Cloud Tint",
+      "hex": "#E0F2FE",
+      "text": "#0369A1"
+    },
+    "3": {
+      "name": "Emerald",
+      "hex": "#22C55E",
+      "text": "#FFFFFF"
+    },
+    "4": {
+      "name": "Lime Scale",
+      "hex": "#A3E635",
+      "text": "#365314"
+    },
+    "5": {
+      "name": "Royal Purple",
+      "hex": "#A855F7",
+      "text": "#FFFFFF"
+    },
+    "6": {
+      "name": "Berry Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "7": {
+      "name": "Flame Red",
+      "hex": "#EF4444",
+      "text": "#FFFFFF"
+    },
+    "8": {
+      "name": "Fire Orange",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "9": {
+      "name": "Gold Coin",
+      "hex": "#FACC15",
+      "text": "#713F12"
+    },
+    "10": {
+      "name": "Aqua Gem",
+      "hex": "#2DD4BF",
+      "text": "#134E4A"
+    },
+    "11": {
+      "name": "Stone Gray",
+      "hex": "#94A3B8",
+      "text": "#0F172A"
+    },
+    "12": {
+      "name": "Warm Cream",
+      "hex": "#FEF3C7",
+      "text": "#78350F"
+    }
+  },
+  "regions": [
+    {
+      "id": "dr_s1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150
+      },
+      "lx": 200,
+      "ly": 24,
+      "fs": 12
+    },
+    {
+      "id": "dr_s2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 150,
+        "width": 400,
+        "height": 140
+      },
+      "lx": 24,
+      "ly": 186,
+      "fs": 11
+    },
+    {
+      "id": "dr_cl1",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M24,68 C12,68 10,52 22,48 C26,34 48,32 58,44 C70,36 88,44 88,58 C96,60 92,68 80,68 Z"
+      },
+      "lx": 54,
+      "ly": 54,
+      "fs": 10
+    },
+    {
+      "id": "dr_cl2",
+      "color": 12,
+      "tag": "path",
+      "attrs": {
+        "d": "M292,58 C280,58 278,44 288,40 C292,26 314,24 324,36 C336,28 354,36 354,50 C362,52 358,58 346,58 Z"
+      },
+      "lx": 320,
+      "ly": 44,
+      "fs": 10
+    },
+    {
+      "id": "dr_cw",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 320,
+        "y": 214,
+        "width": 58,
+        "height": 66,
+        "rx": 3
+      },
+      "lx": 349,
+      "ly": 248,
+      "fs": 9
+    },
+    {
+      "id": "dr_ct1",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 312,
+        "y": 196,
+        "width": 20,
+        "height": 84,
+        "rx": 3
+      },
+      "lx": 322,
+      "ly": 236,
+      "fs": 8
+    },
+    {
+      "id": "dr_ct2",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 366,
+        "y": 196,
+        "width": 20,
+        "height": 84,
+        "rx": 3
+      },
+      "lx": 376,
+      "ly": 236,
+      "fs": 8
+    },
+    {
+      "id": "dr_cr1",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M306,196 L322,168 L338,196 Z"
+      },
+      "lx": 322,
+      "ly": 186,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_cr2",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M360,196 L376,168 L392,196 Z"
+      },
+      "lx": 376,
+      "ly": 186,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_h1",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,280 Q100,248 200,278 Q300,250 400,280 L400,336 L0,336 Z"
+      },
+      "lx": 44,
+      "ly": 304,
+      "fs": 11
+    },
+    {
+      "id": "dr_h2",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,330 Q120,310 240,336 Q320,314 400,336 L400,400 L0,400 Z"
+      },
+      "lx": 362,
+      "ly": 368,
+      "fs": 11
+    },
+    {
+      "id": "dr_h3",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 196,
+        "cy": 366,
+        "rx": 140,
+        "ry": 44
+      },
+      "lx": 196,
+      "ly": 386,
+      "fs": 10
+    },
+    {
+      "id": "dr_wl",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M158,192 C110,126 52,130 58,186 C78,180 96,196 108,214 C122,202 142,208 158,218 Z"
+      },
+      "lx": 88,
+      "ly": 162,
+      "fs": 10
+    },
+    {
+      "id": "dr_wl1",
+      "color": 6,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 102,
+        "cy": 174,
+        "rx": 18,
+        "ry": 12,
+        "transform": "rotate(-20 102 174)"
+      },
+      "lx": 102,
+      "ly": 174,
+      "fs": 8
+    },
+    {
+      "id": "dr_wl2",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 132,
+        "cy": 190,
+        "r": 10
+      },
+      "lx": 132,
+      "ly": 190,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_wr",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M242,192 C288,126 340,130 334,186 C314,180 296,196 284,214 C270,202 252,208 242,218 Z"
+      },
+      "lx": 306,
+      "ly": 162,
+      "fs": 10
+    },
+    {
+      "id": "dr_wr1",
+      "color": 6,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 292,
+        "cy": 174,
+        "rx": 18,
+        "ry": 12,
+        "transform": "rotate(20 292 174)"
+      },
+      "lx": 292,
+      "ly": 174,
+      "fs": 8
+    },
+    {
+      "id": "dr_wr2",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 262,
+        "cy": 190,
+        "r": 10
+      },
+      "lx": 262,
+      "ly": 190,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_tail",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M142,290 C84,296 42,272 34,234 C56,252 84,264 148,266 Z"
+      },
+      "lx": 78,
+      "ly": 274,
+      "fs": 10
+    },
+    {
+      "id": "dr_ttip",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M34,234 L20,214 L46,222 L52,242 Z"
+      },
+      "lx": 36,
+      "ly": 228,
+      "fs": 8
+    },
+    {
+      "id": "dr_tsp1",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M64,250 L58,232 L76,244 Z"
+      },
+      "lx": 66,
+      "ly": 243,
+      "fs": 7
+    },
+    {
+      "id": "dr_tsp2",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M88,262 L84,244 L102,256 Z"
+      },
+      "lx": 92,
+      "ly": 255,
+      "fs": 7
+    },
+    {
+      "id": "dr_tsp3",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M116,266 L114,248 L130,262 Z"
+      },
+      "lx": 120,
+      "ly": 258,
+      "fs": 7
+    },
+    {
+      "id": "dr_ts1",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 108,
+        "cy": 280,
+        "r": 7
+      },
+      "lx": 108,
+      "ly": 280,
+      "fs": 7
+    },
+    {
+      "id": "dr_body",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 198,
+        "cy": 266,
+        "rx": 58,
+        "ry": 60
+      },
+      "lx": 158,
+      "ly": 248,
+      "fs": 12
+    },
+    {
+      "id": "dr_leg_l",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 152,
+        "cy": 312,
+        "rx": 24,
+        "ry": 20
+      },
+      "lx": 152,
+      "ly": 312,
+      "fs": 9
+    },
+    {
+      "id": "dr_leg_r",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 244,
+        "cy": 312,
+        "rx": 24,
+        "ry": 20
+      },
+      "lx": 244,
+      "ly": 312,
+      "fs": 9
+    },
+    {
+      "id": "dr_arm_l",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 146,
+        "cy": 232,
+        "rx": 20,
+        "ry": 11,
+        "transform": "rotate(-20 146 232)"
+      },
+      "lx": 146,
+      "ly": 232,
+      "fs": 8
+    },
+    {
+      "id": "dr_arm_r",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 250,
+        "cy": 232,
+        "rx": 20,
+        "ry": 11,
+        "transform": "rotate(20 250 232)"
+      },
+      "lx": 250,
+      "ly": 232,
+      "fs": 8
+    },
+    {
+      "id": "dr_bel1",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 198,
+        "cy": 236,
+        "rx": 28,
+        "ry": 12
+      },
+      "lx": 198,
+      "ly": 236,
+      "fs": 8
+    },
+    {
+      "id": "dr_bel2",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 198,
+        "cy": 256,
+        "rx": 32,
+        "ry": 12
+      },
+      "lx": 198,
+      "ly": 256,
+      "fs": 8
+    },
+    {
+      "id": "dr_bel3",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 198,
+        "cy": 276,
+        "rx": 32,
+        "ry": 12
+      },
+      "lx": 198,
+      "ly": 276,
+      "fs": 8
+    },
+    {
+      "id": "dr_bel4",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 198,
+        "cy": 296,
+        "rx": 26,
+        "ry": 12
+      },
+      "lx": 198,
+      "ly": 296,
+      "fs": 8
+    },
+    {
+      "id": "dr_sp_r1",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 238,
+        "cy": 264,
+        "r": 9
+      },
+      "lx": 238,
+      "ly": 264,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_clw_l",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 138,
+        "cy": 324,
+        "r": 7
+      },
+      "lx": 138,
+      "ly": 324,
+      "fs": 6.5
+    },
+    {
+      "id": "dr_clw_r",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 258,
+        "cy": 324,
+        "r": 7
+      },
+      "lx": 258,
+      "ly": 324,
+      "fs": 6.5
+    },
+    {
+      "id": "dr_hn_l",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M170,122 L154,76 L186,112 Z"
+      },
+      "lx": 168,
+      "ly": 102,
+      "fs": 8
+    },
+    {
+      "id": "dr_hn_r",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M226,122 L242,76 L210,112 Z"
+      },
+      "lx": 228,
+      "ly": 102,
+      "fs": 8
+    },
+    {
+      "id": "dr_crest",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M190,110 L200,82 L210,110 Z"
+      },
+      "lx": 200,
+      "ly": 100,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_head",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 198,
+        "cy": 152,
+        "rx": 46,
+        "ry": 42
+      },
+      "lx": 198,
+      "ly": 128,
+      "fs": 11
+    },
+    {
+      "id": "dr_snout",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 198,
+        "cy": 172,
+        "rx": 32,
+        "ry": 20
+      },
+      "lx": 198,
+      "ly": 174,
+      "fs": 9
+    },
+    {
+      "id": "dr_chk_l",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 164,
+        "cy": 164,
+        "r": 8
+      },
+      "lx": 164,
+      "ly": 164,
+      "fs": 7
+    },
+    {
+      "id": "dr_chk_r",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 232,
+        "cy": 164,
+        "r": 8
+      },
+      "lx": 232,
+      "ly": 164,
+      "fs": 7
+    },
+    {
+      "id": "dr_fh",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M276,122.4 C258.4,111.2 258.4,96.8 268,96.8 C273.6,96.8 276,102.4 276,102.4 C276,102.4 278.4,96.8 284,96.8 C293.6,96.8 293.6,111.2 276,122.4 Z"
+      },
+      "lx": 276,
+      "ly": 108,
+      "fs": 9
+    },
+    {
+      "id": "dr_fs1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 244,
+        "cy": 122,
+        "r": 8
+      },
+      "lx": 244,
+      "ly": 122,
+      "fs": 7
+    },
+    {
+      "id": "dr_fs2",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 298,
+        "cy": 84,
+        "r": 8
+      },
+      "lx": 298,
+      "ly": 84,
+      "fs": 7
+    },
+    {
+      "id": "dr_c1",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 104,
+        "cy": 344,
+        "r": 11
+      },
+      "lx": 104,
+      "ly": 344,
+      "fs": 8
+    },
+    {
+      "id": "dr_c2",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 124,
+        "cy": 356,
+        "r": 11
+      },
+      "lx": 124,
+      "ly": 356,
+      "fs": 8
+    },
+    {
+      "id": "dr_c3",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 82,
+        "cy": 356,
+        "r": 11
+      },
+      "lx": 82,
+      "ly": 356,
+      "fs": 8
+    },
+    {
+      "id": "dr_c4",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 148,
+        "cy": 358,
+        "r": 11
+      },
+      "lx": 148,
+      "ly": 358,
+      "fs": 8
+    },
+    {
+      "id": "dr_c5",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 248,
+        "cy": 356,
+        "r": 11
+      },
+      "lx": 248,
+      "ly": 356,
+      "fs": 8
+    },
+    {
+      "id": "dr_c6",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 274,
+        "cy": 358,
+        "r": 11
+      },
+      "lx": 274,
+      "ly": 358,
+      "fs": 8
+    },
+    {
+      "id": "dr_c7",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 296,
+        "cy": 346,
+        "r": 11
+      },
+      "lx": 296,
+      "ly": 346,
+      "fs": 8
+    },
+    {
+      "id": "dr_c8",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 318,
+        "cy": 358,
+        "r": 11
+      },
+      "lx": 318,
+      "ly": 358,
+      "fs": 8
+    },
+    {
+      "id": "dr_g1",
+      "color": 7,
+      "tag": "polygon",
+      "attrs": {
+        "points": "176,348 188,334 200,348 188,362"
+      },
+      "lx": 188,
+      "ly": 348,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_g2",
+      "color": 10,
+      "tag": "polygon",
+      "attrs": {
+        "points": "206,348 218,334 230,348 218,362"
+      },
+      "lx": 218,
+      "ly": 348,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_g3",
+      "color": 5,
+      "tag": "polygon",
+      "attrs": {
+        "points": "52,350 64,336 76,350 64,364"
+      },
+      "lx": 64,
+      "ly": 350,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_g4",
+      "color": 6,
+      "tag": "polygon",
+      "attrs": {
+        "points": "332,344 344,330 356,344 344,358"
+      },
+      "lx": 344,
+      "ly": 344,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_fl1",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 38,
+        "cy": 374,
+        "r": 10
+      },
+      "lx": 38,
+      "ly": 374,
+      "fs": 7.5
+    },
+    {
+      "id": "dr_fl2",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 368,
+        "cy": 324,
+        "r": 10
+      },
+      "lx": 368,
+      "ly": 324,
+      "fs": 7.5
+    }
+  ],
+  "details": [
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 180,
+        "cy": 146,
+        "r": 6,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 216,
+        "cy": 146,
+        "r": 6,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 178,
+        "cy": 144,
+        "r": 2.2,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 214,
+        "cy": 144,
+        "r": 2.2,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 190,
+        "cy": 168,
+        "r": 2.2,
+        "fill": "#14532D"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 206,
+        "cy": 168,
+        "r": 2.2,
+        "fill": "#14532D"
+      }
+    },
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M186,180 Q198,188 210,180",
+        "stroke": "#14532D",
+        "stroke-width": 2.2,
+        "stroke-linecap": "round",
+        "fill": "none"
+      }
+    }
+  ]
+},
+{
+  "id": "mushroom",
+  "title": "Fairy Mushroom",
+  "emoji": "🍄",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Sky Blue",
+      "hex": "#7DD3FC",
+      "text": "#0C4A6E"
+    },
+    "2": {
+      "name": "Cloud Tint",
+      "hex": "#E0F2FE",
+      "text": "#0369A1"
+    },
+    "3": {
+      "name": "Toadstool Red",
+      "hex": "#EF4444",
+      "text": "#FFFFFF"
+    },
+    "4": {
+      "name": "Cream Spot",
+      "hex": "#FEF3C7",
+      "text": "#78350F"
+    },
+    "5": {
+      "name": "Wood Brown",
+      "hex": "#B45309",
+      "text": "#FFFFFF"
+    },
+    "6": {
+      "name": "Meadow Green",
+      "hex": "#4ADE80",
+      "text": "#14532D"
+    },
+    "7": {
+      "name": "Forest Green",
+      "hex": "#16A34A",
+      "text": "#FFFFFF"
+    },
+    "8": {
+      "name": "Sunny Yellow",
+      "hex": "#FACC15",
+      "text": "#713F12"
+    },
+    "9": {
+      "name": "Berry Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "10": {
+      "name": "Lavender",
+      "hex": "#C084FC",
+      "text": "#FFFFFF"
+    },
+    "11": {
+      "name": "Orange",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "12": {
+      "name": "Path Stone",
+      "hex": "#CBD5E1",
+      "text": "#1E293B"
+    }
+  },
+  "regions": [
+    {
+      "id": "ms_s1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 160
+      },
+      "lx": 200,
+      "ly": 24,
+      "fs": 12
+    },
+    {
+      "id": "ms_s2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 160,
+        "width": 400,
+        "height": 136
+      },
+      "lx": 24,
+      "ly": 196,
+      "fs": 10
+    },
+    {
+      "id": "ms_sun",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 344,
+        "cy": 52,
+        "r": 28
+      },
+      "lx": 344,
+      "ly": 52,
+      "fs": 12
+    },
+    {
+      "id": "ms_cl1",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M32,74 C20,74 18,58 30,52 C34,38 56,36 66,48 C78,40 98,48 98,62 C106,64 102,74 88,74 Z"
+      },
+      "lx": 62,
+      "ly": 58,
+      "fs": 10
+    },
+    {
+      "id": "ms_tr1",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 26,
+        "y": 230,
+        "width": 16,
+        "height": 64,
+        "rx": 4
+      },
+      "lx": 34,
+      "ly": 264,
+      "fs": 8
+    },
+    {
+      "id": "ms_tf1",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 34,
+        "cy": 196,
+        "r": 34
+      },
+      "lx": 34,
+      "ly": 196,
+      "fs": 11
+    },
+    {
+      "id": "ms_tr2",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 356,
+        "y": 232,
+        "width": 16,
+        "height": 64,
+        "rx": 4
+      },
+      "lx": 364,
+      "ly": 266,
+      "fs": 8
+    },
+    {
+      "id": "ms_tf2",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 364,
+        "cy": 198,
+        "r": 32
+      },
+      "lx": 364,
+      "ly": 198,
+      "fs": 11
+    },
+    {
+      "id": "ms_tf3",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 74,
+        "cy": 232,
+        "r": 26
+      },
+      "lx": 74,
+      "ly": 232,
+      "fs": 10
+    },
+    {
+      "id": "ms_tf4",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 328,
+        "cy": 236,
+        "r": 24
+      },
+      "lx": 328,
+      "ly": 236,
+      "fs": 10
+    },
+    {
+      "id": "ms_h1",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,294 Q100,264 200,290 Q300,264 400,294 L400,342 L0,342 Z"
+      },
+      "lx": 46,
+      "ly": 318,
+      "fs": 11
+    },
+    {
+      "id": "ms_h2",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,336 Q120,316 240,340 Q320,318 400,338 L400,372 L0,372 Z"
+      },
+      "lx": 358,
+      "ly": 356,
+      "fs": 11
+    },
+    {
+      "id": "ms_h3",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 368,
+        "width": 400,
+        "height": 32
+      },
+      "lx": 48,
+      "ly": 384,
+      "fs": 10
+    },
+    {
+      "id": "ms_ch",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 256,
+        "y": 88,
+        "width": 26,
+        "height": 48,
+        "rx": 4
+      },
+      "lx": 269,
+      "ly": 110,
+      "fs": 9
+    },
+    {
+      "id": "ms_sm1",
+      "color": 2,
+      "tag": "circle",
+      "attrs": {
+        "cx": 274,
+        "cy": 70,
+        "r": 12
+      },
+      "lx": 274,
+      "ly": 70,
+      "fs": 8
+    },
+    {
+      "id": "ms_sm2",
+      "color": 2,
+      "tag": "circle",
+      "attrs": {
+        "cx": 294,
+        "cy": 52,
+        "r": 14
+      },
+      "lx": 294,
+      "ly": 52,
+      "fs": 8
+    },
+    {
+      "id": "ms_sm3",
+      "color": 2,
+      "tag": "circle",
+      "attrs": {
+        "cx": 312,
+        "cy": 36,
+        "r": 11
+      },
+      "lx": 312,
+      "ly": 36,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_wall",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M126,204 L274,204 C282,256 286,304 278,334 L122,334 C114,304 118,256 126,204 Z"
+      },
+      "lx": 150,
+      "ly": 222,
+      "fs": 11
+    },
+    {
+      "id": "ms_door",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M172,334 L172,278 A28,28 0 0,1 228,278 L228,334 Z"
+      },
+      "lx": 200,
+      "ly": 300,
+      "fs": 11
+    },
+    {
+      "id": "ms_dframe",
+      "color": 11,
+      "tag": "path",
+      "attrs": {
+        "d": "M164,334 L164,274 A36,36 0 0,1 236,274 L236,334 L228,334 L228,278 A28,28 0 0,0 172,278 L172,334 Z"
+      },
+      "lx": 200,
+      "ly": 254,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_dw",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 280,
+        "r": 10
+      },
+      "lx": 200,
+      "ly": 280,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_wl",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 146,
+        "cy": 266,
+        "r": 16
+      },
+      "lx": 146,
+      "ly": 266,
+      "fs": 9
+    },
+    {
+      "id": "ms_wr",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 254,
+        "cy": 266,
+        "r": 16
+      },
+      "lx": 254,
+      "ly": 266,
+      "fs": 9
+    },
+    {
+      "id": "ms_wlc",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 130,
+        "y": 284,
+        "width": 32,
+        "height": 10,
+        "rx": 4
+      },
+      "lx": 146,
+      "ly": 289,
+      "fs": 7
+    },
+    {
+      "id": "ms_wrc",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 238,
+        "y": 284,
+        "width": 32,
+        "height": 10,
+        "rx": 4
+      },
+      "lx": 254,
+      "ly": 289,
+      "fs": 7
+    },
+    {
+      "id": "ms_bs1",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 138,
+        "cy": 318,
+        "r": 10
+      },
+      "lx": 138,
+      "ly": 318,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_bs2",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 262,
+        "cy": 318,
+        "r": 10
+      },
+      "lx": 262,
+      "ly": 318,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_cap",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M72,208 C72,102 128,74 200,74 C272,74 328,102 328,208 Z"
+      },
+      "lx": 200,
+      "ly": 194,
+      "fs": 12
+    },
+    {
+      "id": "ms_sp1",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 106,
+        "r": 16
+      },
+      "lx": 200,
+      "ly": 106,
+      "fs": 9
+    },
+    {
+      "id": "ms_sp2",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 148,
+        "cy": 118,
+        "r": 14
+      },
+      "lx": 148,
+      "ly": 118,
+      "fs": 8.5
+    },
+    {
+      "id": "ms_sp3",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 252,
+        "cy": 118,
+        "r": 14
+      },
+      "lx": 252,
+      "ly": 118,
+      "fs": 8.5
+    },
+    {
+      "id": "ms_sp4",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 112,
+        "cy": 152,
+        "r": 14
+      },
+      "lx": 112,
+      "ly": 152,
+      "fs": 8.5
+    },
+    {
+      "id": "ms_sp5",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 164,
+        "cy": 156,
+        "r": 16
+      },
+      "lx": 164,
+      "ly": 156,
+      "fs": 9
+    },
+    {
+      "id": "ms_sp6",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 236,
+        "cy": 156,
+        "r": 16
+      },
+      "lx": 236,
+      "ly": 156,
+      "fs": 9
+    },
+    {
+      "id": "ms_sp7",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 288,
+        "cy": 152,
+        "r": 14
+      },
+      "lx": 288,
+      "ly": 152,
+      "fs": 8.5
+    },
+    {
+      "id": "ms_sp8",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 100,
+        "cy": 188,
+        "r": 12
+      },
+      "lx": 100,
+      "ly": 188,
+      "fs": 8
+    },
+    {
+      "id": "ms_sp9",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 138,
+        "cy": 188,
+        "r": 10
+      },
+      "lx": 138,
+      "ly": 188,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_sp10",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 146,
+        "r": 11
+      },
+      "lx": 200,
+      "ly": 146,
+      "fs": 8
+    },
+    {
+      "id": "ms_sp11",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 262,
+        "cy": 188,
+        "r": 10
+      },
+      "lx": 262,
+      "ly": 188,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_sp12",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 300,
+        "cy": 188,
+        "r": 12
+      },
+      "lx": 300,
+      "ly": 188,
+      "fs": 8
+    },
+    {
+      "id": "ms_m1s",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 46,
+        "y": 318,
+        "width": 20,
+        "height": 28,
+        "rx": 5
+      },
+      "lx": 56,
+      "ly": 332,
+      "fs": 8
+    },
+    {
+      "id": "ms_m1c",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M28,320 A28,22 0 0,1 84,320 Z"
+      },
+      "lx": 56,
+      "ly": 308,
+      "fs": 8.5
+    },
+    {
+      "id": "ms_m1d",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 56,
+        "cy": 308,
+        "r": 6
+      },
+      "lx": 56,
+      "ly": 308,
+      "fs": 6
+    },
+    {
+      "id": "ms_p1",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 344,
+        "rx": 28,
+        "ry": 9
+      },
+      "lx": 200,
+      "ly": 344,
+      "fs": 8
+    },
+    {
+      "id": "ms_p2",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 186,
+        "cy": 364,
+        "rx": 24,
+        "ry": 8
+      },
+      "lx": 186,
+      "ly": 364,
+      "fs": 8
+    },
+    {
+      "id": "ms_p3",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 206,
+        "cy": 384,
+        "rx": 28,
+        "ry": 9
+      },
+      "lx": 206,
+      "ly": 384,
+      "fs": 8
+    },
+    {
+      "id": "ms_sn_b",
+      "color": 4,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 320,
+        "cy": 344,
+        "rx": 22,
+        "ry": 9
+      },
+      "lx": 306,
+      "ly": 344,
+      "fs": 7
+    },
+    {
+      "id": "ms_sn_s",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 328,
+        "cy": 328,
+        "r": 16
+      },
+      "lx": 328,
+      "ly": 328,
+      "fs": 8.5
+    },
+    {
+      "id": "ms_sn_i",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 328,
+        "cy": 328,
+        "r": 7
+      },
+      "lx": 328,
+      "ly": 328,
+      "fs": 6.5
+    },
+    {
+      "id": "ms_bf_l",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 126,
+        "cy": 62,
+        "r": 10
+      },
+      "lx": 126,
+      "ly": 62,
+      "fs": 7
+    },
+    {
+      "id": "ms_bf_r",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 144,
+        "cy": 62,
+        "r": 10
+      },
+      "lx": 144,
+      "ly": 62,
+      "fs": 7
+    },
+    {
+      "id": "ms_lb",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 102,
+        "cy": 372,
+        "r": 10
+      },
+      "lx": 102,
+      "ly": 372,
+      "fs": 7.5
+    },
+    {
+      "id": "ms_f1",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 38,
+        "cy": 372,
+        "r": 12
+      },
+      "lx": 38,
+      "ly": 372,
+      "fs": 8
+    },
+    {
+      "id": "ms_f2",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 146,
+        "cy": 368,
+        "r": 11
+      },
+      "lx": 146,
+      "ly": 368,
+      "fs": 8
+    },
+    {
+      "id": "ms_f3",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 256,
+        "cy": 368,
+        "r": 11
+      },
+      "lx": 256,
+      "ly": 368,
+      "fs": 8
+    },
+    {
+      "id": "ms_f4",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 298,
+        "cy": 378,
+        "r": 11
+      },
+      "lx": 298,
+      "ly": 378,
+      "fs": 8
+    },
+    {
+      "id": "ms_f5",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 356,
+        "cy": 376,
+        "r": 12
+      },
+      "lx": 356,
+      "ly": 376,
+      "fs": 8
+    },
+    {
+      "id": "ms_f6",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 288,
+        "cy": 306,
+        "r": 9
+      },
+      "lx": 288,
+      "ly": 306,
+      "fs": 7
+    },
+    {
+      "id": "ms_f7",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 108,
+        "cy": 308,
+        "r": 9
+      },
+      "lx": 108,
+      "ly": 308,
+      "fs": 7
+    }
+  ],
+  "details": [
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 218,
+        "cy": 306,
+        "r": 3,
+        "fill": "#FACC15",
+        "stroke": "#78350F",
+        "stroke-width": 1
+      }
+    },
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M146,250 L146,282 M130,266 L162,266 M254,250 L254,282 M238,266 L270,266",
+        "stroke": "#78350F",
+        "stroke-width": 1.8
+      }
+    },
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M302,338 L296,326 M308,338 L306,324",
+        "stroke": "#334155",
+        "stroke-width": 1.8,
+        "stroke-linecap": "round"
+      }
+    }
+  ]
+},
+{
+  "id": "carousel",
+  "title": "Candy Carousel",
+  "emoji": "🎠",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Night Sky",
+      "hex": "#4F46E5",
+      "text": "#FFFFFF"
+    },
+    "2": {
+      "name": "Soft Lavender",
+      "hex": "#A78BFA",
+      "text": "#FFFFFF"
+    },
+    "3": {
+      "name": "Candy Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "4": {
+      "name": "Carousel Red",
+      "hex": "#EF4444",
+      "text": "#FFFFFF"
+    },
+    "5": {
+      "name": "Gold Yellow",
+      "hex": "#FACC15",
+      "text": "#713F12"
+    },
+    "6": {
+      "name": "Vanilla Cream",
+      "hex": "#FEF3C7",
+      "text": "#78350F"
+    },
+    "7": {
+      "name": "Mint Teal",
+      "hex": "#2DD4BF",
+      "text": "#134E4A"
+    },
+    "8": {
+      "name": "Sky Blue",
+      "hex": "#38BDF8",
+      "text": "#0C4A6E"
+    },
+    "9": {
+      "name": "Orange",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "10": {
+      "name": "Grass Green",
+      "hex": "#4ADE80",
+      "text": "#14532D"
+    },
+    "11": {
+      "name": "Royal Plum",
+      "hex": "#7E22CE",
+      "text": "#FFFFFF"
+    },
+    "12": {
+      "name": "Pale Rose",
+      "hex": "#FBCFE8",
+      "text": "#831843"
+    }
+  },
+  "regions": [
+    {
+      "id": "ca_s1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 180
+      },
+      "lx": 34,
+      "ly": 32,
+      "fs": 11
+    },
+    {
+      "id": "ca_s2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 180,
+        "width": 400,
+        "height": 164
+      },
+      "lx": 24,
+      "ly": 236,
+      "fs": 10
+    },
+    {
+      "id": "ca_g1",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 340,
+        "width": 400,
+        "height": 60
+      },
+      "lx": 36,
+      "ly": 374,
+      "fs": 11
+    },
+    {
+      "id": "ca_st1",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M56,41 L60.1,50.3 L70.3,51.4 L62.7,58.2 L64.8,68.1 L56,63 L47.2,68.1 L49.3,58.2 L41.7,51.4 L51.9,50.3 Z"
+      },
+      "lx": 56,
+      "ly": 56,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_st2",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M344,39 L348.1,48.3 L358.3,49.4 L350.7,56.2 L352.8,66.1 L344,61 L335.2,66.1 L337.3,56.2 L329.7,49.4 L339.9,48.3 Z"
+      },
+      "lx": 344,
+      "ly": 54,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_st3",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 118,
+        "cy": 48,
+        "r": 9
+      },
+      "lx": 118,
+      "ly": 48,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_st4",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 282,
+        "cy": 48,
+        "r": 9
+      },
+      "lx": 282,
+      "ly": 48,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_bl1",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 34,
+        "cy": 196,
+        "rx": 18,
+        "ry": 22
+      },
+      "lx": 34,
+      "ly": 196,
+      "fs": 9
+    },
+    {
+      "id": "ca_bl2",
+      "color": 8,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 52,
+        "cy": 152,
+        "rx": 16,
+        "ry": 20
+      },
+      "lx": 52,
+      "ly": 152,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_bl3",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 366,
+        "cy": 196,
+        "rx": 18,
+        "ry": 22
+      },
+      "lx": 366,
+      "ly": 196,
+      "fs": 9
+    },
+    {
+      "id": "ca_bl4",
+      "color": 7,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 348,
+        "cy": 152,
+        "rx": 16,
+        "ry": 20
+      },
+      "lx": 348,
+      "ly": 152,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_flg",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,16 L242,28 L200,40 Z"
+      },
+      "lx": 214,
+      "ly": 28,
+      "fs": 8
+    },
+    {
+      "id": "ca_sp",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M188,68 L200,36 L212,68 Z"
+      },
+      "lx": 200,
+      "ly": 56,
+      "fs": 8
+    },
+    {
+      "id": "ca_orb",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 68,
+        "r": 10
+      },
+      "lx": 200,
+      "ly": 68,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_c0",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L48,144 L86,144 Z"
+      },
+      "lx": 100,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_c1",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L86,144 L124,144 Z"
+      },
+      "lx": 126,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_c2",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L124,144 L162,144 Z"
+      },
+      "lx": 152,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_c3",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L162,144 L200,144 Z"
+      },
+      "lx": 184,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_c4",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L200,144 L238,144 Z"
+      },
+      "lx": 216,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_c5",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L238,144 L276,144 Z"
+      },
+      "lx": 248,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_c6",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L276,144 L314,144 Z"
+      },
+      "lx": 274,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_c7",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,74 L314,144 L352,144 Z"
+      },
+      "lx": 300,
+      "ly": 126,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_v0",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M48,144 L86,144 A19,18 0 0,1 48,144 Z"
+      },
+      "lx": 67,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_v1",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M86,144 L124,144 A19,18 0 0,1 86,144 Z"
+      },
+      "lx": 105,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_v2",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M124,144 L162,144 A19,18 0 0,1 124,144 Z"
+      },
+      "lx": 143,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_v3",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M162,144 L200,144 A19,18 0 0,1 162,144 Z"
+      },
+      "lx": 181,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_v4",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M200,144 L238,144 A19,18 0 0,1 200,144 Z"
+      },
+      "lx": 219,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_v5",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M238,144 L276,144 A19,18 0 0,1 238,144 Z"
+      },
+      "lx": 257,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_v6",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M276,144 L314,144 A19,18 0 0,1 276,144 Z"
+      },
+      "lx": 295,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_v7",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M314,144 L352,144 A19,18 0 0,1 314,144 Z"
+      },
+      "lx": 333,
+      "ly": 152,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_bk",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 76,
+        "y": 158,
+        "width": 248,
+        "height": 146
+      },
+      "lx": 92,
+      "ly": 204,
+      "fs": 9
+    },
+    {
+      "id": "ca_col",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 182,
+        "y": 158,
+        "width": 36,
+        "height": 146
+      },
+      "lx": 200,
+      "ly": 184,
+      "fs": 9
+    },
+    {
+      "id": "ca_cm1",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 182,
+        "y": 198,
+        "width": 36,
+        "height": 22
+      },
+      "lx": 200,
+      "ly": 209,
+      "fs": 8
+    },
+    {
+      "id": "ca_cm2",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 182,
+        "y": 242,
+        "width": 36,
+        "height": 22
+      },
+      "lx": 200,
+      "ly": 253,
+      "fs": 8
+    },
+    {
+      "id": "ca_pl_l",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 108,
+        "y": 158,
+        "width": 10,
+        "height": 146
+      },
+      "lx": 113,
+      "ly": 176,
+      "fs": 7
+    },
+    {
+      "id": "ca_pl_r",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 282,
+        "y": 158,
+        "width": 10,
+        "height": 146
+      },
+      "lx": 287,
+      "ly": 176,
+      "fs": 7
+    },
+    {
+      "id": "ca_hl_b",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 116,
+        "cy": 256,
+        "rx": 32,
+        "ry": 18
+      },
+      "lx": 116,
+      "ly": 256,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_hl_s",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 102,
+        "y": 238,
+        "width": 28,
+        "height": 14,
+        "rx": 5
+      },
+      "lx": 116,
+      "ly": 245,
+      "fs": 7
+    },
+    {
+      "id": "ca_hl_h",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 144,
+        "cy": 222,
+        "rx": 18,
+        "ry": 14
+      },
+      "lx": 144,
+      "ly": 222,
+      "fs": 8
+    },
+    {
+      "id": "ca_hl_m",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 128,
+        "cy": 214,
+        "r": 9
+      },
+      "lx": 128,
+      "ly": 214,
+      "fs": 7
+    },
+    {
+      "id": "ca_hl_t",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 78,
+        "cy": 258,
+        "rx": 12,
+        "ry": 18,
+        "transform": "rotate(24 78 258)"
+      },
+      "lx": 78,
+      "ly": 258,
+      "fs": 7
+    },
+    {
+      "id": "ca_hr_b",
+      "color": 6,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 284,
+        "cy": 236,
+        "rx": 32,
+        "ry": 18
+      },
+      "lx": 284,
+      "ly": 236,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_hr_s",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 270,
+        "y": 218,
+        "width": 28,
+        "height": 14,
+        "rx": 5
+      },
+      "lx": 284,
+      "ly": 225,
+      "fs": 7
+    },
+    {
+      "id": "ca_hr_h",
+      "color": 6,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 312,
+        "cy": 202,
+        "rx": 18,
+        "ry": 14
+      },
+      "lx": 312,
+      "ly": 202,
+      "fs": 8
+    },
+    {
+      "id": "ca_hr_m",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 296,
+        "cy": 194,
+        "r": 9
+      },
+      "lx": 296,
+      "ly": 194,
+      "fs": 7
+    },
+    {
+      "id": "ca_hr_t",
+      "color": 3,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 246,
+        "cy": 238,
+        "rx": 12,
+        "ry": 18,
+        "transform": "rotate(24 246 238)"
+      },
+      "lx": 246,
+      "ly": 238,
+      "fs": 7
+    },
+    {
+      "id": "ca_pf",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 56,
+        "y": 300,
+        "width": 288,
+        "height": 18,
+        "rx": 6
+      },
+      "lx": 200,
+      "ly": 309,
+      "fs": 9
+    },
+    {
+      "id": "ca_b0",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 64,
+        "y": 318,
+        "width": 45,
+        "height": 28
+      },
+      "lx": 86,
+      "ly": 332,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_b1",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 109,
+        "y": 318,
+        "width": 45,
+        "height": 28
+      },
+      "lx": 131,
+      "ly": 332,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_b2",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 154,
+        "y": 318,
+        "width": 46,
+        "height": 28
+      },
+      "lx": 177,
+      "ly": 332,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_b3",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 200,
+        "y": 318,
+        "width": 46,
+        "height": 28
+      },
+      "lx": 223,
+      "ly": 332,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_b4",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 246,
+        "y": 318,
+        "width": 45,
+        "height": 28
+      },
+      "lx": 268,
+      "ly": 332,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_b5",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 291,
+        "y": 318,
+        "width": 45,
+        "height": 28
+      },
+      "lx": 313,
+      "ly": 332,
+      "fs": 8.5
+    },
+    {
+      "id": "ca_step",
+      "color": 9,
+      "tag": "rect",
+      "attrs": {
+        "x": 156,
+        "y": 346,
+        "width": 88,
+        "height": 14,
+        "rx": 5
+      },
+      "lx": 200,
+      "ly": 353,
+      "fs": 8
+    },
+    {
+      "id": "ca_fl1",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 88,
+        "cy": 374,
+        "r": 10
+      },
+      "lx": 88,
+      "ly": 374,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_fl2",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 314,
+        "cy": 374,
+        "r": 10
+      },
+      "lx": 314,
+      "ly": 374,
+      "fs": 7.5
+    },
+    {
+      "id": "ca_fl3",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 136,
+        "cy": 378,
+        "r": 9
+      },
+      "lx": 136,
+      "ly": 378,
+      "fs": 7
+    },
+    {
+      "id": "ca_fl4",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 264,
+        "cy": 378,
+        "r": 9
+      },
+      "lx": 264,
+      "ly": 378,
+      "fs": 7
+    }
+  ],
+  "details": [
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M34,218 L34,296 M52,172 L52,296 M366,218 L366,296 M348,172 L348,296",
+        "stroke": "#CBD5E1",
+        "stroke-width": 1.5
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 148,
+        "cy": 218,
+        "r": 2.2,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 316,
+        "cy": 198,
+        "r": 2.2,
+        "fill": "#0F172A"
+      }
+    }
+  ]
+},
+{
+  "id": "penguin",
+  "title": "Arctic Penguin",
+  "emoji": "🐧",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Arctic Navy",
+      "hex": "#1E3A8A",
+      "text": "#FFFFFF"
+    },
+    "2": {
+      "name": "Aurora Mint",
+      "hex": "#34D399",
+      "text": "#064E3B"
+    },
+    "3": {
+      "name": "Aurora Purple",
+      "hex": "#C084FC",
+      "text": "#FFFFFF"
+    },
+    "4": {
+      "name": "Ice Blue",
+      "hex": "#BAE6FD",
+      "text": "#0C4A6E"
+    },
+    "5": {
+      "name": "Glacier White",
+      "hex": "#E0F2FE",
+      "text": "#0369A1"
+    },
+    "6": {
+      "name": "Ocean Blue",
+      "hex": "#0284C7",
+      "text": "#FFFFFF"
+    },
+    "7": {
+      "name": "Penguin Black",
+      "hex": "#334155",
+      "text": "#FFFFFF"
+    },
+    "8": {
+      "name": "Scarf Red",
+      "hex": "#EF4444",
+      "text": "#FFFFFF"
+    },
+    "9": {
+      "name": "Beak Orange",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "10": {
+      "name": "Star Yellow",
+      "hex": "#FDE047",
+      "text": "#713F12"
+    },
+    "11": {
+      "name": "Rosy Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    }
+  },
+  "regions": [
+    {
+      "id": "pg_sky",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 260
+      },
+      "lx": 34,
+      "ly": 24,
+      "fs": 11
+    },
+    {
+      "id": "pg_au1",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,56 Q100,18 200,56 Q300,92 400,44 L400,82 Q300,130 200,94 Q100,56 0,94 Z"
+      },
+      "lx": 200,
+      "ly": 72,
+      "fs": 11
+    },
+    {
+      "id": "pg_au2",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,98 Q120,66 240,104 Q320,132 400,92 L400,122 Q320,162 240,134 Q120,96 0,128 Z"
+      },
+      "lx": 320,
+      "ly": 122,
+      "fs": 10
+    },
+    {
+      "id": "pg_au3",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,132 Q110,112 220,142 Q310,166 400,136 L400,162 Q310,192 220,168 Q110,138 0,158 Z"
+      },
+      "lx": 78,
+      "ly": 138,
+      "fs": 10
+    },
+    {
+      "id": "pg_st1",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M64,22 L67.2,29.6 L75.4,30.3 L69.2,35.7 L71.1,43.7 L64,39.5 L56.9,43.7 L58.8,35.7 L52.6,30.3 L60.8,29.6 Z"
+      },
+      "lx": 64,
+      "ly": 34,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_st2",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M342,20 L345.2,27.6 L353.4,28.3 L347.2,33.7 L349.1,41.7 L342,37.5 L334.9,41.7 L336.8,33.7 L330.6,28.3 L338.8,27.6 Z"
+      },
+      "lx": 342,
+      "ly": 32,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_st3",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 146,
+        "cy": 30,
+        "r": 8
+      },
+      "lx": 146,
+      "ly": 30,
+      "fs": 7
+    },
+    {
+      "id": "pg_st4",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 266,
+        "cy": 36,
+        "r": 8
+      },
+      "lx": 266,
+      "ly": 36,
+      "fs": 7
+    },
+    {
+      "id": "pg_sn1",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 42,
+        "cy": 192,
+        "r": 9
+      },
+      "lx": 42,
+      "ly": 192,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_sn2",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 106,
+        "cy": 174,
+        "r": 8
+      },
+      "lx": 106,
+      "ly": 174,
+      "fs": 7
+    },
+    {
+      "id": "pg_sn3",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 304,
+        "cy": 176,
+        "r": 8
+      },
+      "lx": 304,
+      "ly": 176,
+      "fs": 7
+    },
+    {
+      "id": "pg_sn4",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 364,
+        "cy": 198,
+        "r": 9
+      },
+      "lx": 364,
+      "ly": 198,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_m1",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,264 L78,196 L158,264 Z"
+      },
+      "lx": 78,
+      "ly": 244,
+      "fs": 10
+    },
+    {
+      "id": "pg_ms1",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M54,218 L78,196 L102,218 Z"
+      },
+      "lx": 78,
+      "ly": 210,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_m2",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M244,264 L322,188 L400,264 Z"
+      },
+      "lx": 322,
+      "ly": 242,
+      "fs": 10
+    },
+    {
+      "id": "pg_ms2",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M298,212 L322,188 L346,212 Z"
+      },
+      "lx": 322,
+      "ly": 204,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_oc1",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 262,
+        "width": 400,
+        "height": 74
+      },
+      "lx": 28,
+      "ly": 294,
+      "fs": 11
+    },
+    {
+      "id": "pg_oc2",
+      "color": 1,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,334 Q60,320 120,334 Q180,348 240,334 Q300,320 400,334 L400,400 L0,400 Z"
+      },
+      "lx": 34,
+      "ly": 374,
+      "fs": 11
+    },
+    {
+      "id": "pg_ice",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M86,342 L118,306 L292,306 L326,342 L292,374 L118,374 Z"
+      },
+      "lx": 200,
+      "ly": 356,
+      "fs": 12
+    },
+    {
+      "id": "pg_ic_l",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M12,340 L36,318 L86,318 L96,340 Z"
+      },
+      "lx": 56,
+      "ly": 330,
+      "fs": 9
+    },
+    {
+      "id": "pg_ic_r",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M316,336 L342,318 L390,318 L396,336 Z"
+      },
+      "lx": 358,
+      "ly": 328,
+      "fs": 9
+    },
+    {
+      "id": "pg_ig",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M26,282 A44,44 0 0,1 114,282 Z"
+      },
+      "lx": 70,
+      "ly": 256,
+      "fs": 10
+    },
+    {
+      "id": "pg_ig_d",
+      "color": 1,
+      "tag": "path",
+      "attrs": {
+        "d": "M54,282 L54,264 A16,16 0 0,1 86,264 L86,282 Z"
+      },
+      "lx": 70,
+      "ly": 270,
+      "fs": 8
+    },
+    {
+      "id": "pg_ig_b1",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 32,
+        "y": 264,
+        "width": 20,
+        "height": 10,
+        "rx": 2
+      },
+      "lx": 42,
+      "ly": 269,
+      "fs": 6.5
+    },
+    {
+      "id": "pg_ig_b2",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 88,
+        "y": 264,
+        "width": 20,
+        "height": 10,
+        "rx": 2
+      },
+      "lx": 98,
+      "ly": 269,
+      "fs": 6.5
+    },
+    {
+      "id": "pg_fs",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 344,
+        "cy": 292,
+        "rx": 22,
+        "ry": 12,
+        "transform": "rotate(-20 344 292)"
+      },
+      "lx": 344,
+      "ly": 292,
+      "fs": 9
+    },
+    {
+      "id": "pg_ft",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M362,286 L380,272 L378,298 Z"
+      },
+      "lx": 372,
+      "ly": 286,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_fdr",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 322,
+        "cy": 312,
+        "r": 7
+      },
+      "lx": 322,
+      "ly": 312,
+      "fs": 6.5
+    },
+    {
+      "id": "pg_fl_l",
+      "color": 7,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 126,
+        "cy": 254,
+        "rx": 18,
+        "ry": 42,
+        "transform": "rotate(24 126 254)"
+      },
+      "lx": 124,
+      "ly": 254,
+      "fs": 9
+    },
+    {
+      "id": "pg_fl_r",
+      "color": 7,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 274,
+        "cy": 254,
+        "rx": 18,
+        "ry": 42,
+        "transform": "rotate(-24 274 254)"
+      },
+      "lx": 276,
+      "ly": 254,
+      "fs": 9
+    },
+    {
+      "id": "pg_ft_l",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 168,
+        "cy": 326,
+        "rx": 24,
+        "ry": 12
+      },
+      "lx": 168,
+      "ly": 326,
+      "fs": 8.5
+    },
+    {
+      "id": "pg_ft_r",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 232,
+        "cy": 326,
+        "rx": 24,
+        "ry": 12
+      },
+      "lx": 232,
+      "ly": 326,
+      "fs": 8.5
+    },
+    {
+      "id": "pg_body",
+      "color": 7,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 254,
+        "rx": 66,
+        "ry": 74
+      },
+      "lx": 150,
+      "ly": 276,
+      "fs": 10
+    },
+    {
+      "id": "pg_bel",
+      "color": 5,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 266,
+        "rx": 44,
+        "ry": 56
+      },
+      "lx": 200,
+      "ly": 266,
+      "fs": 12
+    },
+    {
+      "id": "pg_head",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 170,
+        "r": 46
+      },
+      "lx": 200,
+      "ly": 140,
+      "fs": 11
+    },
+    {
+      "id": "pg_fc_l",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 180,
+        "cy": 174,
+        "r": 18
+      },
+      "lx": 180,
+      "ly": 162,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_fc_r",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 220,
+        "cy": 174,
+        "r": 18
+      },
+      "lx": 220,
+      "ly": 162,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_chk_l",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 164,
+        "cy": 186,
+        "r": 8
+      },
+      "lx": 164,
+      "ly": 186,
+      "fs": 7
+    },
+    {
+      "id": "pg_chk_r",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 236,
+        "cy": 186,
+        "r": 8
+      },
+      "lx": 236,
+      "ly": 186,
+      "fs": 7
+    },
+    {
+      "id": "pg_beak",
+      "color": 9,
+      "tag": "path",
+      "attrs": {
+        "d": "M186,184 L214,184 L200,204 Z"
+      },
+      "lx": 200,
+      "ly": 190,
+      "fs": 8
+    },
+    {
+      "id": "pg_sc1",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 148,
+        "y": 206,
+        "width": 34,
+        "height": 18,
+        "rx": 6
+      },
+      "lx": 165,
+      "ly": 215,
+      "fs": 8
+    },
+    {
+      "id": "pg_sc2",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 182,
+        "y": 206,
+        "width": 36,
+        "height": 18,
+        "rx": 4
+      },
+      "lx": 200,
+      "ly": 215,
+      "fs": 8
+    },
+    {
+      "id": "pg_sc3",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 218,
+        "y": 206,
+        "width": 34,
+        "height": 18,
+        "rx": 6
+      },
+      "lx": 235,
+      "ly": 215,
+      "fs": 8
+    },
+    {
+      "id": "pg_sct1",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 222,
+        "y": 224,
+        "width": 22,
+        "height": 22,
+        "rx": 4
+      },
+      "lx": 233,
+      "ly": 235,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_sct2",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 222,
+        "y": 246,
+        "width": 22,
+        "height": 18,
+        "rx": 4
+      },
+      "lx": 233,
+      "ly": 255,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_ht1",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M160,144 A40,34 0 0,1 240,144 Z"
+      },
+      "lx": 200,
+      "ly": 122,
+      "fs": 9
+    },
+    {
+      "id": "pg_ht2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 156,
+        "y": 138,
+        "width": 88,
+        "height": 12,
+        "rx": 6
+      },
+      "lx": 200,
+      "ly": 144,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_pom",
+      "color": 10,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 100,
+        "r": 12
+      },
+      "lx": 200,
+      "ly": 100,
+      "fs": 8
+    },
+    {
+      "id": "pg_ht",
+      "color": 11,
+      "tag": "path",
+      "attrs": {
+        "d": "M286,144.8 C272.8,136.4 272.8,125.6 280,125.6 C284.2,125.6 286,129.8 286,129.8 C286,129.8 287.8,125.6 292,125.6 C299.2,125.6 299.2,136.4 286,144.8 Z"
+      },
+      "lx": 286,
+      "ly": 134,
+      "fs": 8
+    },
+    {
+      "id": "pg_b1",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 116,
+        "cy": 382,
+        "r": 10
+      },
+      "lx": 116,
+      "ly": 382,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_b2",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 162,
+        "cy": 386,
+        "r": 9
+      },
+      "lx": 162,
+      "ly": 386,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_b3",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 242,
+        "cy": 386,
+        "r": 9
+      },
+      "lx": 242,
+      "ly": 386,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_b4",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 294,
+        "cy": 382,
+        "r": 10
+      },
+      "lx": 294,
+      "ly": 382,
+      "fs": 7.5
+    },
+    {
+      "id": "pg_b5",
+      "color": 2,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 386,
+        "r": 10
+      },
+      "lx": 200,
+      "ly": 386,
+      "fs": 7.5
+    }
+  ],
+  "details": [
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 182,
+        "cy": 174,
+        "r": 6,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 218,
+        "cy": 174,
+        "r": 6,
+        "fill": "#0F172A"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 180,
+        "cy": 171,
+        "r": 2.2,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 216,
+        "cy": 171,
+        "r": 2.2,
+        "fill": "#FFFFFF"
+      }
+    }
+  ]
+},
+{
+  "id": "garden_arch",
+  "title": "Garden Arch",
+  "emoji": "🌸",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Sky Blue",
+      "hex": "#7DD3FC",
+      "text": "#0C4A6E"
+    },
+    "2": {
+      "name": "Cloud White",
+      "hex": "#E0F2FE",
+      "text": "#0369A1"
+    },
+    "3": {
+      "name": "Sunny Yellow",
+      "hex": "#FDE047",
+      "text": "#713F12"
+    },
+    "4": {
+      "name": "Rose Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "5": {
+      "name": "Coral Red",
+      "hex": "#FB7185",
+      "text": "#FFFFFF"
+    },
+    "6": {
+      "name": "Lavender",
+      "hex": "#C084FC",
+      "text": "#FFFFFF"
+    },
+    "7": {
+      "name": "Meadow Green",
+      "hex": "#4ADE80",
+      "text": "#14532D"
+    },
+    "8": {
+      "name": "Forest Green",
+      "hex": "#16A34A",
+      "text": "#FFFFFF"
+    },
+    "9": {
+      "name": "Pond Blue",
+      "hex": "#38BDF8",
+      "text": "#0C4A6E"
+    },
+    "10": {
+      "name": "Wood Arch",
+      "hex": "#B45309",
+      "text": "#FFFFFF"
+    },
+    "11": {
+      "name": "Orange Koi",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "12": {
+      "name": "Path Stone",
+      "hex": "#CBD5E1",
+      "text": "#1E293B"
+    }
+  },
+  "regions": [
+    {
+      "id": "ga_s1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150
+      },
+      "lx": 46,
+      "ly": 24,
+      "fs": 11
+    },
+    {
+      "id": "ga_s2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 150,
+        "width": 400,
+        "height": 140
+      },
+      "lx": 22,
+      "ly": 184,
+      "fs": 10
+    },
+    {
+      "id": "ga_sun",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 344,
+        "cy": 52,
+        "r": 28
+      },
+      "lx": 344,
+      "ly": 52,
+      "fs": 12
+    },
+    {
+      "id": "ga_cl1",
+      "color": 2,
+      "tag": "path",
+      "attrs": {
+        "d": "M32,68 C20,68 18,52 30,48 C34,34 56,32 66,44 C78,36 96,44 96,58 C104,60 100,68 88,68 Z"
+      },
+      "lx": 62,
+      "ly": 54,
+      "fs": 10
+    },
+    {
+      "id": "ga_h1",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,280 Q100,254 200,278 Q300,254 400,280 L400,328 L0,328 Z"
+      },
+      "lx": 36,
+      "ly": 302,
+      "fs": 11
+    },
+    {
+      "id": "ga_h2",
+      "color": 8,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,322 Q120,304 240,326 Q320,306 400,326 L400,368 L0,368 Z"
+      },
+      "lx": 36,
+      "ly": 348,
+      "fs": 10
+    },
+    {
+      "id": "ga_h3",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 364,
+        "width": 400,
+        "height": 36
+      },
+      "lx": 36,
+      "ly": 382,
+      "fs": 10
+    },
+    {
+      "id": "ga_ar_o",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M72,300 L72,188 A128,128 0 0,1 328,188 L328,300 L300,300 L300,188 A100,100 0 0,0 100,188 L100,300 Z"
+      },
+      "lx": 86,
+      "ly": 256,
+      "fs": 10
+    },
+    {
+      "id": "ga_ar_r",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 300,
+        "y": 204,
+        "width": 28,
+        "height": 96
+      },
+      "lx": 314,
+      "ly": 256,
+      "fs": 10
+    },
+    {
+      "id": "ga_ar_t",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 184,
+        "y": 60,
+        "width": 32,
+        "height": 28,
+        "rx": 4
+      },
+      "lx": 200,
+      "ly": 74,
+      "fs": 9
+    },
+    {
+      "id": "ga_pond",
+      "color": 9,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 336,
+        "rx": 94,
+        "ry": 38
+      },
+      "lx": 200,
+      "ly": 316,
+      "fs": 10
+    },
+    {
+      "id": "ga_lp1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 142,
+        "cy": 336,
+        "r": 16
+      },
+      "lx": 142,
+      "ly": 336,
+      "fs": 8
+    },
+    {
+      "id": "ga_lf1",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 142,
+        "cy": 332,
+        "r": 7
+      },
+      "lx": 142,
+      "ly": 332,
+      "fs": 6.5
+    },
+    {
+      "id": "ga_lp2",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 258,
+        "cy": 338,
+        "r": 16
+      },
+      "lx": 258,
+      "ly": 338,
+      "fs": 8
+    },
+    {
+      "id": "ga_lf2",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 258,
+        "cy": 334,
+        "r": 7
+      },
+      "lx": 258,
+      "ly": 334,
+      "fs": 6.5
+    },
+    {
+      "id": "ga_koi",
+      "color": 11,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 202,
+        "cy": 344,
+        "rx": 22,
+        "ry": 10
+      },
+      "lx": 202,
+      "ly": 344,
+      "fs": 8
+    },
+    {
+      "id": "ga_kt",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M222,344 L236,334 L236,354 Z"
+      },
+      "lx": 230,
+      "ly": 344,
+      "fs": 6.5
+    },
+    {
+      "id": "ga_sh",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 384,
+        "rx": 32,
+        "ry": 10
+      },
+      "lx": 200,
+      "ly": 384,
+      "fs": 8
+    },
+    {
+      "id": "ga_ps1",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 136,
+        "cy": 384,
+        "rx": 22,
+        "ry": 9
+      },
+      "lx": 136,
+      "ly": 384,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_ps2",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 264,
+        "cy": 384,
+        "rx": 22,
+        "ry": 9
+      },
+      "lx": 264,
+      "ly": 384,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_ps3",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 288,
+        "rx": 26,
+        "ry": 8
+      },
+      "lx": 200,
+      "ly": 288,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_ps4",
+      "color": 12,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 270,
+        "rx": 22,
+        "ry": 7
+      },
+      "lx": 200,
+      "ly": 270,
+      "fs": 7
+    },
+    {
+      "id": "ga_bf_ul",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 180,
+        "cy": 176,
+        "r": 22
+      },
+      "lx": 176,
+      "ly": 176,
+      "fs": 9
+    },
+    {
+      "id": "ga_bf_ur",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 220,
+        "cy": 176,
+        "r": 22
+      },
+      "lx": 224,
+      "ly": 176,
+      "fs": 9
+    },
+    {
+      "id": "ga_bf_ll",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 184,
+        "cy": 204,
+        "r": 16
+      },
+      "lx": 182,
+      "ly": 204,
+      "fs": 8
+    },
+    {
+      "id": "ga_bf_lr",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 216,
+        "cy": 204,
+        "r": 16
+      },
+      "lx": 218,
+      "ly": 204,
+      "fs": 8
+    },
+    {
+      "id": "ga_bf_bd",
+      "color": 10,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 200,
+        "cy": 188,
+        "rx": 8,
+        "ry": 22
+      },
+      "lx": 200,
+      "ly": 188,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_lv0",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 68,
+        "cy": 188,
+        "r": 11
+      },
+      "lx": 68,
+      "ly": 188,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs0",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 86,
+        "cy": 188,
+        "r": 14
+      },
+      "lx": 86,
+      "ly": 188,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv1",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 74.5,
+        "cy": 147.2,
+        "r": 11
+      },
+      "lx": 74.5,
+      "ly": 147.2,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs1",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 91.6,
+        "cy": 152.8,
+        "r": 14
+      },
+      "lx": 91.6,
+      "ly": 152.8,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv2",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 93.2,
+        "cy": 110.4,
+        "r": 11
+      },
+      "lx": 93.2,
+      "ly": 110.4,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs2",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 107.8,
+        "cy": 121,
+        "r": 14
+      },
+      "lx": 107.8,
+      "ly": 121,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv3",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 122.4,
+        "cy": 81.2,
+        "r": 11
+      },
+      "lx": 122.4,
+      "ly": 81.2,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs3",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 133,
+        "cy": 95.8,
+        "r": 14
+      },
+      "lx": 133,
+      "ly": 95.8,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv4",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 159.2,
+        "cy": 62.5,
+        "r": 11
+      },
+      "lx": 159.2,
+      "ly": 62.5,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs4",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 164.8,
+        "cy": 79.6,
+        "r": 14
+      },
+      "lx": 164.8,
+      "ly": 79.6,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv5",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 56,
+        "r": 11
+      },
+      "lx": 200,
+      "ly": 56,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs5",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 200,
+        "cy": 74,
+        "r": 14
+      },
+      "lx": 200,
+      "ly": 74,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv6",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 240.8,
+        "cy": 62.5,
+        "r": 11
+      },
+      "lx": 240.8,
+      "ly": 62.5,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs6",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 235.2,
+        "cy": 79.6,
+        "r": 14
+      },
+      "lx": 235.2,
+      "ly": 79.6,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv7",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 277.6,
+        "cy": 81.2,
+        "r": 11
+      },
+      "lx": 277.6,
+      "ly": 81.2,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs7",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 267,
+        "cy": 95.8,
+        "r": 14
+      },
+      "lx": 267,
+      "ly": 95.8,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv8",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 306.8,
+        "cy": 110.4,
+        "r": 11
+      },
+      "lx": 306.8,
+      "ly": 110.4,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs8",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 292.2,
+        "cy": 121,
+        "r": 14
+      },
+      "lx": 292.2,
+      "ly": 121,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv9",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 325.5,
+        "cy": 147.2,
+        "r": 11
+      },
+      "lx": 325.5,
+      "ly": 147.2,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs9",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 308.4,
+        "cy": 152.8,
+        "r": 14
+      },
+      "lx": 308.4,
+      "ly": 152.8,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_lv10",
+      "color": 7,
+      "tag": "circle",
+      "attrs": {
+        "cx": 332,
+        "cy": 188,
+        "r": 11
+      },
+      "lx": 332,
+      "ly": 188,
+      "fs": 7.5
+    },
+    {
+      "id": "ga_rs10",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 314,
+        "cy": 188,
+        "r": 14
+      },
+      "lx": 314,
+      "ly": 188,
+      "fs": 8.5
+    },
+    {
+      "id": "ga_f1",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 38,
+        "cy": 274,
+        "r": 13
+      },
+      "lx": 38,
+      "ly": 274,
+      "fs": 8
+    },
+    {
+      "id": "ga_f2",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 38,
+        "cy": 318,
+        "r": 13
+      },
+      "lx": 38,
+      "ly": 318,
+      "fs": 8
+    },
+    {
+      "id": "ga_f3",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 76,
+        "cy": 344,
+        "r": 13
+      },
+      "lx": 76,
+      "ly": 344,
+      "fs": 8
+    },
+    {
+      "id": "ga_f4",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 76,
+        "cy": 376,
+        "r": 13
+      },
+      "lx": 76,
+      "ly": 376,
+      "fs": 8
+    },
+    {
+      "id": "ga_f5",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 362,
+        "cy": 274,
+        "r": 13
+      },
+      "lx": 362,
+      "ly": 274,
+      "fs": 8
+    },
+    {
+      "id": "ga_f6",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 362,
+        "cy": 318,
+        "r": 13
+      },
+      "lx": 362,
+      "ly": 318,
+      "fs": 8
+    },
+    {
+      "id": "ga_f7",
+      "color": 6,
+      "tag": "circle",
+      "attrs": {
+        "cx": 324,
+        "cy": 344,
+        "r": 13
+      },
+      "lx": 324,
+      "ly": 344,
+      "fs": 8
+    },
+    {
+      "id": "ga_f8",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 324,
+        "cy": 376,
+        "r": 13
+      },
+      "lx": 324,
+      "ly": 376,
+      "fs": 8
+    },
+    {
+      "id": "ga_f9",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 142,
+        "cy": 238,
+        "r": 13
+      },
+      "lx": 142,
+      "ly": 238,
+      "fs": 8
+    },
+    {
+      "id": "ga_f10",
+      "color": 11,
+      "tag": "circle",
+      "attrs": {
+        "cx": 258,
+        "cy": 238,
+        "r": 13
+      },
+      "lx": 258,
+      "ly": 238,
+      "fs": 8
+    }
+  ],
+  "details": [
+    {
+      "tag": "path",
+      "attrs": {
+        "d": "M196,166 Q190,152 184,154 M204,166 Q210,152 216,154",
+        "stroke": "#334155",
+        "stroke-width": 2,
+        "fill": "none",
+        "stroke-linecap": "round"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 190,
+        "cy": 342,
+        "r": 2,
+        "fill": "#0F172A"
+      }
+    }
+  ]
+},
+{
+  "id": "train",
+  "title": "Rainbow Train",
+  "emoji": "🚂",
+  "difficulty": "Expert",
+  "palette": {
+    "1": {
+      "name": "Sky Blue",
+      "hex": "#7DD3FC",
+      "text": "#0C4A6E"
+    },
+    "2": {
+      "name": "Cloud Tint",
+      "hex": "#E0F2FE",
+      "text": "#0369A1"
+    },
+    "3": {
+      "name": "Engine Red",
+      "hex": "#EF4444",
+      "text": "#FFFFFF"
+    },
+    "4": {
+      "name": "Tangerine",
+      "hex": "#FB923C",
+      "text": "#FFFFFF"
+    },
+    "5": {
+      "name": "Sunny Yellow",
+      "hex": "#FACC15",
+      "text": "#713F12"
+    },
+    "6": {
+      "name": "Meadow Green",
+      "hex": "#4ADE80",
+      "text": "#14532D"
+    },
+    "7": {
+      "name": "Forest Green",
+      "hex": "#16A34A",
+      "text": "#FFFFFF"
+    },
+    "8": {
+      "name": "Berry Purple",
+      "hex": "#A855F7",
+      "text": "#FFFFFF"
+    },
+    "9": {
+      "name": "Rose Pink",
+      "hex": "#F472B6",
+      "text": "#FFFFFF"
+    },
+    "10": {
+      "name": "River Blue",
+      "hex": "#38BDF8",
+      "text": "#0C4A6E"
+    },
+    "11": {
+      "name": "Stone Gray",
+      "hex": "#94A3B8",
+      "text": "#0F172A"
+    },
+    "12": {
+      "name": "Coal Charcoal",
+      "hex": "#334155",
+      "text": "#FFFFFF"
+    }
+  },
+  "regions": [
+    {
+      "id": "tr_s1",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 150
+      },
+      "lx": 200,
+      "ly": 22,
+      "fs": 11
+    },
+    {
+      "id": "tr_s2",
+      "color": 2,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 150,
+        "width": 400,
+        "height": 140
+      },
+      "lx": 24,
+      "ly": 174,
+      "fs": 10
+    },
+    {
+      "id": "tr_sun",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 348,
+        "cy": 52,
+        "r": 28
+      },
+      "lx": 348,
+      "ly": 52,
+      "fs": 12
+    },
+    {
+      "id": "tr_rb1",
+      "color": 3,
+      "tag": "path",
+      "attrs": {
+        "d": "M18,144 A110,110 0 0,1 238,144 L222,144 A94,94 0 0,0 34,144 Z"
+      },
+      "lx": 128,
+      "ly": 44,
+      "fs": 8.5
+    },
+    {
+      "id": "tr_rb2",
+      "color": 4,
+      "tag": "path",
+      "attrs": {
+        "d": "M34,144 A94,94 0 0,1 222,144 L206,144 A78,78 0 0,0 50,144 Z"
+      },
+      "lx": 128,
+      "ly": 60,
+      "fs": 8
+    },
+    {
+      "id": "tr_rb3",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M50,144 A78,78 0 0,1 206,144 L190,144 A62,62 0 0,0 66,144 Z"
+      },
+      "lx": 128,
+      "ly": 76,
+      "fs": 8
+    },
+    {
+      "id": "tr_rb4",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M66,144 A62,62 0 0,1 190,144 L174,144 A46,46 0 0,0 82,144 Z"
+      },
+      "lx": 128,
+      "ly": 92,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_h1",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M0,264 Q100,236 200,262 Q300,236 400,264 L400,320 L0,320 Z"
+      },
+      "lx": 30,
+      "ly": 294,
+      "fs": 10
+    },
+    {
+      "id": "tr_rv",
+      "color": 10,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 318,
+        "width": 400,
+        "height": 48
+      },
+      "lx": 200,
+      "ly": 344,
+      "fs": 11
+    },
+    {
+      "id": "tr_h2",
+      "color": 7,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 364,
+        "width": 400,
+        "height": 36
+      },
+      "lx": 200,
+      "ly": 382,
+      "fs": 11
+    },
+    {
+      "id": "tr_rb_w",
+      "color": 2,
+      "tag": "ellipse",
+      "attrs": {
+        "cx": 116,
+        "cy": 340,
+        "rx": 22,
+        "ry": 7
+      },
+      "lx": 116,
+      "ly": 340,
+      "fs": 7
+    },
+    {
+      "id": "tr_pt1",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M24,254 L42,214 L60,254 Z"
+      },
+      "lx": 42,
+      "ly": 240,
+      "fs": 8
+    },
+    {
+      "id": "tr_pt2",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M348,256 L366,216 L384,256 Z"
+      },
+      "lx": 366,
+      "ly": 242,
+      "fs": 8
+    },
+    {
+      "id": "tr_pt3",
+      "color": 7,
+      "tag": "path",
+      "attrs": {
+        "d": "M14,258 L26,232 L38,258 Z"
+      },
+      "lx": 26,
+      "ly": 248,
+      "fs": 7
+    },
+    {
+      "id": "tr_pt4",
+      "color": 6,
+      "tag": "path",
+      "attrs": {
+        "d": "M370,258 L382,232 L394,258 Z"
+      },
+      "lx": 382,
+      "ly": 248,
+      "fs": 7
+    },
+    {
+      "id": "tr_br",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 260,
+        "width": 400,
+        "height": 22
+      },
+      "lx": 200,
+      "ly": 271,
+      "fs": 9
+    },
+    {
+      "id": "tr_p0",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 16,
+        "y": 282,
+        "width": 28,
+        "height": 42
+      },
+      "lx": 30,
+      "ly": 302,
+      "fs": 8
+    },
+    {
+      "id": "tr_p1",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 108,
+        "y": 282,
+        "width": 28,
+        "height": 42
+      },
+      "lx": 122,
+      "ly": 302,
+      "fs": 8
+    },
+    {
+      "id": "tr_p2",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 200,
+        "y": 282,
+        "width": 28,
+        "height": 42
+      },
+      "lx": 214,
+      "ly": 302,
+      "fs": 8
+    },
+    {
+      "id": "tr_p3",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 292,
+        "y": 282,
+        "width": 28,
+        "height": 42
+      },
+      "lx": 306,
+      "ly": 302,
+      "fs": 8
+    },
+    {
+      "id": "tr_a1",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M44,320 L44,300 A32,20 0 0,1 108,300 L108,320 Z"
+      },
+      "lx": 76,
+      "ly": 306,
+      "fs": 8
+    },
+    {
+      "id": "tr_a2",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M136,320 L136,300 A32,20 0 0,1 200,300 L200,320 Z"
+      },
+      "lx": 168,
+      "ly": 306,
+      "fs": 8
+    },
+    {
+      "id": "tr_a3",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M228,320 L228,300 A32,20 0 0,1 292,300 L292,320 Z"
+      },
+      "lx": 260,
+      "ly": 306,
+      "fs": 8
+    },
+    {
+      "id": "tr_a4",
+      "color": 10,
+      "tag": "path",
+      "attrs": {
+        "d": "M320,320 L320,300 A32,20 0 0,1 384,300 L384,320 Z"
+      },
+      "lx": 352,
+      "ly": 306,
+      "fs": 8
+    },
+    {
+      "id": "tr_sm1",
+      "color": 2,
+      "tag": "circle",
+      "attrs": {
+        "cx": 312,
+        "cy": 132,
+        "r": 16
+      },
+      "lx": 312,
+      "ly": 132,
+      "fs": 8.5
+    },
+    {
+      "id": "tr_sm2",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 282,
+        "cy": 112,
+        "r": 18
+      },
+      "lx": 282,
+      "ly": 112,
+      "fs": 8.5
+    },
+    {
+      "id": "tr_sm3",
+      "color": 2,
+      "tag": "circle",
+      "attrs": {
+        "cx": 250,
+        "cy": 96,
+        "r": 15
+      },
+      "lx": 250,
+      "ly": 96,
+      "fs": 8
+    },
+    {
+      "id": "tr_sm4",
+      "color": 5,
+      "tag": "path",
+      "attrs": {
+        "d": "M214,100.8 C200.8,92.4 200.8,81.6 208,81.6 C212.2,81.6 214,85.8 214,85.8 C214,85.8 215.8,81.6 220,81.6 C227.2,81.6 227.2,92.4 214,100.8 Z"
+      },
+      "lx": 214,
+      "ly": 90,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_ecab",
+      "color": 3,
+      "tag": "rect",
+      "attrs": {
+        "x": 228,
+        "y": 170,
+        "width": 52,
+        "height": 74,
+        "rx": 4
+      },
+      "lx": 254,
+      "ly": 226,
+      "fs": 9
+    },
+    {
+      "id": "tr_erof",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 222,
+        "y": 158,
+        "width": 64,
+        "height": 14,
+        "rx": 5
+      },
+      "lx": 254,
+      "ly": 165,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_ewin",
+      "color": 1,
+      "tag": "rect",
+      "attrs": {
+        "x": 238,
+        "y": 180,
+        "width": 32,
+        "height": 28,
+        "rx": 4
+      },
+      "lx": 254,
+      "ly": 194,
+      "fs": 8.5
+    },
+    {
+      "id": "tr_eblr",
+      "color": 4,
+      "tag": "rect",
+      "attrs": {
+        "x": 280,
+        "y": 196,
+        "width": 66,
+        "height": 48,
+        "rx": 6
+      },
+      "lx": 312,
+      "ly": 220,
+      "fs": 9.5
+    },
+    {
+      "id": "tr_estk",
+      "color": 12,
+      "tag": "rect",
+      "attrs": {
+        "x": 306,
+        "y": 152,
+        "width": 22,
+        "height": 44,
+        "rx": 3
+      },
+      "lx": 317,
+      "ly": 174,
+      "fs": 8
+    },
+    {
+      "id": "tr_ecap",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 300,
+        "y": 146,
+        "width": 34,
+        "height": 10,
+        "rx": 4
+      },
+      "lx": 317,
+      "ly": 151,
+      "fs": 7
+    },
+    {
+      "id": "tr_efnt",
+      "color": 12,
+      "tag": "path",
+      "attrs": {
+        "d": "M346,244 L368,244 L356,220 L346,220 Z"
+      },
+      "lx": 354,
+      "ly": 234,
+      "fs": 7
+    },
+    {
+      "id": "tr_lgt",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 346,
+        "cy": 210,
+        "r": 9
+      },
+      "lx": 346,
+      "ly": 210,
+      "fs": 7
+    },
+    {
+      "id": "tr_w1",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 252,
+        "cy": 252,
+        "r": 17
+      },
+      "lx": 252,
+      "ly": 252,
+      "fs": 8
+    },
+    {
+      "id": "tr_w2",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 296,
+        "cy": 254,
+        "r": 14
+      },
+      "lx": 296,
+      "ly": 254,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_w3",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 332,
+        "cy": 254,
+        "r": 14
+      },
+      "lx": 332,
+      "ly": 254,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c2",
+      "color": 8,
+      "tag": "rect",
+      "attrs": {
+        "x": 132,
+        "y": 194,
+        "width": 82,
+        "height": 50,
+        "rx": 6
+      },
+      "lx": 173,
+      "ly": 234,
+      "fs": 8.5
+    },
+    {
+      "id": "tr_c2r",
+      "color": 9,
+      "tag": "rect",
+      "attrs": {
+        "x": 128,
+        "y": 184,
+        "width": 90,
+        "height": 12,
+        "rx": 5
+      },
+      "lx": 173,
+      "ly": 190,
+      "fs": 7
+    },
+    {
+      "id": "tr_c2w1",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 142,
+        "y": 204,
+        "width": 24,
+        "height": 20,
+        "rx": 4
+      },
+      "lx": 154,
+      "ly": 214,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c2w2",
+      "color": 5,
+      "tag": "rect",
+      "attrs": {
+        "x": 178,
+        "y": 204,
+        "width": 24,
+        "height": 20,
+        "rx": 4
+      },
+      "lx": 190,
+      "ly": 214,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c2wh1",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 152,
+        "cy": 254,
+        "r": 13
+      },
+      "lx": 152,
+      "ly": 254,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c2wh2",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 196,
+        "cy": 254,
+        "r": 13
+      },
+      "lx": 196,
+      "ly": 254,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_cp1",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 214,
+        "y": 228,
+        "width": 14,
+        "height": 8,
+        "rx": 2
+      },
+      "lx": 221,
+      "ly": 232,
+      "fs": 6.5
+    },
+    {
+      "id": "tr_c3",
+      "color": 9,
+      "tag": "rect",
+      "attrs": {
+        "x": 36,
+        "y": 202,
+        "width": 82,
+        "height": 42,
+        "rx": 6
+      },
+      "lx": 77,
+      "ly": 232,
+      "fs": 8.5
+    },
+    {
+      "id": "tr_c3s",
+      "color": 6,
+      "tag": "rect",
+      "attrs": {
+        "x": 36,
+        "y": 214,
+        "width": 82,
+        "height": 10
+      },
+      "lx": 77,
+      "ly": 219,
+      "fs": 6.5
+    },
+    {
+      "id": "tr_c3f1",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 56,
+        "cy": 192,
+        "r": 12
+      },
+      "lx": 56,
+      "ly": 192,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c3f2",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 78,
+        "cy": 186,
+        "r": 13
+      },
+      "lx": 78,
+      "ly": 186,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c3f3",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 100,
+        "cy": 192,
+        "r": 12
+      },
+      "lx": 100,
+      "ly": 192,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c3wh1",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 56,
+        "cy": 254,
+        "r": 13
+      },
+      "lx": 56,
+      "ly": 254,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_c3wh2",
+      "color": 12,
+      "tag": "circle",
+      "attrs": {
+        "cx": 98,
+        "cy": 254,
+        "r": 13
+      },
+      "lx": 98,
+      "ly": 254,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_cp2",
+      "color": 11,
+      "tag": "rect",
+      "attrs": {
+        "x": 118,
+        "y": 228,
+        "width": 14,
+        "height": 8,
+        "rx": 2
+      },
+      "lx": 125,
+      "ly": 232,
+      "fs": 6.5
+    },
+    {
+      "id": "tr_f1",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 48,
+        "cy": 380,
+        "r": 10
+      },
+      "lx": 48,
+      "ly": 380,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_f2",
+      "color": 5,
+      "tag": "circle",
+      "attrs": {
+        "cx": 112,
+        "cy": 384,
+        "r": 9
+      },
+      "lx": 112,
+      "ly": 384,
+      "fs": 7
+    },
+    {
+      "id": "tr_f3",
+      "color": 8,
+      "tag": "circle",
+      "attrs": {
+        "cx": 176,
+        "cy": 380,
+        "r": 10
+      },
+      "lx": 176,
+      "ly": 380,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_f4",
+      "color": 3,
+      "tag": "circle",
+      "attrs": {
+        "cx": 242,
+        "cy": 384,
+        "r": 9
+      },
+      "lx": 242,
+      "ly": 384,
+      "fs": 7
+    },
+    {
+      "id": "tr_f5",
+      "color": 4,
+      "tag": "circle",
+      "attrs": {
+        "cx": 304,
+        "cy": 380,
+        "r": 10
+      },
+      "lx": 304,
+      "ly": 380,
+      "fs": 7.5
+    },
+    {
+      "id": "tr_f6",
+      "color": 9,
+      "tag": "circle",
+      "attrs": {
+        "cx": 358,
+        "cy": 384,
+        "r": 9
+      },
+      "lx": 358,
+      "ly": 384,
+      "fs": 7
+    }
+  ],
+  "details": [
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 252,
+        "cy": 252,
+        "r": 5,
+        "fill": "#FACC15"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 296,
+        "cy": 254,
+        "r": 4,
+        "fill": "#FACC15"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 332,
+        "cy": 254,
+        "r": 4,
+        "fill": "#FACC15"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 152,
+        "cy": 254,
+        "r": 4,
+        "fill": "#FACC15"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 196,
+        "cy": 254,
+        "r": 4,
+        "fill": "#FACC15"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 56,
+        "cy": 254,
+        "r": 4,
+        "fill": "#FACC15"
+      }
+    },
+    {
+      "tag": "circle",
+      "attrs": {
+        "cx": 98,
+        "cy": 254,
+        "r": 4,
+        "fill": "#FACC15"
+      }
+    }
+  ]
+}
     ];
 
 
